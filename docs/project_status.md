@@ -1,6 +1,6 @@
 # Project status
 
-**Updated:** 2026-10-25 · **Branch:** `mvp` · **Current:** M3 in progress
+**Updated:** 2026-12-10 · **Branch:** `mvp` · **Current:** M3 in progress
 
 ## Milestones
 - [x] M0 Docs: research, spec, architecture, CLAUDE.md, glossary, ADRs
@@ -13,6 +13,7 @@
 - [x] M2.5 Order and two grounds: Live darshan third, Events fifth; ivory and sandal alternating; kolam on hero, Events, footer
 - [x] M2.6 Day and Night hero (DS light photos), bands shifted, shrine on Live, OSM street map on Visit, Give in the nav
 - [x] M2.7 Stage photo in the Visit doorway; labelled OSM map with a Darbar marker; hero capped at 1600px
+- [x] M3.4 Ways to give in two steps, Annadanam inside the flow, one config (`src/data/giving.ts`)
 - [ ] M3 Live data: Sheet CSVs wired (done), album and volunteer links (done), temple renderings (done), placeholder Seva amounts (done); left: admin guide draft, real photos placed, placeholder build guard check
 - [ ] M4 Demo-ready: Playwright + Lighthouse ≥ 90 ×4, admin guide
 
@@ -25,7 +26,7 @@
 | Google Form + Sheet (Events, Settings) | M3 | done, wired; delete the three test rows, add the Oct 31 Suvasini Pooja |
 | Temple photos | M3 | received (front, murti, festivals); placement to decide |
 | WhatsApp Community invite (the channel link stands in), Google Photos album link | launch | channel live; album done |
-| Seva amounts (placeholders shown now) and per-seva PayPal links | launch | Venkat to confirm with Ashok ji |
+| The PayPal button and its note field (Ashok ji only), Square link, the Build Baba's temple suggested amount | launch | later |
 | Static map image (4:3 WebP) and confirmed visit-guideline wording | launch | optional |
 
 ## Risks

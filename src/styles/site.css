@@ -202,7 +202,7 @@ iframe.sd-live { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9
 .sd-event__link:hover { text-decoration: underline; }
 
 /* ---------------------------------------------------------------- Ways to give */
-.sd-ways .sd-h3 { margin: var(--space-3) 0 var(--space-3); }
+.sd-ways__h { margin: var(--space-2) 0 var(--space-3); font: 600 18px/1.4 var(--font-sans); }
 .sd-way { border-top: 1px solid var(--line); }
 .sd-way:last-child { border-bottom: 1px solid var(--line); }
 .sd-way summary { list-style: none; display: grid; grid-template-columns: 40px 1fr 16px; column-gap: var(--space-3); align-items: center; min-height: 68px; padding: var(--space-2) 0; cursor: pointer; }
@@ -213,12 +213,55 @@ iframe.sd-live { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9
 .sd-way__caret { grid-column: 3; grid-row: 1 / span 2; width: 9px; height: 9px; border-right: 2px solid var(--link); border-bottom: 2px solid var(--link); transform: rotate(45deg); transition: transform var(--dur-quick) var(--ease-out); }
 .sd-way[open] .sd-way__caret { transform: rotate(-135deg); }
 .sd-way summary:hover .sd-way__name { color: var(--heading); }
-.sd-way p { padding: 0 0 var(--space-4) calc(40px + var(--space-3)); color: var(--ink-muted); overflow-wrap: anywhere; }
-.sd-way p strong { color: var(--ink); }
-.sd-give { display: grid; gap: var(--space-4); max-width: 560px; }
+.sd-way__body { display: grid; gap: var(--space-2); padding: 0 0 var(--space-4) calc(40px + var(--space-3)); color: var(--ink-muted); overflow-wrap: anywhere; }
+/* A value with its Copy button: the label sits above, so long values keep the full width on phones. */
+.sd-copy { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-3); padding: var(--space-1) 0 var(--space-1) var(--space-4); border-radius: var(--radius-md); background: var(--surface-raised); }
+.sd-copy__label { grid-column: 1; font-size: 16px; }
+.sd-copy strong { grid-column: 1; color: var(--ink); user-select: all; }
+.sd-copy--ein { padding-block: var(--space-2); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.sd-copy--ein strong { font-size: 22px; font-variant-numeric: tabular-nums lining-nums; }
+.sd-copy .sd-btn { grid-column: 2; grid-row: 1 / span 2; min-width: 84px; min-height: var(--touch-min); }
+.sd-give { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; max-width: 560px; }
+.sd-give .sd-btn--block { white-space: normal; text-align: center; }
+
+.sd-give > .sd-h3, .sd-give .sd-seva legend { display: flex; align-items: center; gap: var(--space-3); margin: 0; }
+.sd-give .sd-seva legend { margin-bottom: var(--space-3); }
+.sd-step { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1.5px solid var(--gold); border-radius: 50%; background: var(--surface-raised); color: var(--heading); font-size: 18px; line-height: 1; font-variant-numeric: lining-nums; }
+.sd-seva__amt.is-words { font-size: 16px; font-weight: 400; color: var(--ink-muted); }
+/* Room for the longest note, so the list below stays put when the choice changes. */
+.sd-give__note { min-height: 4.5em; }
+@media (max-width: 374px) { .sd-give__note { min-height: 7.5em; } }
+@media (min-width: 768px) {
+  .sd-give-head { display: flex; align-items: center; gap: var(--space-7); margin-bottom: var(--space-6); }
+  .sd-give-head .sd-section-head { margin-bottom: 0; }
+}
 
 /* Fieldsets default to min-content width and would overflow a phone. */
-.sd-seva { min-inline-size: 0; }
+.sd-seva, .sd-gift__more { min-inline-size: 0; }
+
+/* Under the choices: the recap, or Annadanam's second choice. Both views share one grid cell, so the panel is always as
+   tall as the taller one. visibility keeps the hidden view out of the tab order and away from screen readers. */
+.sd-gift { display: grid; padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--gold); }
+.sd-gift__view { grid-area: 1 / 1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sd-gift__recap { display: grid; gap: var(--space-2); align-content: center; justify-items: center; text-align: center; }
+.sd-gift__name { font-family: var(--font-display); font-size: 28px; line-height: 1.15; color: var(--heading); }
+.sd-gift__amt { font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums lining-nums; }
+.sd-gift__fund { display: grid; gap: var(--space-2); width: min(100%, 320px); }
+.sd-gift__fund[hidden] { display: none; }
+.sd-gift__more { visibility: hidden; align-self: start; }
+.sd-gift__more legend { padding: 0; margin-bottom: var(--space-3); font: 600 18px/1.4 var(--font-sans); }
+/* Give.astro writes the rules that show each group, from src/data/giving.ts. */
+.sd-gift__choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.sd-seva__opt--sm { grid-template-columns: auto 1fr; align-content: center; column-gap: var(--space-2); padding: var(--space-3); }
+/* Phones: one slim row each, so the panel stays short and PayPal close. */
+@media (max-width: 479px) {
+  .sd-gift__choices { grid-template-columns: 1fr; gap: 6px; }
+  .sd-seva__opt--sm { grid-template-columns: auto 1fr auto; min-height: var(--touch-min); padding: var(--space-1) var(--space-3); }
+  .sd-seva__opt--sm::before { grid-row: 1; }
+  .sd-seva__opt--sm .sd-seva__desc { grid-column: 3; }
+}
+.sd-gift__descs { display: grid; margin-top: var(--space-3); font-size: 16px; color: var(--ink-muted); }
+.sd-gift__descs p { grid-area: 1 / 1; visibility: hidden; }
 
 /* ---------------------------------------------------------------- Plan your visit: the street map through a doorway */
 .sd-photo { width: 100%; height: auto; border-radius: var(--radius-md); }

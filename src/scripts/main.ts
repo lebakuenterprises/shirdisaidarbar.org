@@ -1,5 +1,6 @@
 // The page's one script entry. Each part finds its own elements and does nothing if they are absent.
 import { startEvents } from './events';
+import { startGive } from './give';
 import { startMenu, startScrollSpy, startTheme } from './header';
 import { startLive } from './live';
 import { startMeter } from './meter';
@@ -13,6 +14,7 @@ startLive();
 document.querySelectorAll<HTMLElement>('[data-sd-events]').forEach(startEvents);
 document.querySelectorAll<HTMLElement>('[data-sd-meter]').forEach(startMeter);
 document.querySelectorAll<HTMLElement>('[data-sd-vachan]').forEach(startVachan);
+document.querySelectorAll<HTMLFormElement>('[data-sd-give]').forEach(startGive);
 
 // Beta feedback: pre-fill the form's "Phone or computer?" answer from the screen. Nothing is sent unless the tester submits.
 const device = matchMedia('(pointer: coarse)').matches ? (Math.min(screen.width, screen.height) >= 600 ? 'Tablet' : 'Phone') : 'Computer';
@@ -57,25 +59,4 @@ document.querySelectorAll<HTMLButtonElement>('[data-sd-video]').forEach((button)
     button.replaceWith(frame);
     frame.focus();
   }, { once: true });
-});
-
-// Ways to give: the PayPal button follows the chosen Seva or Donation.
-document.querySelectorAll<HTMLFormElement>('[data-sd-seva]').forEach((form) => {
-  const give = form.querySelector<HTMLAnchorElement>('[data-sd-give]')!;
-  const label = give.querySelector('[data-f="give-label"]')!;
-  const update = () => {
-    const picked = form.querySelector<HTMLInputElement>('input[name="seva"]:checked');
-    if (!picked) return;
-    if (!give.dataset.todo) give.href = picked.dataset.paypal!;
-    const name = picked.closest('label')?.querySelector('.sd-seva__name')?.textContent;
-    label.textContent = picked.value === 'general' || !name ? 'Donate with PayPal' : `Donate for ${name} with PayPal`;
-  };
-  form.addEventListener('change', update);
-  form.addEventListener('submit', (e) => e.preventDefault());
-  update();
-  // "Donate" in the construction appeal lands here with Build Baba's temple chosen.
-  document.querySelectorAll<HTMLAnchorElement>('[data-seva-pick]').forEach((a) => a.addEventListener('click', () => {
-    const input = form.querySelector<HTMLInputElement>(`input[value="${a.dataset.sevaPick}"]`);
-    if (input) { input.checked = true; update(); }
-  }));
 });

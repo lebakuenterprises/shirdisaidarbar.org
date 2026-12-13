@@ -2,6 +2,11 @@
 
 Format: one entry per milestone, newest first ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+## M3.4 Ways to give in two steps (2026-12-10)
+- Choose a Seva or Donation, then how to pay. Annadanam opens a second choice (Thursday $789, weekend breakfast, lunch or dinner $269) in a fixed-height panel; the PayPal button names the choice and amount; Zelle, check, stock and company match have Copy buttons.
+- All giving content and payment links live in `src/data/giving.ts`; a Square button appears only when its link is set. Special-day Annadanam is no longer offered and was removed. Robes are Kakad $125 and Shej $65; Silver Palki replaces Palki seva, with a $125,000 goal.
+- PayPal now uses the permanent hosted button from the old site instead of a session link.
+
 ## M3.3 SEO (2026-10-27)
 - Added robots.txt, sitemap.xml, the old site's 301 redirects (`public/_redirects`) and cache headers (`public/_headers`); pages build as files, so /privacy needs no redirect and canonicals match.
 - Upcoming Events are written as schema.org Event data once the Sheet loads (`src/lib/event-ld.ts`, tested); the temple data gains geo and a map link; og:locale and og:image:alt; the 404 page is noindex.

@@ -11,14 +11,15 @@ browser: the Schedule status (open now, next Aarti) and the Sheet data (Events a
                    │                                   ──> scripts/live.ts    → day line, Aarti list, week tiles, hero buttons (every 30 s)
  src/styles (DS) ──┘        (static HTML)              ──> scripts/events.ts  → fetch Events CSV   → featured card + cards / empty / error
                                                        ──> scripts/meter.ts   → fetch Settings CSV → meter or hidden
-                                                       ──> vachan.ts; Twitch and YouTube on tap, Seva → PayPal in main.ts
+                                                       ──> vachan.ts; Twitch and YouTube on tap in main.ts
+                                                       ──> give.ts: step 1 choice → PayPal, note and memo; Copy buttons
 ```
 
 ## Modules
 | Path | Role | Rule |
 |---|---|---|
-| `src/data/` | site, schedule, sevas, giving and visit content | the only place to edit content outside the Sheet |
-| `src/lib/` | pure TS: `time`, `schedule`, `dayline`, `events`, `settings`, `csv`, `ics`, `links`, `site` | no DOM; unit-tested; Pacific time |
+| `src/data/` | site, schedule, giving and visit content; `giving.ts` is TypeScript, not JSON, so amounts can carry "confirm with" comments | the only place to edit content outside the Sheet |
+| `src/lib/` | pure TS: `time`, `schedule`, `dayline`, `events`, `settings`, `csv`, `ics`, `links`, `giving`, `site` | no DOM; unit-tested; Pacific time |
 | `src/scripts/` | thin browser glue calling `src/lib`; `main.ts` is the one entry | DOM only; no business rules |
 | `src/components/` | one `.astro` per page section; `Icon`, `Flame` (DS dhuni mark), `SectionHead`, `DoorwayFrame`; gold line drawings (`ThaliDrawing`, `KolamThreshold`) | markup from the DS previews; drawings share `.sd-drawing__line` |
 | `src/styles/site.css` | the page layer over the DS (day line, menu, doorways, band motifs, week arches, featured event, dev TODO labels); see DESIGN.md | tokens only |
