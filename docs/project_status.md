@@ -1,6 +1,6 @@
 # Project status
 
-**Updated:** 2026-10-25 · **Branch:** `mvp` · **Current:** M3 in progress
+**Updated:** 2026-12-13 · **Branch:** `nav-v1` (from `mvp`) · **Current:** M3 in progress
 
 ## Milestones
 - [x] M0 Docs: research, spec, architecture, CLAUDE.md, glossary, ADRs
@@ -13,6 +13,7 @@
 - [x] M2.5 Order and two grounds: Live darshan third, Events fifth; ivory and sandal alternating; kolam on hero, Events, footer
 - [x] M2.6 Day and Night hero (DS light photos), bands shifted, shrine on Live, OSM street map on Visit, Give in the nav
 - [x] M2.7 Stage photo in the Visit doorway; labelled OSM map with a Darbar marker; hero capped at 1600px
+- [x] Nav v1: five groups (Visit, Worship, Seva and give, Events, About) with panels, phone sheet, search; pages /visit /worship /sevas /events /about; hours from the corrected timings
 - [ ] M3 Live data: Sheet CSVs wired (done), album and volunteer links (done), temple renderings (done), placeholder Seva amounts (done); left: admin guide draft, real photos placed, placeholder build guard check
 - [ ] M4 Demo-ready: Playwright + Lighthouse ≥ 90 ×4, admin guide
 
@@ -26,10 +27,11 @@
 | Temple photos | M3 | received (front, murti, festivals); placement to decide |
 | WhatsApp Community invite (the channel link stands in), Google Photos album link | launch | channel live; album done |
 | Seva amounts (placeholders shown now) and per-seva PayPal links | launch | Venkat to confirm with Ashok ji |
+| Madhyan, Dhoop and Shej times; Thursday Annadanam hours; weekly puja rows; priest puja list | launch | unconfirmed, see the nav-v1 PR |
 | Static map image (4:3 WebP) and confirmed visit-guideline wording | launch | optional |
 
 ## Risks
 - No tech owner yet (routine edits must stay in the Sheet or `src/data`).
 - bundle.css `@import`s Google Fonts, which may cost Lighthouse points (check in M4).
-- Kakad Aarti (6:45 AM) is before opening (7:00 AM); confirm hours with the temple.
+- PDFs (pledge form, brochure, pocket card) are linked on shirdisaidarbar.org/pdf and must survive the domain move.
 - Phone day line clears the action bar with little margin at 375×812; recheck when copy changes.

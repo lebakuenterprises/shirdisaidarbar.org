@@ -74,18 +74,9 @@
       ],
       "from": "09:00",
       "to": "21:00"
-    },
-    {
-      "id": "annadanam",
-      "name": "Thursday Annadanam",
-      "days": [
-        4
-      ],
-      "from": "18:00",
-      "to": "21:00"
     }
   ],
-  "specialsNote": "Weekly happenings with clock times. Annadanam's 6 to 9 PM comes from ssd.trysimmer.com and is not yet confirmed by the temple.",
+  "specialsNote": "Weekly happenings with clock times, from docs/temple-timings.md.",
   "liveMinutes": 45,
   "soonMinutes": 30
 }

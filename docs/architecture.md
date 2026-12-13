@@ -7,7 +7,9 @@ browser: the Schedule status (open now, next Aarti) and the Sheet data (Events a
  build time (npm run build)                          browser (page load)
  ─────────────────────────                           ───────────────────
  src/data/*.json ──┐                                  inline head script → Day/Night theme before paint (localStorage, else device)
- src/components ───┼─> src/pages/index.astro ─> dist/ ──> scripts/header.ts  → theme switch, Menu, section scroll-spy
+ src/components ───┼─> src/pages/*.astro ────> dist/ ──> scripts/header.ts  → theme switch
+ nav.json ─────────┤   search.json.ts ─> /search.json ─> scripts/nav.ts → panels, phone sheet, search (fetches /search.json on first use)
+                   │                                   ──> scripts/sevas.ts   → Sevas hub filter chips (?for=), reveal #card
                    │                                   ──> scripts/live.ts    → day line, Aarti list, week tiles, hero buttons (every 30 s)
  src/styles (DS) ──┘        (static HTML)              ──> scripts/events.ts  → fetch Events CSV   → featured card + cards / empty / error
                                                        ──> scripts/meter.ts   → fetch Settings CSV → meter or hidden
@@ -17,10 +19,10 @@ browser: the Schedule status (open now, next Aarti) and the Sheet data (Events a
 ## Modules
 | Path | Role | Rule |
 |---|---|---|
-| `src/data/` | site, schedule, sevas, giving and visit content | the only place to edit content outside the Sheet |
-| `src/lib/` | pure TS: `time`, `schedule`, `dayline`, `events`, `settings`, `csv`, `ics`, `links`, `site` | no DOM; unit-tested; Pacific time |
+| `src/data/` | site, schedule, sevas, giving, visit and worship content; `nav.json` is the site map (menu, footer, Sevas hub cards, search keywords and synonyms) | the only place to edit content outside the Sheet |
+| `src/lib/` | pure TS: `time`, `schedule`, `dayline`, `events`, `settings`, `csv`, `ics`, `links`, `site`, `nav` (site map, search index), `search` (scoring with synonyms); `schedule-data` types the JSON once | no DOM; unit-tested; Pacific time |
 | `src/scripts/` | thin browser glue calling `src/lib`; `main.ts` is the one entry | DOM only; no business rules |
-| `src/components/` | one `.astro` per page section; `Icon`, `Flame` (DS dhuni mark), `SectionHead`, `DoorwayFrame`; gold line drawings (`ThaliDrawing`, `KolamThreshold`) | markup from the DS previews; drawings share `.sd-drawing__line` |
+| `src/components/` | one `.astro` per home section; `SiteHeader` (panels and sheet), `Search`, `PageHead`, `WeekHours`, `AartiList` shared by the group pages; `Icon`, `Flame` (DS dhuni mark), `SectionHead`, `DoorwayFrame`; gold line drawings (`ThaliDrawing`, `KolamThreshold`) | markup from the DS previews; drawings share `.sd-drawing__line` |
 | `src/styles/site.css` | the page layer over the DS (day line, menu, doorways, band motifs, week arches, featured event, dev TODO labels); see DESIGN.md | tokens only |
 | `src/styles/` | `bundle.css` copied from the DS; `tokens.css` generated | never edited here |
 | `design-system/` | DS sources: `tokens.json` (input to `tools/tokens-to-css.mjs`), `bundle.js` and `index.d.ts` (reference for the `src/lib` port) | replaced wholesale on a DS re-sync |

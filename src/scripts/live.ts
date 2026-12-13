@@ -2,7 +2,7 @@
 // the live note and the hero buttons. Port of the design system's hydrate(), with several open windows per day.
 import { schedule } from '../lib/schedule-data';
 import { pctAt, stateSentence, statusLine } from '../lib/dayline';
-import { countdownText, status } from '../lib/schedule';
+import { countdownText, litAarti, status } from '../lib/schedule';
 import { formatTime, templeNow, toMinutes } from '../lib/time';
 
 
@@ -15,6 +15,7 @@ export function hydrate(root: ParentNode = document, date?: Date) {
   const s = status(schedule, date);
   const now = templeNow(date);
   const live = s.state === 'live';
+  const lit = litAarti(s);
   const nextAt = `${formatTime(s.next.aarti.time)}${s.next.tomorrow ? ' tomorrow' : ''}`;
 
   root.querySelectorAll<HTMLElement>('[data-sd-today]').forEach((t) => {
@@ -35,7 +36,7 @@ export function hydrate(root: ParentNode = document, date?: Date) {
     if (lamp) lamp.hidden = live;
     // Lamp light marks only what is now or next; every other diya rests.
     t.querySelectorAll<HTMLElement>('.sd-dayline__stop').forEach((stop) => {
-      const isNext = stop.dataset.t === (live ? s.current!.time : s.next.aarti.time) && !(s.next.tomorrow && !live);
+      const isNext = stop.dataset.t === lit;
       stop.classList.toggle('is-next', isNext);
       stop.classList.toggle('is-past', toMinutes(stop.dataset.t!) < now.minutes && !isNext);
       stop.querySelector('.sd-flame')?.classList.toggle('is-lit', isNext && (s.soon || live));
@@ -44,7 +45,7 @@ export function hydrate(root: ParentNode = document, date?: Date) {
 
   // The aarti list (Visit and Worship pages): the next aarti lamp-lit, with "Live now" or its countdown.
   root.querySelectorAll<HTMLElement>('[data-sd-aarti] [data-t]').forEach((row) => {
-    const isNext = row.dataset.t === (live ? s.current!.time : s.next.aarti.time) && (live || !s.next.tomorrow);
+    const isNext = row.dataset.t === lit;
     row.classList.toggle('is-next', isNext);
     row.classList.toggle('is-soon', isNext && (s.soon || live));
     row.querySelector('.sd-flame')?.classList.toggle('is-lit', isNext && (s.soon || live));

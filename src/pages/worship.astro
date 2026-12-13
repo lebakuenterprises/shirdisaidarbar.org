@@ -10,10 +10,10 @@ import Footer from '../components/Footer.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import worship from '../data/worship.json';
 import { schedule } from '../lib/schedule-data';
-import { specialWhen } from '../lib/schedule';
+import { specialHours } from '../lib/schedule';
 import { linkAttrs, site } from '../lib/site';
 // A special's own days are already the row's day: keep only its clock times ("9:00 AM to 9:00 PM").
-const when = (r: { when?: string; special?: string }) => (r.special ? specialWhen(schedule, r.special).split(', ').slice(1).join(', ') : r.when!);
+const when = (r: { when?: string; special?: string }) => (r.special ? specialHours(schedule, r.special) : r.when!);
 ---
 <Base title="Worship · Shirdi Sai Darbar" description="The four daily aartis at Shirdi Sai Darbar, live darshan, the week's abhishekams and archanas, and priest services at the temple or at your home.">
   <SiteHeader />
@@ -31,7 +31,7 @@ const when = (r: { when?: string; special?: string }) => (r.special ? specialWhe
         <p>Every aarti streams live on Twitch, so family near and far can join.</p>
         <div class="sd-row">
           <a class="sd-btn sd-btn--primary" href="/#live"><Icon name="broadcast" />Watch live darshan</a>
-          <a class="sd-btn sd-btn--twitch" {...linkAttrs(site.links.twitch)}><Icon name="twitch-logo" />Open on Twitch<span class="sd-sr"> (opens in a new tab)</span></a>
+          <a class="sd-btn sd-btn--secondary" {...linkAttrs(site.links.twitch)}><Icon name="twitch-logo" />Open on Twitch<span class="sd-sr"> (opens in a new tab)</span></a>
         </div>
         <p class="sd-small"><a href="/visit#hours">Temple hours for each day</a></p>
       </div>
@@ -65,7 +65,7 @@ const when = (r: { when?: string; special?: string }) => (r.special ? specialWhe
       </div>
       <p class="sd-page__note">Not on the list? Ask: the priest performs many other pujas.</p>
       <div class="sd-row">
-        <a class="sd-btn sd-btn--primary" href={site.links.priestService}><Icon name="phone" />Text to book a priest</a>
+        <a class="sd-btn sd-btn--primary" {...linkAttrs(site.links.priestService)}><Icon name="phone" />Text the Darbar for a priest</a>
         <a class="sd-btn sd-btn--quiet" {...linkAttrs(site.links.panchangam)}>Today's Panchangam<span class="sd-btn__go"><Icon name="arrow-up-right" /></span><span class="sd-sr"> (opens in a new tab)</span></a>
       </div>
     </div></section>

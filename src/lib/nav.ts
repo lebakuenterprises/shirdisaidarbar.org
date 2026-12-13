@@ -6,7 +6,7 @@ import { specialWhen } from './schedule';
 import { directionsUrl, site } from './site';
 
 export interface NavLink { id: string; label: string; desc: string; href: string; keywords: string[] }
-export interface NavGroup { id: string; label: string; blurb: string; href: string; title: string; lead: string; links: NavLink[] }
+export interface NavGroup { id: string; label: string; /** the page's own name, e.g. "Sevas and pujas" */ page: string; blurb: string; href: string; title: string; lead: string; links: NavLink[] }
 export interface Seva {
   id: string; name: string; short?: string; desc: string; when?: string; special?: string; alsoWhen?: string;
   amount: number | null; free?: boolean; any?: boolean; tags: string[]; action: { label: string; href: string }; keywords: string[];
@@ -43,9 +43,9 @@ export const mostBooked: Seva[] = nav.mostBooked.map(seva);
 /** When a seva happens, in words. Weekly clock times come from schedule.json. */
 export const sevaWhen = (s: Seva): string => (s.special ? `${specialWhen(schedule, s.special)}${s.alsoWhen ? `, ${s.alsoWhen}` : ''}` : s.when ?? '');
 
-/** The suggested offering, in words. */
-export const offering = (s: Seva): string =>
-  s.amount ? `$${s.amount} suggested` : s.free ? 'No offering needed' : s.any ? 'Any amount' : 'Ask the Darbar for the offering';
+/** The suggested amount, in words. */
+export const suggestedAmount = (s: Seva): string =>
+  s.amount ? `$${s.amount} suggested` : s.free ? 'Free' : s.any ? 'Any amount' : 'Ask the Darbar';
 
 export interface IndexEntry { id: string; title: string; desc: string; href: string; group: string; kind: 'page' | 'seva'; keywords: string[] }
 
@@ -56,7 +56,7 @@ export function buildIndex(): IndexEntry[] {
     ...g.links.map((l) => ({ id: l.id, title: l.label, desc: l.desc, href: l.href, group: g.label, kind: 'page' as const, keywords: l.keywords })),
   ]);
   const cards: IndexEntry[] = sevas.map((s) => ({
-    id: s.id, title: s.name, desc: `${sevaWhen(s)}. ${offering(s)}.`, href: `/sevas#${s.id}`, group: 'Sevas and pujas', kind: 'seva' as const,
+    id: s.id, title: s.name, desc: `${sevaWhen(s)}. ${suggestedAmount(s)}.`, href: `/sevas#${s.id}`, group: 'Sevas and pujas', kind: 'seva' as const,
     keywords: s.keywords,
   }));
   // One place, one entry: a later entry with an id already seen is dropped.

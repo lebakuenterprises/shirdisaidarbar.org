@@ -1,9 +1,10 @@
 {
-  "note": "The site's map. This one file drives the header menu, the phone menu, the footer site map, the Sevas and pujas hub cards and the search index. Links: a path on this site (/visit#hours), a full https address, or site:<name> for a link kept in site.json (site:directions is the Google Maps route). Times never live here: a seva's \"special\" names a weekly time in schedule.json. Amounts are suggested offerings, still to confirm with Ashok ji; null means \"ask the Darbar\". keywords feed search only.",
+  "note": "The site's map. This one file drives the header menu, the phone menu, the footer site map, the Sevas and pujas hub cards and the search index. Links: a path on this site (/visit#hours), a full https address, or site:<name> for a link kept in site.json (site:directions is the Google Maps route). Times never live here: a seva's \"special\" names a weekly time in schedule.json. Amounts are suggested, still to confirm with Ashok ji; null means \"ask the Darbar\". keywords feed search only.",
   "groups": [
     {
       "id": "visit",
       "label": "Visit",
+      "page": "Visit",
       "blurb": "Hours, directions and what to know",
       "href": "/visit",
       "title": "Plan your visit",
@@ -101,6 +102,7 @@
     {
       "id": "worship",
       "label": "Worship",
+      "page": "Worship",
       "blurb": "Aartis, pujas and priest services",
       "href": "/worship",
       "title": "Worship at the Darbar",
@@ -174,7 +176,7 @@
         },
         {
           "id": "book-priest",
-          "label": "Book a priest",
+          "label": "Ask for a priest",
           "desc": "Text the Darbar with the puja, date and place",
           "href": "site:priestService",
           "keywords": [
@@ -205,15 +207,16 @@
     {
       "id": "sevas",
       "label": "Seva and give",
+      "page": "Sevas and pujas",
       "blurb": "Book a seva, sponsor or donate",
       "href": "/sevas",
       "title": "Sevas and pujas",
-      "lead": "Offer a seva at the Darbar, sponsor a puja, or book a priest. Amounts are suggested offerings, and any amount is welcome.",
+      "lead": "Offer a seva at the Darbar, sponsor a puja, or ask for a priest service. Amounts are suggested, and any amount is welcome.",
       "links": [
         {
           "id": "all-sevas",
           "label": "All sevas and pujas",
-          "desc": "Every seva with when it happens and the suggested offering",
+          "desc": "Every seva with when it happens and the suggested amount",
           "href": "/sevas",
           "keywords": [
             "seva",
@@ -286,6 +289,7 @@
     {
       "id": "events",
       "label": "Events",
+      "page": "Events",
       "blurb": "Festivals and the year's calendar",
       "href": "/events",
       "title": "Events at the Darbar",
@@ -295,7 +299,7 @@
           "id": "upcoming",
           "label": "Upcoming events",
           "desc": "Festivals, pujas and seva days with dates and times",
-          "href": "/events",
+          "href": "/events#events",
           "keywords": [
             "festival",
             "celebration",
@@ -335,8 +339,8 @@
         {
           "id": "festival-sponsor",
           "label": "Sponsor a festival",
-          "desc": "Each festival's sponsorships, on Paybee",
-          "href": "site:paybee",
+          "desc": "Each festival's sponsorships, made on Paybee",
+          "href": "/events#sponsor",
           "keywords": [
             "sponsorship",
             "paybee",
@@ -375,6 +379,7 @@
     {
       "id": "about",
       "label": "About",
+      "page": "About",
       "blurb": "Baba, his teaching and the Darbar",
       "href": "/about",
       "title": "About the Darbar",
@@ -509,8 +514,6 @@
       "name": "Thursday Annadanam",
       "short": "Annadanam",
       "desc": "Sponsor the free prasad meal served to every devotee who comes.",
-      "special": "annadanam",
-      "alsoWhen": "and on weekends",
       "amount": 251,
       "tags": [
         "temple",
@@ -531,7 +534,8 @@
         "dinner",
         "prasad",
         "feed"
-      ]
+      ],
+      "when": "Thursdays and weekends"
     },
     {
       "id": "abhishekam",
@@ -665,7 +669,7 @@
         "home"
       ],
       "action": {
-        "label": "Text to book a priest",
+        "label": "Text the Darbar for a priest",
         "href": "site:priestService"
       },
       "keywords": [
@@ -696,7 +700,7 @@
         "temple"
       ],
       "action": {
-        "label": "Text to book a priest",
+        "label": "Text the Darbar for a priest",
         "href": "site:priestService"
       },
       "keywords": [

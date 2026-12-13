@@ -66,9 +66,20 @@ export function special(s: Schedule, id: string): Special {
   return sp;
 }
 
+/** 'shani' -> "9:00 AM to 9:00 PM" */
+export function specialHours(s: Schedule, id: string): string {
+  const sp = special(s, id);
+  return `${formatTime(sp.from)} to ${formatTime(sp.to)}`;
+}
+
 /** 'shani' -> "Saturdays, 9:00 AM to 9:00 PM" */
 export function specialWhen(s: Schedule, id: string): string {
-  const sp = special(s, id);
-  const days = sp.days.map((d) => PLURAL_DAYS[d]).join(' and ');
-  return `${days}, ${formatTime(sp.from)} to ${formatTime(sp.to)}`;
+  const days = special(s, id).days.map((d) => PLURAL_DAYS[d]).join(' and ');
+  return `${days}, ${specialHours(s, id)}`;
+}
+
+/** The aarti that wears lamp light: the one streaming now, else the next one today; none once today's are done. */
+export function litAarti(st: Status): Hhmm | null {
+  if (st.state === 'live') return st.current!.time;
+  return st.next.tomorrow ? null : st.next.aarti.time;
 }

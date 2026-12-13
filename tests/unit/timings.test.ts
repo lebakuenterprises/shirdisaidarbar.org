@@ -1,7 +1,7 @@
 // The confirmed temple timings (docs/temple-timings.md, Ashok ji, 12 Dec 2026), checked through the Schedule's public
 // functions against the one data file every page reads.
 import { describe, expect, it } from 'vitest';
-import { nextAarti, specialWhen, status, windowsFor } from '../../src/lib/schedule';
+import { litAarti, nextAarti, specialHours, specialWhen, status, windowsFor } from '../../src/lib/schedule';
 import { stateSentence, statusLine } from '../../src/lib/dayline';
 import { toMinutes, zonedToUtc } from '../../src/lib/time';
 import { schedule } from '../../src/lib/schedule-data';
@@ -71,12 +71,31 @@ describe('statusLine: the short state for menus and page headers', () => {
 });
 
 describe('weekly specials, from the same file', () => {
-  it('reads the Saturday Shani oil abhishek and Thursday Annadanam in words', () => {
+  it('reads the Saturday Shani oil abhishek in words', () => {
     expect(specialWhen(schedule, 'shani')).toBe('Saturdays, 9:00 AM to 9:00 PM');
-    expect(specialWhen(schedule, 'annadanam')).toBe('Thursdays, 6:00 PM to 9:00 PM');
+  });
+
+  it('gives just the hours, for a table that already names the day', () => {
+    expect(specialHours(schedule, 'shani')).toBe('9:00 AM to 9:00 PM');
   });
 
   it('refuses an id the file does not have, so a typo fails the build', () => {
     expect(() => specialWhen(schedule, 'nope')).toThrow(/nope/);
+  });
+});
+
+describe('the lamp-lit aarti', () => {
+  const lit = (hhmm: string) => litAarti(status(schedule, at(MON, hhmm)));
+
+  it('is the aarti streaming now', () => {
+    expect(lit('12:10')).toBe('12:00');
+  });
+
+  it('is the next aarti when it comes later today', () => {
+    expect(lit('10:00')).toBe('12:00');
+  });
+
+  it('is none after Shej, since the next one is tomorrow', () => {
+    expect(lit('22:00')).toBeNull();
   });
 });

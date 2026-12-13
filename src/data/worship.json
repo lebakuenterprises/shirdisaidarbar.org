@@ -5,7 +5,7 @@
     { "day": "Tuesday", "pujas": "Hanuman Chalisa and archana", "when": "Evening" },
     { "day": "Thursday", "pujas": "Baba's abhishekam", "when": "Morning" },
     { "day": "Thursday", "pujas": "Palki procession with bhajans", "when": "After Dhoop Aarti" },
-    { "day": "Thursday", "pujas": "Annadanam, the free prasad meal", "special": "annadanam" },
+    { "day": "Thursday", "pujas": "Annadanam, the free prasad meal", "when": "Evening" },
     { "day": "Thursday", "pujas": "Group Sai Satcharitra parayan and bhajans", "when": "Weekly" },
     { "day": "Friday", "pujas": "Lakshmi and Lalitha Sahasranama kumkum archana", "when": "Evening" },
     { "day": "Saturday", "pujas": "Shani oil abhishek", "special": "shani" },

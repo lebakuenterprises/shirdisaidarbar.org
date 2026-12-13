@@ -1,7 +1,7 @@
 # Spec: Shirdi Sai Darbar website MVP
 
 ## Goal
-A simple, modern, minimal one-page site to demo to temple management, run locally first. It replaces a dated site
+A simple, modern, minimal site (a home page plus five group pages) to demo to temple management, run locally first. It replaces a dated site
 (no mobile viewport, ~18.8 MB, stale events, ~15 competing donate buttons, no WhatsApp or directions link).
 Its one job: turn a visit into a temple visit, a gift or a WhatsApp join, in under a minute, on a phone.
 
@@ -16,7 +16,7 @@ volunteer (WhatsApp, signup), admin (posts Events from a phone in under 5 minute
 ## Page (order set by Venkat, 2026-10-24)
 | # | Section | Content | Data |
 |---|---|---|---|
-| 1 | Header | seal mark, name, sections in page order (Temple · Live · Give · Events · Visit; a Menu below 1100px), Day/Night switch, Donate | site.json |
+| 1 | Header | seal mark, name, five groups (Visit · Worship · Seva and give · Events · About) opening panels of described links, Search, Live, Day/Night switch, Donate; below 1100px a Menu opens a full-screen sheet with search on top ([navigation-proposal.md](navigation-proposal.md)) | nav.json, schedule.json |
 | 2 | Hero + day line (DS Sannidhi: ivory by day, sanctum by night; kolam on the open ground) | Baba full-bleed in the DS Day or Night photo (by day lifted onto ivory with a marigold glow and gold halo), the DS mantra श्रद्धा · सबुरी, headline, Get directions / Watch live; the day line: today's open hours, four aarti stops, a lamp at now, state in words; the strip sits on the seam between the hero and the sandal Temple band | schedule.json |
 | 3 | Build Baba's temple (sandal) | appeal; the temple tour video (YouTube 2mB2Gdijo10, poster self-hosted, player on tap from 0:02) in the Darbar doorway; the front rendering as its poster; meter toward the $10M immediate goal (of the $20M vision), raised and amount to go; donor levels | Sheet: Settings, site.json |
 | 4 | Live darshan + Baba's words (ivory) | the Twitch poster (Baba in close-up, 4:5, on phones; the shrine at 16:9 from 600px), player loads on tap only at 16:9; Open on Twitch button (Twitch purple, new tab); Baba's eleven assurances, starting on the day's, Previous and Next beside the words, Pause under them | site.json |
@@ -25,7 +25,16 @@ volunteer (WhatsApp, signup), admin (posts Events from a phone in under 5 minute
 | 7 | Plan your visit (sandal) | the Darbar from the street in the doorway, opening directions (an Open in Maps chip on the photo) with a kolam step; a street map (OpenStreetMap drawing) fading into the band under the guidelines, the Darbar marked with the dhuni mark and named, three nearby roads labelled, credit line; address, Get directions, guidelines; Temple hours as seven arch tiles with today lit, Shani note | visit.json, schedule.json |
 | 8 | Footer (ivory, kolam, toran) | seal, contact, links out (shop, Priest service, photo albums, sister temple), Follow the Darbar (WhatsApp channel, YouTube, Facebook, Instagram, Twitch), सबका मालिक एक, auto year | site.json |
 | + | Mobile action bar | Directions · Live · Donate (phones only) | |
-Also `/privacy` and a 404 page. Old URLs redirect to section anchors (`_redirects`, ported from v1).
+Also `/privacy` and a 404 page with search. Old URLs redirect to the group pages (`_redirects`, from v1 and the preview site).
+
+## Group pages (nav v1, 2026-12-13)
+| Page | Sections |
+|---|---|
+| /visit | status line, hours (week tiles, four aartis), directions and parking, etiquette, contact |
+| /worship | aartis, weekly pujas, priest service (text to book, Panchangam) |
+| /sevas | Most booked, every Seva and puja as a card with filters (At the temple, At home, Weekly, Sponsor; `?for=`), EIN |
+| /events | upcoming Events (Sheet), notices and documents, Sponsorship |
+| /about | Baba, the eleven assurances, Satcharitra, the Darbar, the new temple |
 
 ## Decisions
 | Topic | Decision |
@@ -64,4 +73,4 @@ Vitest green · Playwright smoke at 375px and 1280px, light and dark · Lighthou
 ## Out of scope (later)
 Hosting and domain move (Cloudflare Workers static assets favoured; Vercel Hobby needs a payments-terms check),
 real PayPal/WhatsApp/volunteer links, Hindi/Tamil/Telugu, donor wall, build-time Event structured data,
-priest-service booking, gallery hosting.
+priest-service booking online, gallery hosting.

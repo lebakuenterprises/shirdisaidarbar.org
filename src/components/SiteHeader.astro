@@ -8,11 +8,12 @@
 // Visit panel's open state current.
 import Icon from './Icon.astro';
 import Search from './Search.astro';
-import { groups, mostBooked, offering } from '../lib/nav';
+import MostBooked from './MostBooked.astro';
+import { groups } from '../lib/nav';
 import { directionsUrl, linkAttrs } from '../lib/site';
 import { opensNewTab } from '../lib/links';
 import { formatTime } from '../lib/time';
-import schedule from '../data/schedule.json';
+import { schedule } from '../lib/schedule-data';
 const opens = formatTime(schedule.hours[0]!.windows[0]![0]);
 
 const path = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
@@ -20,7 +21,8 @@ const current = groups.find((g) => g.href === path)?.id;
 const home = path === '/';
 const live = home ? '#live' : '/#live';
 const give = home ? '#give' : '/#give';
-const out = (href: string) => opensNewTab(href);
+// The group's own page has its button (panel) or first row (sheet), so a link to the same page is not repeated.
+const links = (g: (typeof groups)[number]) => g.links.filter((l) => l.href !== g.href);
 ---
 <a class="sd-skip" href="#main">Skip to content</a>
 <header class="sd-header" data-sd-header>
@@ -39,21 +41,14 @@ const out = (href: string) => opensNewTab(href);
                   <p class="sd-panel__title">{g.title}</p>
                   <p class="sd-panel__lead">{g.lead}</p>
                   {g.id === 'visit' && <p class="sd-status" data-sd-status><span class="sd-today__dot" aria-hidden="true"></span><span data-f="status">Open daily from {opens}</span></p>}
-                  <a class="sd-btn sd-btn--secondary sd-panel__page" href={g.href} aria-current={g.id === current ? 'page' : undefined}>Open the {g.label === 'Seva and give' ? 'Sevas and pujas' : g.label} page<span class="sd-btn__go"><Icon name="arrow-right" /></span></a>
+                  <a class="sd-btn sd-btn--secondary sd-panel__page" href={g.href} aria-current={g.id === current ? 'page' : undefined}>Open the {g.page} page<span class="sd-btn__go"><Icon name="arrow-right" /></span></a>
                 </div>
                 <div class="sd-panel__main">
-                  {g.id === 'sevas' && (
-                    <div class="sd-booked">
-                      <p class="sd-booked__label" id="booked-wide">Most booked</p>
-                      <ul class="sd-booked__list" aria-labelledby="booked-wide">
-                        {mostBooked.map((s) => <li><a class="sd-booked__item" href={`/sevas#${s.id}`}><span class="sd-booked__name">{s.name}</span><span class="sd-booked__amt">{offering(s)}</span></a></li>)}
-                      </ul>
-                    </div>
-                  )}
+                  {g.id === 'sevas' && <MostBooked id="booked-wide" />}
                   <ul class="sd-panel__links">
-                    {g.links.map((l) => (
+                    {links(g).map((l) => (
                       <li><a class="sd-navlink" {...linkAttrs(l.href)}>
-                        <span class="sd-navlink__label">{l.label}{out(l.href) && <><Icon name="arrow-up-right" /><span class="sd-sr"> (opens in a new tab)</span></>}</span>
+                        <span class="sd-navlink__label">{l.label}{opensNewTab(l.href) && <><Icon name="arrow-up-right" /><span class="sd-sr"> (opens in a new tab)</span></>}</span>
                         <span class="sd-navlink__desc">{l.desc}</span>
                       </a></li>
                     ))}
@@ -95,19 +90,12 @@ const out = (href: string) => opensNewTab(href);
         <li><details class="sd-sheet__group" name="sheet-group" open={g.id === current}>
           <summary><span class="sd-sheet__label">{g.label}</span><span class="sd-sheet__blurb">{g.blurb}</span><span class="sd-sheet__caret" aria-hidden="true"><Icon name="caret-down" /></span></summary>
           <div class="sd-sheet__inner">
-            {g.id === 'sevas' && (
-              <div class="sd-booked">
-                <p class="sd-booked__label" id="booked-sheet">Most booked</p>
-                <ul class="sd-booked__list" aria-labelledby="booked-sheet">
-                  {mostBooked.map((s) => <li><a class="sd-booked__item" href={`/sevas#${s.id}`}><span class="sd-booked__name">{s.name}</span><span class="sd-booked__amt">{offering(s)}</span></a></li>)}
-                </ul>
-              </div>
-            )}
+            {g.id === 'sevas' && <MostBooked id="booked-sheet" />}
             <ul class="sd-panel__links">
-              <li><a class="sd-navlink sd-navlink--page" href={g.href} aria-current={g.id === current ? 'page' : undefined}><span class="sd-navlink__label">{g.title}</span><span class="sd-navlink__desc">The whole {g.label === 'Seva and give' ? 'Sevas and pujas' : g.label} page</span></a></li>
-              {g.links.map((l) => (
+              <li><a class="sd-navlink sd-navlink--page" href={g.href} aria-current={g.id === current ? 'page' : undefined}><span class="sd-navlink__label">Open the {g.page} page<Icon name="arrow-right" /></span></a></li>
+              {links(g).map((l) => (
                 <li><a class="sd-navlink" {...linkAttrs(l.href)}>
-                  <span class="sd-navlink__label">{l.label}{out(l.href) && <><Icon name="arrow-up-right" /><span class="sd-sr"> (opens in a new tab)</span></>}</span>
+                  <span class="sd-navlink__label">{l.label}{opensNewTab(l.href) && <><Icon name="arrow-up-right" /><span class="sd-sr"> (opens in a new tab)</span></>}</span>
                   <span class="sd-navlink__desc">{l.desc}</span>
                 </a></li>
               ))}

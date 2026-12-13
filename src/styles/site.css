@@ -21,8 +21,8 @@ abbr[title] { text-decoration: none; }
 .sd-mega__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font: 500 17px/1.2 var(--font-sans); white-space: nowrap; cursor: pointer; }
 .sd-mega__btn .sd-ic { width: 16px; height: 16px; color: var(--ink-muted); }
 .sd-mega__btn:hover { background: var(--surface-sunken); }
-.sd-mega__btn.is-current { color: var(--heading); font-weight: 600; }
-.sd-mega__btn[aria-expanded="true"] { background: var(--glow-soft); color: var(--heading); }
+.sd-mega__btn.is-current, .sd-mega__btn[aria-expanded="true"] { background: var(--glow-soft); color: var(--heading); box-shadow: 0 0 0 1.5px var(--saffron-ui); }
+.sd-mega__btn.is-current { font-weight: 600; }
 .sd-mega__btn[aria-expanded="true"] .sd-ic { transform: rotate(180deg); color: var(--heading); }
 .sd-iconbtn { display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 .sd-iconbtn:hover { background: var(--surface-sunken); }
@@ -46,7 +46,7 @@ abbr[title] { text-decoration: none; }
   .sd-header .sd-btn--primary, .sd-header .sd-theme { display: none; }
   .sd-dayline__track { height: 100px; }
 }
-@media (max-width: 400px) { .sd-menubtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sd-brand { font-size: 19px; } }
+@media (max-width: 400px) { .sd-menubtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sd-brand { font-size: 18px; } }
 @media (min-width: 768px) { .sd-livepill { display: inline-flex; } }
 @media (min-width: 1100px) {
   .sd-mega { display: block; }
@@ -60,12 +60,13 @@ abbr[title] { text-decoration: none; }
 .sd-panel { position: absolute; left: 0; right: 0; top: var(--header-h); z-index: var(--z-menu); background: var(--surface-raised); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
 .sd-panel__in { display: grid; grid-template-columns: minmax(240px, 1fr) 2.3fr; gap: var(--space-5) var(--space-8); max-width: var(--content-max); margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); }
 .sd-panel__intro { display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
-.sd-panel__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.15; color: var(--heading); }
+.sd-panel__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--heading); }
 .sd-panel__lead { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
 .sd-panel__page { margin-top: var(--space-2); }
 .sd-panel__main { display: grid; gap: var(--space-5); align-content: start; }
 .sd-panel__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-5); margin: 0; padding: 0; list-style: none; }
 .sd-panel__in--search { display: block; max-width: 760px; }
+.sd-panel__main > .sd-panel__links { margin-inline-start: -14px; }
 @media (prefers-reduced-motion: no-preference) {
   .sd-panel:not([hidden]) { animation: sd-panel-in var(--dur-quick) var(--ease-out); }
   @keyframes sd-panel-in { from { opacity: 0; transform: translateY(-6px); } }
@@ -87,9 +88,11 @@ abbr[title] { text-decoration: none; }
 .sd-booked { display: grid; gap: var(--space-2); }
 .sd-booked__label { margin: 0; font-weight: 600; font-size: 16px; color: var(--ink-muted); }
 .sd-booked__list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin: 0; padding: 0; list-style: none; }
+.sd-sheet .sd-booked__list { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sd-sheet .sd-booked__item { width: 100%; }
 .sd-booked__item { display: grid; min-height: 56px; align-content: center; padding: 8px 20px; border: 1.5px solid var(--gold); border-radius: var(--radius-pill); background: var(--surface); color: var(--heading); text-decoration: none; }
 .sd-booked__name { font-weight: 600; font-size: 17px; line-height: 1.25; }
-.sd-booked__amt { font-size: 15px; line-height: 1.3; color: var(--ink-muted); }
+.sd-booked__amt { font-size: 16px; line-height: 1.3; color: var(--ink-muted); }
 .sd-booked__item:hover { border-color: var(--saffron-ui); background: var(--glow-soft); }
 
 /* The phone menu: a full-screen sheet, search first, then the five groups as big rows. */
@@ -104,7 +107,7 @@ abbr[title] { text-decoration: none; }
 .sd-sheet__group { border-bottom: 1px solid var(--line); }
 .sd-sheet__group summary { list-style: none; display: grid; grid-template-columns: 1fr 24px; column-gap: var(--space-3); align-items: center; min-height: 76px; padding: var(--space-3) var(--space-1); cursor: pointer; }
 .sd-sheet__group summary::-webkit-details-marker { display: none; }
-.sd-sheet__label { font-family: var(--font-display); font-size: 27px; line-height: 1.15; color: var(--heading); }
+.sd-sheet__label { font-family: var(--font-display); font-size: 28px; line-height: 1.15; color: var(--heading); }
 .sd-sheet__blurb { grid-column: 1; font-size: 16px; line-height: 1.4; color: var(--ink-muted); }
 .sd-sheet__caret { grid-column: 2; grid-row: 1 / span 2; display: grid; color: var(--link); }
 .sd-sheet__group[open] .sd-sheet__caret .sd-ic { transform: rotate(180deg); }
@@ -123,7 +126,7 @@ abbr[title] { text-decoration: none; }
 .sd-search__input { min-height: 52px; padding-left: 46px; font-size: 18px; }
 .sd-search__input::-webkit-search-cancel-button { cursor: pointer; }
 .sd-search__popular { display: grid; gap: var(--space-2); }
-.sd-search__hint { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
+.sd-search__hint { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink-muted); }
 .sd-search__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .sd-search__chips .sd-chip { min-height: 44px; text-decoration: none; }
 .sd-search__chips .sd-chip:hover { border-color: var(--heading); color: var(--heading); }
@@ -495,21 +498,25 @@ iframe.sd-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 
 .sd-sitemap__title a { color: inherit; text-decoration: none; }
 .sd-sitemap__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sd-sitemap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
-.sd-sitemap ul a, .sd-footer__more ul a { display: inline-block; padding: 2px 0; text-decoration: none; }
+/* Each site-map link is a full touch target (the spec's 48px), so the lists sit closer together. */
+.sd-sitemap ul, .sd-footer__more ul { gap: 0; }
+.sd-sitemap ul a, .sd-footer__more ul a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+@media (min-width: 1100px) and (pointer: fine) { .sd-sitemap ul a, .sd-footer__more ul a { min-height: 36px; } }
 .sd-sitemap ul a:hover, .sd-footer__more ul a:hover { color: var(--heading); text-decoration: underline; text-underline-offset: 3px; }
 .sd-footer__more { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6) var(--space-5); }
 @media (min-width: 768px) {
   .sd-footer__in { grid-template-columns: minmax(220px, 1fr) 3fr; }
-  .sd-footer__id { grid-row: span 2; }
-  .sd-sitemap { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .sd-footer__id { grid-row: span 2; align-self: start; }
+  .sd-sitemap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (min-width: 1100px) { .sd-sitemap { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
 /* ---------------------------------------------------------------- Group pages: Visit, Worship, Sevas and pujas, Events, About
    An ivory head (dhuni mark, the page's name, its lead, the places on the page), then sandal and ivory bands in turn,
    ending on sandal before the ivory footer. */
 .sd-pagehead { padding-top: var(--space-7); padding-bottom: var(--space-7); }
 .sd-pagehead__in { display: grid; gap: var(--space-3); justify-items: start; }
-.sd-pagehead__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); line-height: 1.08; letter-spacing: -0.01em; color: var(--heading); text-wrap: balance; }
+.sd-pagehead__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 1.75rem + 3vw, 4rem); line-height: 1.08; letter-spacing: -0.01em; color: var(--heading); text-wrap: balance; }
 .sd-pagehead__lead { max-width: 52ch; }
 .sd-pagehead .sd-booked, .sd-pagehead .sd-status { margin-top: var(--space-2); }
 .sd-onpage { margin-top: var(--space-3); }
@@ -523,7 +530,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-page__note { margin: 0 0 var(--space-5); color: var(--ink-muted); }
 .sd-page__split { margin-top: var(--space-7); }
 .sd-page__aside { padding-top: var(--space-2); }
-.sd-page__narrow { max-width: 760px; }
+.sd-page__narrow > * { max-width: 760px; }
 .sd-page__cards { margin-bottom: var(--space-5); }
 .sd-prose p { margin: 0; max-width: 65ch; }
 .sd-section-head__more { justify-self: start; margin-left: calc(var(--space-3) * -1); }
@@ -540,7 +547,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 /* Worship: the week's pujas as a table, each day named once. */
 .sd-pujas { width: 100%; border-collapse: collapse; font-size: 17px; }
 .sd-pujas th, .sd-pujas td { padding: var(--space-3) var(--space-3) var(--space-3) 0; text-align: left; vertical-align: top; }
-.sd-pujas thead th { font-size: 15px; font-weight: 600; color: var(--ink-muted); border-bottom: 1px solid var(--line-strong); }
+.sd-pujas thead th { font-size: 16px; font-weight: 600; color: var(--ink-muted); border-bottom: 1px solid var(--line-strong); }
 .sd-pujas tbody tr.is-first { border-top: 1px solid var(--line); }
 .sd-pujas tbody tr:not(.is-first) th { color: transparent; }
 .sd-pujas tbody th { font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--heading); white-space: nowrap; }
@@ -585,9 +592,9 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 /* About: the eleven assurances, numbered. */
 .sd-assurances { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-4) var(--space-6); margin: 0; padding: 0; list-style: none; counter-reset: vachan; }
 .sd-assurances li { counter-increment: vachan; display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3); align-items: start; }
-.sd-assurances li::before { content: counter(vachan); display: grid; place-items: center; width: 40px; height: 48px; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--gold); font-family: var(--font-display); font-size: 19px; color: var(--heading); }
+.sd-assurances li::before { content: counter(vachan); display: grid; place-items: center; width: 40px; height: 48px; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--gold); font-family: var(--font-display); font-size: 18px; color: var(--heading); }
 .sd-assurances blockquote { margin: 0; }
-.sd-assurances p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--heading); }
+.sd-assurances p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.45; color: var(--heading); }
 
 /* Home: "I want to", a row of shortcuts under the day line. */
 .sd-intents { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-2); width: min(calc(100% - 32px), 1144px); margin: var(--space-4) auto 0; padding: 0; }

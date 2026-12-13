@@ -1,5 +1,5 @@
 ---
-// Sevas and pujas: every seva as a card (name, when, suggested offering, one button), filtered by chips: At the temple,
+// Sevas and pujas: every seva as a card (name, when, suggested amount, one button), filtered by chips: At the temple,
 // At home, Weekly, Sponsor. Cards come from src/data/nav.json; weekly times from schedule.json. A card named in the
 // address (/sevas#robe, from the Most booked shortcuts) is lamp-lit as the one chosen. Without JavaScript every card
 // shows and the chips stay hidden. src/scripts/sevas.ts runs the filter.
@@ -9,20 +9,16 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import Footer from '../components/Footer.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
-import { filters, mostBooked, offering, sevaWhen, sevas } from '../lib/nav';
+import MostBooked from '../components/MostBooked.astro';
+import { filters, sevaWhen, sevas, suggestedAmount } from '../lib/nav';
 import { linkAttrs, site } from '../lib/site';
 import { opensNewTab } from '../lib/links';
 ---
-<Base title="Sevas and pujas · Shirdi Sai Darbar" description="Book Baba's robe, sponsor Thursday Annadanam or an abhishekam, and book a priest at Shirdi Sai Darbar in Sunnyvale. Every seva with when it happens and the suggested offering.">
+<Base title="Sevas and pujas · Shirdi Sai Darbar" description="Book Baba's robe, sponsor Thursday Annadanam or an abhishekam, and ask for a priest service at Shirdi Sai Darbar in Sunnyvale. Every seva with when it happens and the suggested amount.">
   <SiteHeader />
   <main id="main">
     <PageHead id="sevas">
-      <div class="sd-booked">
-        <p class="sd-booked__label" id="booked-page">Most booked</p>
-        <ul class="sd-booked__list" aria-labelledby="booked-page">
-          {mostBooked.map((s) => <li><a class="sd-booked__item" href={`#${s.id}`}><span class="sd-booked__name">{s.name}</span><span class="sd-booked__amt">{offering(s)}</span></a></li>)}
-        </ul>
-      </div>
+      <MostBooked id="booked-page" onPage />
     </PageHead>
 
     <section class="sd-band sd-band--sunken" aria-labelledby="all-sevas" data-sd-sevas><div class="sd-band__in">
@@ -40,7 +36,7 @@ import { opensNewTab } from '../lib/links';
             <h3 class="sd-seva-card__name" id={`${s.id}-name`}>{s.name}</h3>
             <p class="sd-seva-card__when"><Icon name="clock" /><span>{sevaWhen(s)}</span></p>
             <p class="sd-seva-card__desc">{s.desc}</p>
-            <p class="sd-seva-card__amt"><span class:list={{ 'sd-num': !!s.amount }}>{offering(s)}</span></p>
+            <p class="sd-seva-card__amt"><span class:list={{ 'sd-num': !!s.amount }}>{suggestedAmount(s)}</span></p>
             <a class:list={['sd-btn', s.amount || s.any ? 'sd-btn--primary' : 'sd-btn--secondary']} {...linkAttrs(s.action.href)}>{s.action.label}{opensNewTab(s.action.href) && <span class="sd-sr"> (opens in a new tab)</span>}</a>
           </li>
         ))}
@@ -50,7 +46,7 @@ import { opensNewTab } from '../lib/links';
         <p>No sevas match this choice. Show all sevas, or text the Darbar to ask about one that is not listed.</p>
         <button class="sd-btn sd-btn--secondary" type="button" data-filter="">Show all sevas</button>
       </div>
-      <p class="sd-hub__foot">Amounts are suggested offerings, and any amount is welcome. To give by Zelle, check or stock, or to have your employer match a gift, see <a href="/#give">ways to give</a>. Shirdi Sai Darbar is a 501(c)(3) nonprofit, EIN {site.ein}.</p>
+      <p class="sd-hub__foot">Amounts are suggested, and any amount is welcome. To give by Zelle, check or stock, or to have your employer match a gift, see <a href="/#give">ways to give</a>. Shirdi Sai Darbar is a 501(c)(3) nonprofit, EIN {site.ein}.</p>
     </div></section>
   </main>
   <Footer />
