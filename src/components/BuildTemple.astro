@@ -13,7 +13,7 @@ const short = (n: number) => `$${n / 1e6}M`;
 const tour = site.templeTour;
 ---
 <section class="sd-band sd-band--sunken sd-appeal" id="temple" aria-labelledby="build-h"><div class="sd-band__in sd-appeal__in">
-  <SectionHead id="build-h" title="Build Baba's temple" lead="Our home on San Geronimo Way is becoming a marble temple for Baba, with an Annadanam kitchen and hall, built for the next hundred years." center />
+  <SectionHead id="build-h" title="Build Baba's temple" lead="Our home on San Geronimo Way is becoming a marble temple for Baba, with an Annadanam kitchen and hall, built for the next hundred years." center more={{ label: 'About the new temple', href: '/about#new-temple' }} />
   <div class="sd-appeal__video">
     <DoorwayFrame>
       <button class="sd-live sd-video" type="button" data-sd-video={tour.id} data-start={tour.start} data-title={tour.title} aria-label="Play the tour of the new temple, on YouTube">

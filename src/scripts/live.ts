@@ -1,11 +1,10 @@
 // Keeps the page's sense of time current from the Schedule: the day line, this week's hours,
 // the live note and the hero buttons. Port of the design system's hydrate(), with several open windows per day.
-import scheduleJson from '../data/schedule.json';
-import { pctAt, stateSentence } from '../lib/dayline';
-import { status, type Schedule } from '../lib/schedule';
+import { schedule } from '../lib/schedule-data';
+import { pctAt, stateSentence, statusLine } from '../lib/dayline';
+import { countdownText, status } from '../lib/schedule';
 import { formatTime, templeNow, toMinutes } from '../lib/time';
 
-const schedule = scheduleJson as Schedule;
 
 function setText(root: ParentNode, sel: string, text: string) {
   const el = root.querySelector(sel);
@@ -41,6 +40,27 @@ export function hydrate(root: ParentNode = document, date?: Date) {
       stop.classList.toggle('is-past', toMinutes(stop.dataset.t!) < now.minutes && !isNext);
       stop.querySelector('.sd-flame')?.classList.toggle('is-lit', isNext && (s.soon || live));
     });
+  });
+
+  // The aarti list (Visit and Worship pages): the next aarti lamp-lit, with "Live now" or its countdown.
+  root.querySelectorAll<HTMLElement>('[data-sd-aarti] [data-t]').forEach((row) => {
+    const isNext = row.dataset.t === (live ? s.current!.time : s.next.aarti.time) && (live || !s.next.tomorrow);
+    row.classList.toggle('is-next', isNext);
+    row.classList.toggle('is-soon', isNext && (s.soon || live));
+    row.querySelector('.sd-flame')?.classList.toggle('is-lit', isNext && (s.soon || live));
+    if (isNext) setText(row, '[data-f="tag"]', live ? 'Live now' : s.soon ? countdownText(s.next.minutesAway) : 'Next');
+  });
+
+  // The header's Live pill lights only while an Aarti streams (words first: "Live now").
+  root.querySelectorAll<HTMLElement>('[data-sd-livepill]').forEach((p) => {
+    p.classList.toggle('is-live', live);
+    setText(p, '[data-f="live"]', live ? 'Live now' : 'Live');
+  });
+  // The Visit panel and pages: the open state in a few words.
+  root.querySelectorAll<HTMLElement>('[data-sd-status]').forEach((el) => {
+    el.classList.toggle('is-closed', s.state === 'closed');
+    el.classList.toggle('is-live', live);
+    setText(el, '[data-f="status"]', statusLine(s));
   });
 
   root.querySelectorAll<HTMLElement>('[data-sd-week] [data-day]').forEach((d) => {

@@ -5,12 +5,13 @@ import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 import festivals from '../data/festivals.json';
 import { linkAttrs, site } from '../lib/site';
-interface Props { src: string }
-const { src } = Astro.props;
+// page: on /events the band is sandal (it follows the ivory page head) and needs no link to itself.
+interface Props { src: string; page?: boolean }
+const { src, page = false } = Astro.props;
 ---
-<section class="sd-band sd-kolam" id="events" aria-labelledby="events-h"><div class="sd-band__in" data-sd-events data-src={src}>
+<section class:list={['sd-band sd-kolam', { 'sd-band--sunken': page }]} id="events" aria-labelledby="events-h"><div class="sd-band__in" data-sd-events data-src={src}>
   <div class="sd-events__head">
-    <SectionHead id="events-h" title="Upcoming events" lead="Festivals, pujas and seva days at the Darbar. Every notice reaches WhatsApp first." />
+    <SectionHead id="events-h" title="Upcoming events" lead="Festivals, pujas and seva days at the Darbar. Every notice reaches WhatsApp first." more={page ? undefined : { label: 'See all events', href: '/events' }} />
     <a class="sd-btn sd-btn--secondary" {...linkAttrs(site.links.whatsapp)}><Icon name="whatsapp-logo" />Join on WhatsApp</a>
   </div>
   <p class="sd-loading" data-state="loading"><Icon name="flower-lotus" />Loading events</p>

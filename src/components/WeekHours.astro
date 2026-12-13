@@ -1,0 +1,20 @@
+---
+// Temple hours: the week as seven arches with today lit (live.ts), and the Saturday Shani note.
+// src/data/schedule.json is the one place to edit hours.
+import Icon from './Icon.astro';
+import { schedule } from '../lib/schedule-data';
+import { special, specialWhen, windowsFor } from '../lib/schedule';
+import { shortSpan } from '../lib/dayline';
+const s = schedule;
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const week = DAYS.map((name, day) => ({ name, short: name.slice(0, 3), day, spans: windowsFor(s, day).map(([o, c]) => shortSpan(o, c)) }));
+---
+<ol class="sd-week" data-sd-week>
+  {week.map((d) => (
+    <li class="sd-week__day" data-day={d.day}>
+      <span class="sd-week__name"><abbr title={d.name}>{d.short}</abbr><span class="sd-tag">Today</span></span>
+      <span class="sd-week__spans">{d.spans.map((sp) => <span>{sp}</span>)}</span>
+    </li>
+  ))}
+</ol>
+<p class="sd-aarti__note sd-week__note"><Icon name="info" /><span>{special(s, 'shani').name}: {specialWhen(s, 'shani')}.</span></p>

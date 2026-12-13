@@ -6,8 +6,13 @@ export const isPlaceholder = (v: unknown): v is string => typeof v === 'string' 
 
 export const href = (v: string): string => (isPlaceholder(v) ? '#' : v);
 
-/** Every link opens in a new tab, except a place on this page (#..., /#...), the home page, and sms:, mailto: or tel:. */
-export const opensNewTab = (v: string): boolean => !/^(#|\/#|\/$|sms:|mailto:|tel:)/.test(v);
+/** Other websites and files (a PDF, an image) open in a new tab. The site's own pages, places on a page (#..., /#...),
+ * and sms:, mailto: or tel: stay in the same tab (Venkat, 12 Dec 2026, when the site grew past one page). */
+export const opensNewTab = (v: string): boolean => {
+  if (/^(#|sms:|mailto:|tel:)/.test(v)) return false;
+  const own = v.match(/^\/(?!\/)([^?#]*)/);
+  return own ? /\.[a-z0-9]+$/i.test(own[1]!) : true;
+};
 
 export function collectPlaceholders(data: unknown, path = ''): { path: string; label: string }[] {
   if (isPlaceholder(data)) return [{ path, label: data.slice(PLACEHOLDER.length).trim() }];

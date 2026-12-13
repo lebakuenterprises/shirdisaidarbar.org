@@ -1,16 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import Icon from '../components/Icon.astro';
+import Search from '../components/Search.astro';
+import Footer from '../components/Footer.astro';
 ---
-<Base title="This page has moved · Shirdi Sai Darbar" description="The Shirdi Sai Darbar website is now one simple page." noindex>
+<Base title="Page not found · Shirdi Sai Darbar" description="This page is not on the Shirdi Sai Darbar website." noindex>
   <SiteHeader />
   <main id="main" class="sd-page">
-    <h1>This page has moved</h1>
-    <p class="sd-lead">The Darbar's website is now one simple page. Everything you need is there: aarti times, events, live darshan and ways to give.</p>
+    <h1>This page is not here</h1>
+    <p class="sd-lead">The Darbar's website has a new home. Search for what you need, or start from one of these.</p>
+    <Search id="notfound" />
     <div class="sd-row">
       <a class="sd-btn sd-btn--primary" href="/">Go to the homepage</a>
-      <a class="sd-btn sd-btn--quiet" href="/#give"><Icon name="hand-heart" />Donate</a>
+      <a class="sd-btn sd-btn--secondary" href="/visit">Hours and directions</a>
+      <a class="sd-btn sd-btn--quiet" href="/sevas">Sevas and pujas</a>
     </div>
   </main>
+  <Footer />
 </Base>

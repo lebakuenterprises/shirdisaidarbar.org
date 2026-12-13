@@ -1,14 +1,18 @@
 // The page's one script entry. Each part finds its own elements and does nothing if they are absent.
 import { startEvents } from './events';
-import { startMenu, startScrollSpy, startTheme } from './header';
+import { startTheme } from './header';
+import { startPanels, startSearch, startSheet } from './nav';
+import { startSevas } from './sevas';
 import { startLive } from './live';
 import { startMeter } from './meter';
 import { startVachan } from './vachan';
 import { site } from '../lib/site';
 
 document.querySelectorAll<HTMLButtonElement>('[data-sd-theme]').forEach(startTheme);
-document.querySelectorAll<HTMLDetailsElement>('[data-sd-menu]').forEach(startMenu);
-startScrollSpy();
+document.querySelectorAll<HTMLElement>('[data-sd-header]').forEach(startPanels);
+document.querySelectorAll<HTMLDialogElement>('[data-sd-sheet]').forEach(startSheet);
+document.querySelectorAll<HTMLElement>('[data-sd-search]').forEach(startSearch);
+document.querySelectorAll<HTMLElement>('[data-sd-sevas]').forEach(startSevas);
 startLive();
 document.querySelectorAll<HTMLElement>('[data-sd-events]').forEach(startEvents);
 document.querySelectorAll<HTMLElement>('[data-sd-meter]').forEach(startMeter);

@@ -8,18 +8,13 @@ import SectionHead from './SectionHead.astro';
 import DoorwayFrame from './DoorwayFrame.astro';
 import Flame from './Flame.astro';
 import KolamThreshold from './KolamThreshold.astro';
+import WeekHours from './WeekHours.astro';
 import visit from '../data/visit.json';
-import schedule from '../data/schedule.json';
-import { windowsFor, type Schedule } from '../lib/schedule';
-import { shortSpan } from '../lib/dayline';
 import type { IconName } from './icons';
 import { directionsUrl, fullAddress, linkAttrs, site } from '../lib/site';
-const s = schedule as Schedule;
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const week = DAYS.map((name, day) => ({ name, short: name.slice(0, 3), day, spans: windowsFor(s, day).map(([o, c]) => shortSpan(o, c)) }));
 ---
 <section class="sd-band sd-band--sunken" id="visit" aria-labelledby="visit-h"><div class="sd-band__in">
-  <SectionHead id="visit-h" title="Plan your visit" />
+  <SectionHead id="visit-h" title="Plan your visit" more={{ label: 'Directions, parking and contact', href: '/visit' }} />
   <div class="sd-visit">
     <div class="sd-stack">
       <figure class="sd-doorway">
@@ -45,13 +40,5 @@ const week = DAYS.map((name, day) => ({ name, short: name.slice(0, 3), day, span
     </div>
   </div>
   <h3 class="sd-h3 sd-week__title">Temple hours</h3>
-  <ol class="sd-week" data-sd-week>
-    {week.map((d) => (
-      <li class="sd-week__day" data-day={d.day}>
-        <span class="sd-week__name"><abbr title={d.name}>{d.short}</abbr><span class="sd-tag">Today</span></span>
-        <span class="sd-week__spans">{d.spans.map((sp) => <span>{sp}</span>)}</span>
-      </li>
-    ))}
-  </ol>
-  {s.note && <p class="sd-aarti__note sd-week__note"><Icon name="info" /><span>{s.note}</span></p>}
+  <WeekHours />
 </div></section>

@@ -1,0 +1,15 @@
+---
+// The four daily aartis, the DS AartiSchedule: the next one lamp-lit with its countdown (live.ts).
+import Flame from './Flame.astro';
+import schedule from '../data/schedule.json';
+import { formatTime } from '../lib/time';
+---
+<ol class="sd-aarti" data-sd-aarti>
+  {schedule.aartis.map((a) => (
+    <li class="sd-aarti__row" data-t={a.time}>
+      <span class="sd-aarti__name"><Flame small />{a.name}</span>
+      <span class="sd-aarti__hint">{a.hint}</span>
+      <span class="sd-aarti__time"><time datetime={a.time}>{formatTime(a.time)}</time><span class="sd-tag" data-f="tag">Next</span></span>
+    </li>
+  ))}
+</ol>

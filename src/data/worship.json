@@ -1,0 +1,20 @@
+{
+  "note": "The week's pujas at the Darbar and the priest services, from ssd.trysimmer.com (weekly-and-monthly-services, program, satcharitra), 12 Dec 2026. Clock times come from schedule.json (\"special\"); the rest are described in words. To confirm with the temple: every row, and the priest's list of pujas.",
+  "weekly": [
+    { "day": "Monday", "pujas": "Shiva abhishekam and Rudrabhishekam", "when": "Evening" },
+    { "day": "Tuesday", "pujas": "Hanuman Chalisa and archana", "when": "Evening" },
+    { "day": "Thursday", "pujas": "Baba's abhishekam", "when": "Morning" },
+    { "day": "Thursday", "pujas": "Palki procession with bhajans", "when": "After Dhoop Aarti" },
+    { "day": "Thursday", "pujas": "Annadanam, the free prasad meal", "special": "annadanam" },
+    { "day": "Thursday", "pujas": "Group Sai Satcharitra parayan and bhajans", "when": "Weekly" },
+    { "day": "Friday", "pujas": "Lakshmi and Lalitha Sahasranama kumkum archana", "when": "Evening" },
+    { "day": "Saturday", "pujas": "Shani oil abhishek", "special": "shani" },
+    { "day": "Saturday", "pujas": "Venkateswara archana", "when": "During temple hours" },
+    { "day": "Each month", "pujas": "Satyanarayana puja, on Pournami (the full moon)", "when": "Evening" },
+    { "day": "Each month", "pujas": "Ganesha abhishekam and archana, on Sankashti Chaturthi", "when": "Evening" }
+  ],
+  "priest": {
+    "temple": ["Archana for a birthday or anniversary", "Abhishekam", "Satyanarayana vratam", "Homams", "Vahana puja for a new car"],
+    "home": ["Gruhapravesham (housewarming)", "Satyanarayana vratam", "Ganapathi and Navagraha homams", "Namakaranam (naming ceremony)", "Annaprasana and Aksharabhyasam"]
+  }
+}

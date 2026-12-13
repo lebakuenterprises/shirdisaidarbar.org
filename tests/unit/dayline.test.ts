@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { pct, pctAt, shortSpan, stateSentence } from '../../src/lib/dayline';
-import { status, type Schedule } from '../../src/lib/schedule';
+import { status } from '../../src/lib/schedule';
 import { zonedToUtc } from '../../src/lib/time';
-import scheduleJson from '../../src/data/schedule.json';
+import { schedule } from '../../src/lib/schedule-data';
 
-const say = (ymd: string, hhmm: string) => stateSentence(status(scheduleJson as Schedule, zonedToUtc(ymd, hhmm)));
+const say = (ymd: string, hhmm: string) => stateSentence(status(schedule, zonedToUtc(ymd, hhmm)));
 
 describe('stateSentence', () => {
   it('names the opening once when the doors open for the next aarti', () => {
-    expect(say('2026-11-09', '10:00')).toBe('Closed now. The doors open at 12:00 PM today for Madhyan Aarti.'); // Monday
+    expect(say('2026-11-09', '22:00')).toBe('Closed now. The doors open at 7:00 AM tomorrow for Kakad Aarti.'); // Monday
   });
 
   it('separates opening and next aarti when they differ', () => {
-    expect(say('2026-11-09', '22:00')).toBe('Closed now, opening at 7:00 AM tomorrow. Next, Kakad Aarti at 6:45 AM tomorrow.');
+    expect(say('2026-11-09', '10:00')).toBe('Closed now, opening at 11:30 AM today. Next, Madhyan Aarti at 12:00 PM.');
   });
 
   it('reads open, soon and live states', () => {
@@ -24,7 +24,7 @@ describe('stateSentence', () => {
 
 describe('day line positions', () => {
   it('places the aartis along the 6:00 AM to 9:30 PM thread', () => {
-    expect(pct('06:45')).toBe(4.8);
+    expect(pct('07:00')).toBe(6.5);
     expect(pct('12:00')).toBe(38.7);
     expect(pct('20:30')).toBe(93.5);
   });

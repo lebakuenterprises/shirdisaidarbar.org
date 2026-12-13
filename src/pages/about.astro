@@ -1,0 +1,74 @@
+---
+// About: Shri Shirdi Sai Baba, his eleven assurances (vachan.json, also on the home page), the Sai Satcharitra, the
+// Darbar, and the new temple. Bands: ivory head, then sandal and ivory in turn, ending sandal before the ivory footer.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import vachan from '../data/vachan.json';
+import { fullAddress, linkAttrs, site } from '../lib/site';
+const places = [
+  { name: 'Samadhi Mandir', text: "Baba's resting place, where the four daily aartis are sung." },
+  { name: 'Dwarkamai', text: 'The old mosque where Baba lived for some sixty years and kept the dhuni burning.' },
+  { name: 'Chavadi', text: 'Where Baba slept on alternate nights. The Thursday palki remembers his walk there.' },
+  { name: 'Gurusthan', text: 'The neem tree where Baba was first seen as a young fakir.' },
+  { name: 'Lendi Baug', text: 'The garden Baba tended each day, where the Nanda Deep lamp still burns.' },
+];
+---
+<Base title="About · Shirdi Sai Darbar" description="Shri Shirdi Sai Baba, his eleven assurances and the Sai Satcharitra, and Shirdi Sai Darbar, the volunteer-run Shirdi Sai Baba temple in Sunnyvale.">
+  <SiteHeader />
+  <main id="main">
+    <PageHead id="about" />
+
+    <section class="sd-band sd-band--sunken" aria-labelledby="baba"><div class="sd-band__in sd-split">
+      <div class="sd-stack sd-prose">
+        <h2 class="sd-h2" id="baba">Shri Shirdi Sai Baba</h2>
+        <p>Sai Baba lived in the village of Shirdi, in Maharashtra, for most of his life. He welcomed everyone who came to him, whatever their faith, and taught two things above all: <strong>shraddha</strong>, faith, and <strong>saburi</strong>, patience.</p>
+        <p>His words <span lang="hi">सबका मालिक एक</span>, Sabka Malik Ek, "one God governs all", still guide his devotees toward charity, forgiveness, devotion and seva.</p>
+        <p>Among those closest to him were Mhalsapati, Shama, Tatya Kote Patil, Bayajabai, Laxmibai Shinde, Das Ganu Maharaj, Nanasaheb Chandorkar, Abdul Baba, and Hemadpant, who wrote the Shri Sai Satcharitra.</p>
+      </div>
+      <div class="sd-stack">
+        <h3 class="sd-h3">Sacred places in Shirdi</h3>
+        <ul class="sd-places">{places.map((p) => <li><strong>{p.name}</strong><span>{p.text}</span></li>)}</ul>
+      </div>
+    </div></section>
+
+    <section class="sd-band" aria-labelledby="assurances"><div class="sd-band__in">
+      <h2 class="sd-h2 sd-page__h2" id="assurances">Baba's eleven assurances</h2>
+      <p class="sd-lead sd-page__lead">Baba's promises to every devotee. The home page shows one each day.</p>
+      <ol class="sd-assurances">{vachan.map((v) => <li><blockquote><p>{v}</p></blockquote></li>)}</ol>
+    </div></section>
+
+    <section class="sd-band sd-band--sunken" aria-labelledby="satcharitra"><div class="sd-band__in sd-stack sd-page__narrow sd-prose">
+      <h2 class="sd-h2" id="satcharitra">Shri Sai Satcharitra</h2>
+      <p>The Shri Sai Satcharitra is the story of Baba's life and teaching, written by Govind Raghunath Dabholkar, whom Baba named Hemadpant. Its 51 chapters tell his leelas, parables and everyday guidance.</p>
+      <p>Many devotees read it as a seven-day parayan, at Guru Purnima, Ram Navami or Vijayadashami, or whenever they seek peace. Devotees gather at the Darbar on Thursdays for a group parayan and bhajans.</p>
+      <p>Printed copies in English, Telugu, Hindi, Marathi and Tamil are in the gift shop.</p>
+      <div class="sd-row"><a class="sd-btn sd-btn--secondary" {...linkAttrs(site.links.shop)}>Visit the gift shop<span class="sd-btn__go"><Icon name="arrow-up-right" /></span><span class="sd-sr"> (opens in a new tab)</span></a></div>
+    </div></section>
+
+    <section class="sd-band" aria-labelledby="darbar"><div class="sd-band__in sd-stack sd-page__narrow sd-prose">
+      <h2 class="sd-h2" id="darbar">About the Darbar</h2>
+      <p>Shirdi Sai Darbar is Baba's home in the Bay Area, at {fullAddress}. Volunteers run it, and all are welcome.</p>
+      <p>The Darbar holds Baba's four daily aartis, the week's pujas and festivals, priest services, and the Thursday and weekend Annadanam, a free prasad meal for every devotee. Volunteers also make sandwiches each month for shelters in the Bay Area.</p>
+      <p>Shirdi Sai Darbar is a 501(c)(3) nonprofit, EIN {site.ein}. Our sister temple is the <a {...linkAttrs(site.links.sisterTemple)}>Bay Area Hindu Temple<span class="sd-sr"> (opens in a new tab)</span></a>.</p>
+      <div class="sd-row">
+        <a class="sd-btn sd-btn--secondary" {...linkAttrs(site.links.volunteer)}><Icon name="users-three" />Volunteer with us<span class="sd-sr"> (opens in a new tab)</span></a>
+        <a class="sd-btn sd-btn--quiet" href="/visit#contact">Contact the Darbar<span class="sd-btn__go"><Icon name="arrow-right" /></span></a>
+      </div>
+    </div></section>
+
+    <section class="sd-band sd-band--sunken" aria-labelledby="new-temple"><div class="sd-band__in sd-stack sd-page__narrow sd-prose">
+      <h2 class="sd-h2" id="new-temple">The new temple</h2>
+      <p>Our home on San Geronimo Way is becoming a permanent marble temple for Baba, with an Annadanam kitchen and hall, built for the next hundred years. Every gift toward it is tax-deductible, and donors are honoured on the Wall of Donors.</p>
+      <div class="sd-row">
+        <a class="sd-btn sd-btn--primary" href="/#temple"><Icon name="play" />Tour the new temple</a>
+        <a class="sd-btn sd-btn--quiet" {...linkAttrs(site.links.donorLevels)}>See donor recognition<span class="sd-btn__go"><Icon name="arrow-up-right" /></span><span class="sd-sr"> (opens in a new tab)</span></a>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+  <MobileActionBar />
+</Base>

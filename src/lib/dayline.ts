@@ -22,7 +22,17 @@ export function stateSentence(s: Status): string {
   return `Closed now, opening at ${formatTime(time)} ${day}. Next, ${next} at ${nextAt}.`;
 }
 
-export const DAY_START = 6 * 60; // 6:00 AM, just before Kakad
+/** The state in a few words, for the menu and page headers: "Open now until 1:00 PM". */
+export function statusLine(s: Status): string {
+  if (s.state === 'live') return `Live now: ${s.current!.name}`;
+  if (s.state === 'open') return `Open now until ${formatTime(s.closesAt!)}`;
+  if (!s.opensAt) return 'Closed now';
+  const { time, when } = s.opensAt;
+  const day = when === 'today' ? '' : when === 'tomorrow' ? 'tomorrow ' : `on ${DAYS[when]} `;
+  return `Closed now. Opens ${day}at ${formatTime(time)}`;
+}
+
+export const DAY_START =6 * 60; // 6:00 AM, just before Kakad
 export const DAY_END = 21 * 60 + 30; // 9:30 PM, after the temple closes
 
 /** Percentage along the thread for minutes since midnight, clamped to the line's ends. */
