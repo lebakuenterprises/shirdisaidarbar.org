@@ -69,6 +69,7 @@
       "offered": null,
       "image": "",
       "active": true,
+      "thanks": "an abhishekam",
       "todo": "TODO: confirm the abhishekam amount (spec sample), how many Thursdays are offered this month, and a photo"
     },
     {
@@ -80,6 +81,7 @@
       "offered": null,
       "image": "",
       "active": true,
+      "thanks": "an aarti",
       "todo": "TODO: confirm the aarti amount and a photo"
     },
     {
@@ -91,6 +93,7 @@
       "offered": null,
       "image": "",
       "active": true,
+      "thanks": "the palki seva",
       "todo": "TODO: confirm the palki seva amount and a photo"
     },
     {
@@ -102,6 +105,7 @@
       "offered": null,
       "image": "",
       "active": true,
+      "thanks": "the sandwich seva",
       "todo": "TODO: confirm the sandwich seva amount and a photo"
     }
   ],
@@ -113,6 +117,7 @@
       "goal": 125000,
       "raised": 0,
       "image": "",
+      "called": "the Silver palki",
       "todo": "TODO: a photo or drawing of the silver palki"
     },
     {
@@ -123,6 +128,7 @@
       "raised": null,
       "meter": "sheet",
       "image": "temple-tour",
+      "called": "Baba's new temple",
       "todo": "TODO: confirm the new temple goal shown here"
     },
     {
@@ -133,6 +139,7 @@
       "raised": null,
       "paybeeUrl": "https://paybee.io/@ssd_paybee@124",
       "image": "",
+      "called": "the debt-free campaign",
       "todo": "TODO: the debt-free goal, amount raised and a photo"
     }
   ],

@@ -1,6 +1,115 @@
 import { describe, expect, it } from 'vitest';
 import paybee from './fixtures/paybee-annadanam-71.json';
-import { offeringSummary, paypalUrl, upcomingSlots, wallTier } from '../../src/lib/donate';
+import { describeGift, formatUsd, offeringSummary, openSevas, parseAmount, paypalUrl, slotText, staleNote, thankYouLine, upcomingSlots, wallTier, weekendDays } from '../../src/lib/donate';
+
+describe('slotText', () => {
+  it('counts the families sponsoring, and thanks them when all four are in', () => {
+    expect(slotText({ date: '2026-12-24', booked: 1, of: 4, remaining: 3 })).toBe('1 of 4 sponsored');
+    expect(slotText({ date: '2026-12-24', booked: 0, of: 4, remaining: 4 })).toBe('0 of 4 sponsored');
+    expect(slotText({ date: '2026-12-24', booked: 4, of: 4, remaining: 0 })).toBe('All four sponsored. Thank you.');
+  });
+});
+
+describe('staleNote', () => {
+  it('says nothing while the seats were read within the hour', () => {
+    expect(staleNote('2026-12-13T17:40:00Z', new Date('2026-12-13T18:39:00Z'))).toBeNull();
+  });
+
+  it('gives the temple time the seats were read, once older than an hour', () => {
+    expect(staleNote('2026-12-13T17:40:00Z', new Date('2026-12-13T18:41:00Z'))).toBe('as of 9:40 AM');
+  });
+
+  it('says nothing for a time it cannot read', () => {
+    expect(staleNote('soon', new Date('2026-12-13T18:41:00Z'))).toBeNull();
+  });
+});
+
+describe('describeGift', () => {
+  const today = '2026-12-13';
+  const gift = (c: Parameters<typeof describeGift>[0]) => {
+    const r = describeGift(c, today);
+    if (!r.ok) throw new Error(r.error);
+    return r.gift;
+  };
+
+  it('a robe: which one, its price and the day it is offered', () => {
+    expect(gift({ door: 'robe', robe: 'kakad', date: '2026-12-24' })).toMatchObject({ offering: 'Kakad robe, Thursday, December 24', amount: 125, date: '2026-12-24' });
+    expect(gift({ door: 'robe', robe: 'shej', date: '2026-12-20' }).amount).toBe(65);
+  });
+
+  it('a robe needs a robe and a date from tomorrow on', () => {
+    expect(describeGift({ door: 'robe', date: '2026-12-24' }, today)).toEqual({ ok: false, error: 'Choose the Kakad or the Shej robe.' });
+    expect(describeGift({ door: 'robe', robe: 'kakad' }, today)).toEqual({ ok: false, error: 'Choose a date from tomorrow on.' });
+    expect(describeGift({ door: 'robe', robe: 'kakad', date: today }, today)).toEqual({ ok: false, error: 'Choose a date from tomorrow on.' });
+  });
+
+  it('any amount, once or monthly', () => {
+    expect(gift({ door: 'general', amount: 51 })).toMatchObject({ offering: "Gift for Baba's daily worship and upkeep", amount: 51, monthly: false });
+    expect(gift({ door: 'general', amount: 51, monthly: true })).toMatchObject({ offering: "Monthly gift for Baba's daily worship and upkeep", monthly: true });
+    expect(describeGift({ door: 'general' }, today)).toEqual({ ok: false, error: 'Enter an amount of $1 or more.' });
+  });
+
+  it('a Thursday Annadanam hands off to Paybee, which keeps its four-family limit', () => {
+    expect(gift({ door: 'annadanam', meal: 'thursday', date: '2026-12-24' })).toMatchObject({ offering: 'Thursday Annadanam, Thursday, December 24', amount: 789, handoff: 'paybee' });
+    expect(describeGift({ door: 'annadanam', meal: 'thursday' }, today)).toEqual({ ok: false, error: 'Choose a Thursday.' });
+  });
+
+  it('a weekend meal names the day and the meal', () => {
+    expect(gift({ door: 'annadanam', meal: 'weekend', date: '2026-12-19', sitting: 'Lunch' })).toMatchObject({ offering: 'Weekend Annadanam, lunch on Saturday, December 19', amount: 269, date: '2026-12-19' });
+    expect(describeGift({ door: 'annadanam', meal: 'weekend', date: '2026-12-19' }, today)).toEqual({ ok: false, error: 'Choose breakfast, lunch or dinner.' });
+    expect(describeGift({ door: 'annadanam' }, today)).toEqual({ ok: false, error: 'Choose a Thursday evening or a weekend meal.' });
+  });
+
+  it('a daily seva from the list, or an amount of your own', () => {
+    expect(gift({ door: 'seva', seva: 'abhishekam' })).toMatchObject({ offering: 'Abhishekam for one Thursday', amount: 221 });
+    expect(gift({ door: 'seva', seva: 'own', amount: 30 })).toMatchObject({ offering: 'Daily seva', amount: 30 });
+    expect(describeGift({ door: 'seva' }, today)).toEqual({ ok: false, error: 'Choose a seva, or an amount of your own.' });
+  });
+
+  it('a share in a temple project', () => {
+    expect(gift({ door: 'project:palki', amount: 501 })).toMatchObject({ offering: 'Share in the Silver palki', amount: 501 });
+    expect(describeGift({ door: 'project:nowhere', amount: 501 }, today)).toEqual({ ok: false, error: 'This project is not taking gifts here.' });
+  });
+});
+
+describe('thankYouLine', () => {
+  const today = '2026-12-13';
+  const line = (c: Parameters<typeof describeGift>[0]) => {
+    const r = describeGift(c, today);
+    if (!r.ok) throw new Error(r.error);
+    return thankYouLine(r.gift);
+  };
+
+  it('says what the gift becomes', () => {
+    expect(line({ door: 'robe', robe: 'kakad', date: '2026-12-24' })).toBe('Your Kakad robe will be offered at the morning aarti on Thursday, December 24.');
+    expect(line({ door: 'annadanam', meal: 'weekend', date: '2026-12-19', sitting: 'Dinner' })).toBe('Your dinner on Saturday, December 19 will be served to the devotees as prasad.');
+    expect(line({ door: 'seva', seva: 'aarti' })).toBe('Your gift for an aarti will be offered in your name.');
+    expect(line({ door: 'project:palki', amount: 251 })).toBe('Your share goes to the Silver palki.');
+    expect(line({ door: 'general', amount: 21, monthly: true })).toBe("Your monthly gift goes to Baba's daily worship and the temple's upkeep.");
+  });
+});
+
+describe('weekendDays', () => {
+  it('lists the Saturdays and Sundays of the next four weekends, from tomorrow', () => {
+    expect(weekendDays('2026-12-13', 4)).toEqual(['2026-12-19', '2026-12-20', '2026-12-26', '2026-12-27', '2027-01-02', '2027-01-03', '2027-01-09', '2027-01-10']);
+  });
+
+  it('starts with tomorrow’s Sunday when today is Saturday', () => {
+    expect(weekendDays('2026-12-19', 1)).toEqual(['2026-12-20']);
+  });
+});
+
+describe('openSevas', () => {
+  const seva = (id: string, extra = {}) => ({ id, active: true, need: null, offered: null, ...extra });
+
+  it('keeps active sevas still needing an offering, in order', () => {
+    expect(openSevas([seva('a'), seva('b', { need: 4, offered: 2 })]).map((s) => s.id)).toEqual(['a', 'b']);
+  });
+
+  it('hides a seva once fully offered, and any the temple has paused', () => {
+    expect(openSevas([seva('a', { need: 4, offered: 4 }), seva('b', { active: false }), seva('c')]).map((s) => s.id)).toEqual(['c']);
+  });
+});
 
 describe('upcomingSlots', () => {
   it('lists the Thursdays from today on, with seats booked and left', () => {
@@ -78,5 +187,23 @@ describe('paypalUrl', () => {
 
   it('encodes characters that would break the address', () => {
     expect(paypalUrl('A & B; in memory of #1')).toContain('item_name=A+%26+B%3B+in+memory+of+%231');
+  });
+});
+
+describe('amounts', () => {
+  it('reads what a devotee types as dollars', () => {
+    expect(parseAmount('251')).toBe(251);
+    expect(parseAmount(' $1,001 ')).toBe(1001);
+    expect(parseAmount('51.50')).toBe(51.5);
+  });
+
+  it('refuses anything that is not a positive amount', () => {
+    for (const bad of ['', 'abc', '0', '-5', '12.345', '1e3']) expect(parseAmount(bad)).toBeNull();
+  });
+
+  it('writes dollars the way PayPal and the office read them', () => {
+    expect(formatUsd(1001)).toBe('$1,001');
+    expect(formatUsd(51.5)).toBe('$51.50');
+    expect(formatUsd(125000)).toBe('$125,000');
   });
 });
