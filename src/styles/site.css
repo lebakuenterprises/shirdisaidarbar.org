@@ -624,6 +624,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-doors-foot { display: flow-root; background: var(--band-sandal); --ink-muted: var(--muted-on-tint); --link: var(--link-on-tint); }
 .sd-doors { position: relative; z-index: 3; width: min(calc(100% - 32px), var(--content-max)); margin: calc(var(--today-overlap) * -1) auto 0; }
 .sd-doors__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.sd-doors .sd-threshold { margin-top: var(--space-4); }
 @media (min-width: 900px) { .sd-doors__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); } }
 .sd-door { --line: var(--gold); display: grid; grid-template-rows: auto 1fr; height: 100%; padding: var(--space-2) var(--space-2) var(--space-4); border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill) var(--radius-pill) var(--radius-md) var(--radius-md); background: var(--surface-raised); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-md);

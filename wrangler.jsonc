@@ -2,7 +2,7 @@
 // runs `npm run build`, then `npx wrangler deploy`, on every push to the production branch. Other branches build a
 // Preview (`npx wrangler preview`), which needs the `previews` block below; it may stay empty.
 // PAYBEE_CAMPAIGN_ID (the Thursday Annadanam campaign) is set in the dashboard, not here, so the yearly switch needs no
-// commit or redeploy; keep_vars stops a deploy from removing it. See README, Upkeep.
+// commit or redeploy; keep_vars stops a deploy from removing it. See docs/ops.md.
 {
   "name": "shirdisaidarbar",
   "compatibility_date": "2026-10-01",

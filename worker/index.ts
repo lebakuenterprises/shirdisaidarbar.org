@@ -5,7 +5,7 @@ import { annadanam } from './annadanam';
 
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
-  /** Set in the Cloudflare dashboard (Variables), kept across deploys by keep_vars. README, Upkeep. */
+  /** Set in the Cloudflare dashboard (Variables), kept across deploys by keep_vars. docs/ops.md. */
   PAYBEE_CAMPAIGN_ID?: string;
 }
 interface Ctx { waitUntil: (p: Promise<unknown>) => void }

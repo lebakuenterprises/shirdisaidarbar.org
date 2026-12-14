@@ -17,6 +17,6 @@ const pct = raised === undefined ? 0 : Math.min(100, Math.round((raised / goal) 
   <div class="sd-meter">
     <p class="sd-meter__figure"><span class="sd-meter__raised">{formatUsd(raised!)}</span><span class="sd-meter__of">raised of {formatUsd(goal)}</span></p>
     <div class="sd-meter__track" role="meter" aria-label={label} aria-valuemin="0" aria-valuemax={goal} aria-valuenow={raised} aria-valuetext={`${formatUsd(raised!)} raised of ${formatUsd(goal)}`}><div class="sd-meter__fill" style={`--pct:${pct}%`}></div></div>
-    <p class="sd-meter__foot">{raised === 0 ? 'The campaign has just begun.' : raised! >= goal ? 'Goal reached. Thank you.' : `${pct}% raised, ${formatUsd(goal - raised!)} to go`}</p>
+    <p class="sd-meter__foot">{raised === 0 ? 'Giving has just begun.' : raised! >= goal ? 'Goal reached. Thank you.' : `${pct}% raised, ${formatUsd(goal - raised!)} to go`}</p>
   </div>
 )}

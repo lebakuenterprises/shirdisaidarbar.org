@@ -273,14 +273,13 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     btn.paybeeAgain.hidden = screen !== 'paybee';
     btn.done.hidden = screen !== 'paybee';
     actions.hidden = screen === 'give' || screen === 'thanks';
-    if (thursdayEnds()) step.textContent = 'Step 1 of 2';
   };
 
   const show = (to: Screen, focus = true) => {
     screen = to;
     for (const s of screens) s.hidden = s.dataset.screen !== to;
     const n = to === 'names' ? 2 : to === 'give' ? 3 : 1;
-    step.textContent = to === 'thanks' ? '' : to === 'paybee' ? 'Step 2 of 2' : `Step ${n} of 3`;
+    step.textContent = to === 'thanks' || to === 'paybee' ? '' : `Step ${n} of 3`;
     step.hidden = !step.textContent;
     showError(null);
     if (to === 'names') wall();

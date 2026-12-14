@@ -5,6 +5,9 @@
 import CopyField from './CopyField.astro';
 import Icon from './Icon.astro';
 import giving from '../data/giving.json';
+import { linkAttrs } from '../lib/site';
+// The real address (with this gift's summary) is set by the script; this one opens PayPal's page all the same.
+const paypal = 'https://www.paypal.com/donate/';
 ---
 <div class="sd-pay" data-sd-pay>
   <fieldset class="sd-seg sd-pay__seg">
@@ -15,7 +18,7 @@ import giving from '../data/giving.json';
 
   <div class="sd-pay__panel" data-pay="paypal">
     <div class="sd-pay__go" data-f="paypal-go">
-      <a class="sd-btn sd-btn--primary sd-btn--block" data-f="paypal-link" href="https://www.paypal.com/donate/" target="_blank" rel="noopener"><Icon name="copy" /><span data-f="paypal-label">Copy the amount and open PayPal</span><span class="sd-sr"> (opens in a new tab)</span></a>
+      <a class="sd-btn sd-btn--primary sd-btn--block" data-f="paypal-link" {...linkAttrs(paypal)}><Icon name="copy" /><span data-f="paypal-label">Copy the amount and open PayPal</span><span class="sd-sr"> (opens in a new tab)</span></a>
       <ul class="sd-pay__notes">
         <li data-f="paypal-paste">Paste the amount in PayPal's amount box.</li>
         <li>Card details are entered only on PayPal's page.</li>
@@ -25,7 +28,7 @@ import giving from '../data/giving.json';
     <div class="sd-pay__wait" data-f="paypal-wait" hidden>
       <p class="sd-pay__ask" tabindex="-1">Did PayPal show its thank-you?</p>
       <button class="sd-btn sd-btn--primary sd-btn--block" type="button" data-f="paypal-done">Yes, I have given</button>
-      <a class="sd-btn sd-btn--secondary sd-btn--block" data-f="paypal-again" href="https://www.paypal.com/donate/" target="_blank" rel="noopener">Not yet, open PayPal again<span class="sd-sr"> (opens in a new tab)</span></a>
+      <a class="sd-btn sd-btn--secondary sd-btn--block" data-f="paypal-again" {...linkAttrs(paypal)}>Not yet, open PayPal again<span class="sd-sr"> (opens in a new tab)</span></a>
     </div>
   </div>
 

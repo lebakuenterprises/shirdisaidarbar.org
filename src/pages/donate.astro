@@ -9,6 +9,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import HeroPreload from '../components/HeroPreload.astro';
 import SectionHead from '../components/SectionHead.astro';
 import OfferingDoor from '../components/OfferingDoor.astro';
+import KolamThreshold from '../components/KolamThreshold.astro';
 import CampaignCard from '../components/CampaignCard.astro';
 import WhereGiftsGo from '../components/WhereGiftsGo.astro';
 import WaysToGive from '../components/WaysToGive.astro';
@@ -26,7 +27,7 @@ const settingsSrc = site.sheet.settingsCsv || (demo ? '/demo/settings.csv' : '')
 const zelle = `${giving.ways.zelle.email} or ${giving.ways.zelle.phone}`;
 const a = giving.annadanam;
 ---
-<Base title="Offer to Baba · Shirdi Sai Darbar" description="Give to Shirdi Sai Darbar in Sunnyvale: any amount, Annadanam, a robe for Baba or a daily seva, in three steps by PayPal or Zelle. A 501(c)(3) nonprofit, EIN 27-3235464.">
+<Base title="Offer to Baba · Shirdi Sai Darbar" description={`Give to Shirdi Sai Darbar in Sunnyvale: any amount, Annadanam, a robe for Baba or a daily seva, in three steps by PayPal or Zelle. A 501(c)(3) nonprofit, EIN ${giving.ein}.`}>
   <Fragment slot="head"><HeroPreload /></Fragment>
   <SiteHeader />
   <main id="main">
@@ -49,30 +50,31 @@ const a = giving.annadanam;
         <ul class="sd-doors__list">
           {giving.doors.map((d) => <li><OfferingDoor door={d} eager /></li>)}
         </ul>
+        <KolamThreshold />
       </section>
       <noscript>
         <section class="sd-band__in sd-nojs" aria-labelledby="nojs-h">
           <h2 class="sd-h3" id="nojs-h">Give without the step-by-step sheet</h2>
           <div class="sd-nojs__door" id="general">
             <h3 class="sd-h3">Give any amount</h3>
-            <p>Give on <a href={paypalUrl("Gift for Baba's daily worship and upkeep")} target="_blank" rel="noopener">PayPal</a>, where you can also make it monthly, or by Zelle to {zelle}.</p>
+            <p>Give on <a {...linkAttrs(paypalUrl("Gift for Baba's daily worship and upkeep"))}>PayPal</a>, where you can also make it monthly, or by Zelle to {zelle}.</p>
           </div>
           <div class="sd-nojs__door" id="annadanam">
             <h3 class="sd-h3">Feed the devotees</h3>
-            <p>A Thursday evening is {formatUsd(a.thursdayPrice)} per family: <a {...linkAttrs(a.paybeeUrl)}>choose a Thursday on Paybee</a>. A weekend meal is {formatUsd(a.weekendPrice)}: give on <a href={paypalUrl('Weekend Annadanam')} target="_blank" rel="noopener">PayPal</a> and text the day and the meal to {site.phone.display}.</p>
+            <p>A Thursday evening is {formatUsd(a.thursdayPrice)} per family: <a {...linkAttrs(a.paybeeUrl)}>choose a Thursday on Paybee</a>. A weekend meal is {formatUsd(a.weekendPrice)}: give on <a {...linkAttrs(paypalUrl('Weekend Annadanam'))}>PayPal</a> and text the day and the meal to {site.phone.display}.</p>
           </div>
           <div class="sd-nojs__door" id="robe">
             <h3 class="sd-h3">Offer Baba a robe</h3>
-            <p>{giving.robes.map((r) => `${r.name}, ${formatUsd(r.price)}, ${r.when}`).join('. ')}. Give on <a href={paypalUrl("Baba's robe")} target="_blank" rel="noopener">PayPal</a> and text the date to {site.phone.display}. The office confirms your date.</p>
+            <p>{giving.robes.map((r) => `${r.name}, ${formatUsd(r.price)}, ${r.when}`).join('. ')}. Give on <a {...linkAttrs(paypalUrl("Baba's robe"))}>PayPal</a> and text the date to {site.phone.display}. The office confirms your date.</p>
           </div>
           <div class="sd-nojs__door" id="seva">
             <h3 class="sd-h3">Support daily seva</h3>
-            <p>{openSevas(giving.sevas).map((s) => `${s.name}, ${formatUsd(s.price)}`).join('. ')}. Give on <a href={paypalUrl('Daily seva')} target="_blank" rel="noopener">PayPal</a> and name the seva in the note.</p>
+            <p>{openSevas(giving.sevas).map((s) => `${s.name}, ${formatUsd(s.price)}`).join('. ')}. Give on <a {...linkAttrs(paypalUrl('Daily seva'))}>PayPal</a> and name the seva in the note.</p>
           </div>
           {giving.projects.filter((p) => !p.paybeeUrl).map((p) => (
             <div class="sd-nojs__door" id={`project-${p.id}`}>
               <h3 class="sd-h3">{p.name}</h3>
-              <p>Give a share on <a href={paypalUrl(`Share in ${p.called}`)} target="_blank" rel="noopener">PayPal</a>, or by Zelle to {zelle} with "{p.name}" in the memo.</p>
+              <p>Give a share on <a {...linkAttrs(paypalUrl(`Share in ${p.called}`))}>PayPal</a>, or by Zelle to {zelle} with "{p.name}" in the memo.</p>
             </div>
           ))}
         </section>
