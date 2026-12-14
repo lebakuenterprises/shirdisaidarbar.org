@@ -1,0 +1,230 @@
+// /donate and the GiftFlow sheet, at 1440x900 and 390x844 (playwright.config.ts projects). The "Done when" list of
+// docs/donation-page-spec.md: every door reaches a payment or the Paybee hand-off in three steps or fewer, the Wall of
+// Donors threshold, anonymous giving, the PayPal link and copied amount, the seats feed down, no overflow at 320px,
+// and no WCAG AA findings from axe in Day and Night.
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const seats = { slots: [
+  { date: '2099-12-17', booked: 0, of: 4, remaining: 4 },
+  { date: '2099-12-24', booked: 1, of: 4, remaining: 3 },
+  { date: '2099-12-31', booked: 4, of: 4, remaining: 0 },
+], asOf: new Date().toISOString() };
+
+async function setup(page: Page, feed: 'live' | 'down' = 'live') {
+  await page.route('**/api/annadanam', (r) => (feed === 'live'
+    ? r.fulfill({ json: seats })
+    : r.fulfill({ status: 502, json: { slots: [], down: true } })));
+  // PayPal and Paybee open in new tabs; answer them locally so tests never leave the machine.
+  await page.context().route(/https:\/\/(www\.paypal\.com|paybee\.io)\//, (r) => r.fulfill({ body: 'away', contentType: 'text/plain' }));
+  await page.goto('/donate');
+  await page.evaluate(() => sessionStorage.clear());
+}
+
+const sheet = (page: Page) => page.locator('dialog[data-sd-giftflow]');
+const door = (page: Page, name: RegExp) => page.locator('.sd-doors').getByRole('link', { name });
+const next = (page: Page) => sheet(page).getByRole('button', { name: 'Continue', exact: true });
+
+/** Steps seen on the way: each "Step n of 3" the sheet shows, so a test can say the flow took three or fewer. */
+async function stepOf(page: Page) {
+  return Number((await sheet(page).locator('[data-f="step"]').textContent())?.match(/Step (\d) of 3/)?.[1] ?? 0);
+}
+
+async function toPayment(page: Page) {
+  await expect(sheet(page).getByText('Step 2 of 3')).toBeVisible();
+  await sheet(page).getByRole('button', { name: 'Skip' }).click();
+  await expect(sheet(page).getByText('Step 3 of 3')).toBeVisible();
+  expect(await stepOf(page)).toBeLessThanOrEqual(3);
+}
+
+test.describe('each door reaches a payment in three steps or fewer', () => {
+  test('Give any amount, then PayPal and the thank-you', async ({ page }) => {
+    await setup(page);
+    await door(page, /Give any amount/).click();
+    await expect(sheet(page)).toBeVisible();
+    await sheet(page).getByLabel('Amount in dollars').filter({ visible: true }).fill('51');
+    await next(page).click();
+    await toPayment(page);
+    const paypal = sheet(page).getByRole('link', { name: /Copy \$51 and open PayPal/ });
+    const [tab] = await Promise.all([page.context().waitForEvent('page'), paypal.click()]);
+    await tab.close();
+    await expect(sheet(page).getByText('Did PayPal show its thank-you?')).toBeVisible();
+    await sheet(page).getByRole('button', { name: 'Yes, I have given' }).click();
+    await expect(sheet(page).getByRole('heading', { name: 'Thank you' })).toBeFocused();
+    await expect(sheet(page).getByText("Your gift goes to Baba's daily worship and the temple's upkeep.")).toBeVisible();
+  });
+
+  test('Feed the devotees on a Thursday hands off to Paybee on step 1', async ({ page }) => {
+    await setup(page);
+    await door(page, /Feed the devotees/).click();
+    await sheet(page).getByText('Thursday evening', { exact: true }).click();
+    await expect(sheet(page).getByText('1 of 4 sponsored')).toBeVisible();
+    await expect(sheet(page).getByText('All four sponsored. Thank you.')).toBeVisible();
+    await expect(sheet(page).getByRole('radio', { name: /December 31/ })).toBeDisabled();
+    await sheet(page).getByText('Thursday, December 24').click();
+    const paybee = sheet(page).getByRole('link', { name: /Continue on Paybee/ });
+    await expect(paybee).toHaveAttribute('href', 'https://paybee.io/@ssd_paybee@71');
+    await expect(paybee).toHaveAttribute('target', '_blank');
+    await expect(next(page)).toBeHidden();
+    const [tab] = await Promise.all([page.context().waitForEvent('page'), paybee.click()]);
+    await tab.close();
+    await expect(sheet(page).getByText('Finish on Paybee. Choose Thursday, December 24 there.')).toBeVisible();
+  });
+
+  test('Feed the devotees on a weekend, then Zelle', async ({ page }) => {
+    await setup(page);
+    await door(page, /Feed the devotees/).click();
+    await sheet(page).getByText('Weekend meal', { exact: true }).click();
+    await sheet(page).locator('.sd-daychip').first().click();
+    await sheet(page).getByText('Lunch', { exact: true }).click();
+    await next(page).click();
+    await toPayment(page);
+    await expect(sheet(page).locator('[data-f="sum-what"]')).toHaveText('Weekend Annadanam, lunch');
+    await sheet(page).getByText('Zelle', { exact: true }).click();
+    await expect(sheet(page).locator('[data-f="zelle-amount"]')).toHaveText('269');
+    await expect(sheet(page).locator('[data-f="zelle-memo"]')).toContainText('Weekend Annadanam, lunch on');
+    await sheet(page).getByRole('button', { name: 'I have sent it by Zelle' }).click();
+    await expect(sheet(page).getByText(/will be served to the devotees as prasad/)).toBeVisible();
+  });
+
+  test('Offer Baba a robe', async ({ page }) => {
+    await setup(page);
+    await door(page, /Offer Baba a robe/).click();
+    await next(page).click();
+    await expect(sheet(page).getByRole('alert')).toHaveText('Choose the Kakad or the Shej robe.');
+    await sheet(page).getByText('Kakad robe', { exact: true }).click();
+    const date = sheet(page).getByLabel('Date');
+    const min = await date.getAttribute('min');
+    await date.fill(min!);
+    await next(page).click();
+    await toPayment(page);
+    await expect(sheet(page).getByRole('link', { name: /Copy \$125 and open PayPal/ })).toBeVisible();
+  });
+
+  test('Support daily seva', async ({ page }) => {
+    await setup(page);
+    await door(page, /Support daily seva/).click();
+    await sheet(page).getByText('Abhishekam for one Thursday').click();
+    await next(page).click();
+    await toPayment(page);
+    await expect(sheet(page).locator('[data-f="sum-amount"]')).toHaveText('$221');
+  });
+
+  test('Give a share in a temple project', async ({ page }) => {
+    await setup(page);
+    await page.getByRole('link', { name: /Give a share to the Silver palki/ }).click();
+    await expect(sheet(page).getByRole('heading', { name: 'Give a share: Silver palki' })).toBeVisible();
+    await sheet(page).getByText('$501', { exact: true }).click();
+    await next(page).click();
+    await toPayment(page);
+    await expect(sheet(page).locator('[data-f="sum-what"]')).toHaveText('Share in the Silver palki');
+  });
+});
+
+test('the Wall of Donors shows from $2,001, naming the tier', async ({ page }) => {
+  await setup(page);
+  await door(page, /Give any amount/).click();
+  const wall = sheet(page).getByLabel(/Add our names to the Wall of Donors/);
+  await sheet(page).getByLabel('Amount in dollars').filter({ visible: true }).fill('2000');
+  await next(page).click();
+  await expect(wall).toBeHidden();
+  await sheet(page).getByRole('button', { name: 'Back' }).click();
+  await sheet(page).getByLabel('Amount in dollars').filter({ visible: true }).fill('2001');
+  await next(page).click();
+  await expect(wall).toBeVisible();
+  await expect(sheet(page).getByText('Add our names to the Wall of Donors (Bronze Arch)')).toBeVisible();
+});
+
+test('giving anonymously turns the Wall of Donors off', async ({ page }) => {
+  await setup(page);
+  await door(page, /Give any amount/).click();
+  await sheet(page).getByLabel('Amount in dollars').filter({ visible: true }).fill('5001');
+  await next(page).click();
+  const wall = sheet(page).getByLabel(/Add our names to the Wall of Donors/);
+  await wall.check();
+  await sheet(page).getByLabel('Give anonymously').check();
+  await expect(wall).toBeDisabled();
+  await expect(wall).not.toBeChecked();
+});
+
+test('the PayPal link carries the summary, and the amount is copied', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'clipboard permissions');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await setup(page);
+  await door(page, /Give any amount/).click();
+  await sheet(page).getByLabel('Amount in dollars').filter({ visible: true }).fill('108');
+  await next(page).click();
+  await sheet(page).getByLabel('Names for the sankalp').fill('Ravi Rao');
+  await next(page).click();
+  const paypal = sheet(page).getByRole('link', { name: /Copy \$108 and open PayPal/ });
+  const url = new URL((await paypal.getAttribute('href'))!);
+  expect(url.searchParams.get('hosted_button_id')).toBe('TDSGKU5BHTFFS');
+  expect(url.searchParams.get('item_name')).toBe("Ravi Rao; Gift for Baba's daily worship and upkeep");
+  expect(url.searchParams.get('currency_code')).toBe('USD');
+  const [tab] = await Promise.all([context.waitForEvent('page'), paypal.click()]);
+  await tab.close();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('108');
+});
+
+test('when the seats feed is down, the picker links to Paybee and shows no dots', async ({ page }) => {
+  await setup(page, 'down');
+  await door(page, /Feed the devotees/).click();
+  await sheet(page).getByText('Thursday evening', { exact: true }).click();
+  await expect(sheet(page).getByRole('link', { name: /See open dates on Paybee/ })).toBeVisible();
+  await expect(sheet(page).locator('.sd-slot__dots')).toHaveCount(0);
+  await expect(sheet(page).getByRole('link', { name: /Continue on Paybee/ })).toBeVisible();
+});
+
+test('closing keeps the choices; a door link works without the sheet', async ({ page }) => {
+  await setup(page);
+  await door(page, /Offer Baba a robe/).click();
+  await sheet(page).getByText('Shej robe', { exact: true }).click();
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await expect(door(page, /Offer Baba a robe/)).toBeFocused();
+  await door(page, /Offer Baba a robe/).click();
+  await expect(sheet(page).getByRole('radio', { name: /Shej robe/ })).toBeChecked();
+  await expect(door(page, /Give any amount/)).toHaveAttribute('href', '/donate#general');
+});
+
+test('at most 20 controls between the header and the footer', async ({ page }) => {
+  await setup(page);
+  const count = await page.locator('main').evaluate((main) =>
+    [...main.querySelectorAll('a[href], button, input, select, textarea, summary')].filter((el) => (el as HTMLElement).offsetParent !== null).length);
+  expect(count).toBeLessThanOrEqual(20);
+});
+
+test('nothing scrolls sideways at 320px, page or sheet', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await setup(page);
+  const width = () => page.evaluate(() => document.documentElement.scrollWidth);
+  expect(await width()).toBeLessThanOrEqual(320);
+  await door(page, /Feed the devotees/).click();
+  await sheet(page).getByText('Weekend meal', { exact: true }).click();
+  expect(await sheet(page).evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true);
+});
+
+for (const theme of ['day', 'night'] as const) {
+  test(`no WCAG AA findings from axe, ${theme}`, async ({ page }) => {
+    await setup(page);
+    await page.evaluate((t) => localStorage.setItem('sd-theme', t), theme);
+    await page.reload();
+    const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+    const pageScan = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(pageScan.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+    await door(page, /Feed the devotees/).click();
+    await sheet(page).getByText('Thursday evening', { exact: true }).click();
+    await expect(sheet(page).getByText('1 of 4 sponsored')).toBeVisible();
+    const sheetScan = await new AxeBuilder({ page }).include('dialog[data-sd-giftflow]').withTags(tags).analyze();
+    expect(sheetScan.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  });
+}
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('each door goes to a plain way to give on the page', async ({ page }) => {
+    await page.goto('/donate#robe');
+    await expect(page.locator('#robe')).toContainText('Kakad robe, $125');
+    await expect(page.locator('#robe').getByRole('link', { name: 'PayPal' })).toHaveAttribute('href', /hosted_button_id=TDSGKU5BHTFFS/);
+  });
+});
