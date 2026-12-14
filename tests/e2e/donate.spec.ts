@@ -147,6 +147,28 @@ test('giving anonymously turns the Wall of Donors off', async ({ page }) => {
   await expect(wall).not.toBeChecked();
 });
 
+test('asking for the Wall of Donors reaches the office in the PayPal line', async ({ page }) => {
+  await setup(page);
+  await door(page, /Give any amount/).click();
+  await sheet(page).getByLabel('Amount in dollars').filter({ visible: true }).fill('2500');
+  await next(page).click();
+  await sheet(page).getByLabel('Names for the sankalp').fill('Ravi Rao');
+  await sheet(page).getByLabel(/Add our names to the Wall of Donors/).check();
+  await next(page).click();
+  const href = await sheet(page).getByRole('link', { name: /open PayPal/ }).getAttribute('href');
+  expect(new URL(href!).searchParams.get('item_name')).toBe("Ravi Rao; Gift for Baba's daily worship and upkeep; Wall of Donors: Bronze Arch");
+});
+
+test('after an error, one press of Continue moves on', async ({ page }) => {
+  await setup(page);
+  await door(page, /Give any amount/).click();
+  await next(page).click();
+  await expect(sheet(page).getByRole('alert')).toHaveText(/Enter an amount of \$1 or more/);
+  await sheet(page).getByLabel('Amount in dollars').filter({ visible: true }).fill('51');
+  await next(page).click();
+  await expect(sheet(page).getByText('Step 2 of 3')).toBeVisible();
+});
+
 test('the PayPal link carries the summary, and the amount is copied', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', 'clipboard permissions');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

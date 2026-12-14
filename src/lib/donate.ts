@@ -35,19 +35,27 @@ export function wallTier(amount: number): string | null {
   return tier;
 }
 
-export interface GiftNames { sankalp?: string; gotra?: string; dedication?: { kind: 'honour' | 'memory'; name: string } }
+export interface GiftNames {
+  sankalp?: string; gotra?: string; dedication?: { kind: 'honour' | 'memory'; name: string };
+  /** The Wall of Donors tier the devotee asked to be named under, or that they give anonymously. */
+  wall?: string; anonymous?: boolean;
+}
 
 const cut = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, Math.max(0, max - 1)).trimEnd()}…`);
 
 /** The line the office reads under the gift (PayPal's item_name, 127; the Zelle memo, 140): sankalp name, gotra,
- * dedication, then the offering. Over the limit, the names are shortened first so the offering stays whole. */
+ * dedication, the offering, then any Wall of Donors or anonymous request. Over the limit, the names are shortened
+ * first so the offering and the request stay whole. */
 export function offeringSummary(gift: { offering: string }, names: GiftNames, max: number): string {
   const dedication = names.dedication?.name.trim() ? `in ${names.dedication.kind} of ${names.dedication.name.trim()}` : '';
   const who = [names.sankalp?.trim() ?? '', names.gotra?.trim() ? `gotra ${names.gotra.trim()}` : '', dedication].filter(Boolean).join('; ');
-  if (!who) return cut(gift.offering, max);
-  const room = max - gift.offering.length - 2;
-  if (room < 2) return cut(gift.offering, max);
-  return `${cut(who, room)}; ${gift.offering}`;
+  const ask = names.anonymous ? 'anonymous' : names.wall ? `Wall of Donors: ${names.wall}` : '';
+  const what = ask ? `${gift.offering}; ${ask}` : gift.offering;
+  if (what.length > max) return cut(gift.offering, max);
+  if (!who) return what;
+  const room = max - what.length - 2;
+  if (room < 2) return what;
+  return `${cut(who, room)}; ${what}`;
 }
 
 /** PayPal's hosted donate button for the Darbar. PayPal shows item_name under the charity's name; it cannot prefill

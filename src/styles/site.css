@@ -660,7 +660,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-campaign__blank .sd-flame { transform: scale(1.6); }
 .sd-campaign__body { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); }
 .sd-campaign__name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--heading); }
-.sd-campaign__line { margin: 0; color: var(--ink-muted); }
+.sd-campaign__line { margin: 0; color: var(--ink-muted); text-wrap: pretty; }
 .sd-campaign .sd-meter__raised { font-size: 30px; }
 .sd-campaign__go { justify-self: start; align-self: end; margin-top: var(--space-2); }
 
@@ -687,7 +687,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 /* Copy: label above, the value, and a 44px Copy button. */
 .sd-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 .sd-copy__label { grid-column: 1; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
-.sd-copy__value { grid-column: 1; font-size: 18px; color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; user-select: all; }
+.sd-copy__value { grid-column: 1; font-size: 18px; color: var(--ink); overflow-wrap: break-word; font-variant-numeric: tabular-nums; user-select: all; }
 .sd-copy__btn { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 16px; }
 .sd-copy.is-copied .sd-copy__btn { border-color: var(--open); color: var(--open); }
 
@@ -733,6 +733,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-giftflow__lead { margin: 0; color: var(--ink-muted); }
 .sd-giftflow__legend { padding: 0; margin-bottom: var(--space-3); font-weight: 600; }
 .sd-giftflow__error { margin: 0; }
+.sd-giftflow__error.is-stale { visibility: hidden; }
 .sd-giftflow__error .sd-ic { flex: none; width: 20px; height: 20px; margin-top: 2px; }
 /* The step's buttons stay in reach at the foot of the sheet while the choices scroll. */
 .sd-giftflow__actions { position: sticky; bottom: calc(-1 * (var(--space-5) + env(safe-area-inset-bottom))); z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-3);
@@ -783,12 +784,13 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 
 /* Step 2: the dedication disclosure and the two checkboxes. */
 .sd-dedication { display: grid; gap: var(--space-4); }
+.sd-dedication:not([open]) { gap: 0; }
 .sd-dedication summary { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; color: var(--link); cursor: pointer; }
 .sd-dedication[open] summary { margin-bottom: var(--space-3); }
 .sd-dedication > :not(summary) + :not(summary) { margin-top: var(--space-4); }
 .sd-check { display: grid; grid-template-columns: 24px 1fr; gap: 2px var(--space-3); align-items: start; }
 .sd-check input { width: 24px; height: 24px; margin: 12px 0 0; }
-.sd-check label { display: flex; align-items: center; min-height: 48px; font-weight: 600; }
+.sd-check label { display: block; min-height: 48px; padding-block: 12px; font-weight: 600; }
 .sd-check .sd-field__help { grid-column: 2; margin: 0; }
 .sd-check:has(input:disabled) label { color: var(--ink-muted); }
 

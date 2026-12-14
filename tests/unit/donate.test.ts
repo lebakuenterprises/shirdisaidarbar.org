@@ -178,6 +178,15 @@ describe('offeringSummary', () => {
     expect(s).toContain('…');
   });
 
+  it('tells the office about the Wall of Donors and anonymous gifts, kept whole after the offering', () => {
+    expect(offeringSummary(robe, { sankalp: 'Ravi Rao', wall: 'Bronze Arch' }, 127)).toBe('Ravi Rao; Kakad robe, Thursday, December 24; Wall of Donors: Bronze Arch');
+    expect(offeringSummary(robe, { sankalp: 'Ravi Rao', anonymous: true }, 127)).toBe('Ravi Rao; Kakad robe, Thursday, December 24; anonymous');
+    const long = { sankalp: 'Venkata Subramanya Ramachandra Murthy and family of Sunnyvale and Fremont, with children and grandchildren' };
+    const s = offeringSummary(robe, { ...long, wall: 'Diamond' }, 127);
+    expect(s.length).toBeLessThanOrEqual(127);
+    expect(s.endsWith('; Kakad robe, Thursday, December 24; Wall of Donors: Diamond')).toBe(true);
+  });
+
   it('cuts the offering only when it alone is too long', () => {
     expect(offeringSummary(robe, {}, 10)).toBe('Kakad rob…');
   });

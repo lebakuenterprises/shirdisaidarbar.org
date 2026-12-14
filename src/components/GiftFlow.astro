@@ -53,7 +53,7 @@ const need = (s: { need: number | null; offered: number | null }) => (s.need ? `
       <!-- Step 1: annadanam -->
       <section class="sd-giftflow__screen" data-screen="annadanam" hidden>
         <fieldset class="sd-seva">
-          <legend>Choose a meal</legend>
+          <legend>Thursday or weekend</legend>
           <SevaOption group="meal" value="thursday" title="Thursday evening" line="Per family. Up to four families each Thursday." price={a.thursdayPrice} />
           <SevaOption group="meal" value="weekend" title="Weekend meal" line="Breakfast, lunch or dinner on a Saturday or Sunday" price={a.weekendPrice} />
         </fieldset>
@@ -66,7 +66,7 @@ const need = (s: { need: number | null; offered: number | null }) => (s.need ? `
             <div class="sd-daychips" data-f="weekend-days"></div>
           </fieldset>
           <fieldset class="sd-seg sd-seg--wrap">
-            <legend class="sd-giftflow__legend">Choose the meal</legend>
+            <legend class="sd-giftflow__legend">Breakfast, lunch or dinner</legend>
             {a.meals.map((m) => <label><input type="radio" name="sitting" value={m} />{m}</label>)}
           </fieldset>
         </div>

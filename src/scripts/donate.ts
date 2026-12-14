@@ -200,13 +200,18 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
   const names = (): GiftNames => {
     const n: GiftNames = { sankalp: val('sankalp'), gotra: val('gotra') };
     if ($<HTMLDetailsElement>(dialog, 'dedication').open && val('ded-name').trim()) n.dedication = { kind: val('ded-kind') as 'honour' | 'memory', name: val('ded-name') };
+    if ((field('anon') as HTMLInputElement).checked) n.anonymous = true;
+    else if ((field('wall') as HTMLInputElement).checked && gift) n.wall = wallTier(gift.amount) ?? undefined;
     return n;
   };
 
   const showError = (text: string | null) => {
     error.hidden = !text;
+    error.classList.remove('is-stale');
     errorText.textContent = text ?? '';
   };
+  // A change answers the error: hide it but keep its space until the next step, so Continue stays under the finger.
+  const answerError = () => { if (!error.hidden) error.classList.add('is-stale'); };
 
   const save = () => {
     const values: Record<string, string> = {};
@@ -262,22 +267,20 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
   const buttons = () => {
     const first = screen === doorScreen(door);
     btn.back.hidden = first || screen === 'thanks';
-    btn.skip.hidden = screen !== 'names';
+    btn.skip.hidden = screen !== 'names' || ['sankalp', 'gotra', 'ded-name'].some((n) => val(n).trim());
     btn.next.hidden = !(first || screen === 'names') || thursdayEnds();
     btn.paybee.hidden = !thursdayEnds();
     btn.paybeeAgain.hidden = screen !== 'paybee';
     btn.done.hidden = screen !== 'paybee';
     actions.hidden = screen === 'give' || screen === 'thanks';
-    if (thursdayEnds()) {
-      step.textContent = 'Last step';
-    }
+    if (thursdayEnds()) step.textContent = 'Step 1 of 2';
   };
 
   const show = (to: Screen, focus = true) => {
     screen = to;
     for (const s of screens) s.hidden = s.dataset.screen !== to;
     const n = to === 'names' ? 2 : to === 'give' ? 3 : 1;
-    step.textContent = to === 'thanks' || to === 'paybee' ? '' : `Step ${n} of 3`;
+    step.textContent = to === 'thanks' ? '' : to === 'paybee' ? 'Step 2 of 2' : `Step ${n} of 3`;
     step.hidden = !step.textContent;
     showError(null);
     if (to === 'names') wall();
@@ -388,10 +391,10 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     if (t.name === 'pay') payMethod();
     if (t.name === 'anon' || t.name === 'wall') wall();
     if (['meal', 'seva', 'share', 'thursday'].includes(t.name)) reveal();
-    showError(null);
+    answerError();
     save();
   });
-  form.addEventListener('input', () => save());
+  form.addEventListener('input', () => { save(); if (screen === 'names') buttons(); });
   btn.back.addEventListener('click', back);
   btn.skip.addEventListener('click', () => {
     for (const n of ['sankalp', 'gotra', 'ded-name']) (field(n) as HTMLInputElement).value = '';

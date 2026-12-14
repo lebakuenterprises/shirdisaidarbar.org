@@ -10,7 +10,7 @@ const named = /^[A-Z][a-z]/.test(label) ? label[0]!.toLowerCase() + label.slice(
 ---
 <div class="sd-copy" data-sd-copy>
   <span class="sd-copy__label">{label}</span>
-  <span class="sd-copy__value" data-f={field}>{value}</span>
+  <span class="sd-copy__value" data-f={field}>{value.includes('@') ? <>{value.split('@')[0]}@<wbr />{value.split('@').slice(1).join('@')}</> : value}</span>
   <button class="sd-btn sd-btn--secondary sd-copy__btn" type="button" aria-label={`Copy ${named}`}><Icon name="copy" /><span data-f="copy-label" aria-hidden="true">Copy</span></button>
   <span class="sd-sr" role="status" data-f="copy-status"></span>
 </div>
