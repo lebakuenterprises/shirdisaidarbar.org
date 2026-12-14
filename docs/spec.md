@@ -35,18 +35,19 @@ Also `/privacy` and a 404 page with search. Old URLs redirect to the group pages
 | /sevas | Most booked, every Seva and puja as a card with filters (At the temple, At home, Weekly, Sponsor; `?for=`), EIN |
 | /events | upcoming Events (Sheet), notices and documents, Sponsorship |
 | /about | Baba, the eleven assurances, Satcharitra, the Darbar, the new temple |
+| /donate | Offer to Baba: four doors (any amount, Annadanam, robe, daily seva) opening the GiftFlow sheet, Temple projects, where gifts go, other ways to give, questions ([donation-page-spec.md](donation-page-spec.md)) |
 
 ## Decisions
 | Topic | Decision |
 |---|---|
-| Stack | Static Astro, TypeScript, npm, no adapter ([ADR 0001](adr/0001-static-astro-site.md)) |
+| Stack | Static Astro, TypeScript, npm, no adapter ([ADR 0001](adr/0001-static-astro-site.md)); one Worker for /api/* ([ADR 0003](adr/0003-paybee-worker.md)) |
 | Events + meter | Google Sheet published as CSV, fetched in the browser ([ADR 0002](adr/0002-google-sheet-as-event-source.md)); demo Sheet in Venkat's account, moved to saiseva@ at launch |
 | Recurring happenings | One Event row per occurrence; no repeat rules |
 | DS logic | bundle.js helpers ported to typed TS with unit tests; CSS and tokens copied verbatim |
 | Missing links | `TODO:<label>` placeholders in data files; dev-only badge; production build fails while any remain |
 | Highlights | Dropped by Venkat (it repeated Events): a deliberate deviation from the DS page order. The featured event card carries "this week's big thing"; the photo album is a link (Google Photos can't feed websites since 2025-03-31) |
 | Repetition | Each fact is stated once where it belongs (stream timing in Live darshan, the goal in the meter, "All are welcome" in the hero, the calendar PDF in Events) |
-| Giving | One PayPal checkout (general and per Seva); Paybee only for Event Sponsorships. The DS amount presets and One time/Monthly toggle wait until the temple sets amounts and per-seva links; until then the donor picks the amount and monthly on PayPal |
+| Giving | /donate and its GiftFlow sheet: one Gift, three steps, paid on PayPal's hosted button (amount copied, not prefilled) or by Zelle; Thursday Annadanam hands off to Paybee, which holds its four-family limit; seats read live by the /api Worker ([ADR 0003](adr/0003-paybee-worker.md)). The homepage Give band still offers the one PayPal checkout |
 | Look and feel | Sannidhi-first, not a re-skin of v1. Product truth in PRODUCT.md; page direction contract in `.impeccable/surfaces/src-pages-index-astro.md` (local design-tool files, not in git) ("the day line") |
 | Visit map | A street drawing from OpenStreetMap (ODbL, credited on the page), made once by `tools/osm-map.mjs` and coloured by the theme through a CSS mask, sits unframed under the guidelines with the Darbar marker (the DS dhuni mark in a saffron disc) and landmark labels from `src/data/visit.json`; the doorway holds the stage photo. Not a Google Maps screenshot: Google's guidelines steer sites to its embeds, two rasters would need recapturing, and a live map would be a third-party request |
 | Fewer sections (M2.3) | Today at the Darbar removed (the day line carries the aartis; hours moved to Visit). Stay connected removed: one WhatsApp channel button in Events, socials in the footer. The channel link stands in until the Community invite is found |

@@ -15,7 +15,7 @@ Mobile-first website for Shirdi Sai Darbar (Sunnyvale), a static Astro site: the
 - `npx playwright test`: smoke tests against `npm run preview`
 - `node tools/tokens-to-css.mjs`: regenerate `src/styles/tokens.css` after replacing `design-system/tokens.json`
 - `node tools/osm-map.mjs`: redraw `public/img/visit-map.svg` from OpenStreetMap (only if the temple moves)
-- Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), built by Workers Builds on every push to `mvp`. `public/_redirects` maps old-site URLs; `public/sitemap.xml` lists pages by hand (add new pages there). Build variable `PUBLIC_ORIGIN` = the serving host for link previews (og:image); unset means `site.url`.
+- Hosting: Cloudflare Workers static assets (`wrangler.jsonc`), plus a Worker for `/api/*` only (`worker/`, docs/adr/0003; yearly Paybee switch in docs/ops.md), built by Workers Builds on every push to `mvp`. `public/_redirects` maps old-site URLs; `public/sitemap.xml` lists pages by hand (add new pages there). Build variable `PUBLIC_ORIGIN` = the serving host for link previews (og:image); unset means `site.url`.
 - Set `ASTRO_TELEMETRY_DISABLED=1` in CI. New dependencies: exact versions at least 2 weeks old.
 
 ## Hard rules

@@ -40,6 +40,14 @@ _Avoid_: donation option, package
 A gift with no Seva attached, to the general fund or to the Temple construction.
 _Avoid_: contribution, offering (as a noun for money)
 
+**Gift**:
+One Seva or Donation given through the GiftFlow sheet: one offering, one amount, paid on PayPal, by Zelle or (Thursday Annadanam) on Paybee. Never a cart of several.
+_Avoid_: order, cart, checkout
+
+**Temple project**:
+A named fundraising goal on /donate (the Silver palki, Baba's new temple, Temple debt-free) that devotees give a share toward.
+_Avoid_: campaign (in UI copy), cause
+
 **Sponsorship**:
 Giving tied to one Event, made through that Event's own link (usually Paybee).
 _Avoid_: festival seva, campaign
