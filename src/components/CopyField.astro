@@ -5,10 +5,12 @@
 import Icon from './Icon.astro';
 interface Props { label: string; value?: string; field?: string }
 const { label, value = '', field } = Astro.props;
+// "Copy email", "Copy DTC number": sentence case for the button's name, acronyms kept.
+const named = /^[A-Z][a-z]/.test(label) ? label[0]!.toLowerCase() + label.slice(1) : label;
 ---
 <div class="sd-copy" data-sd-copy>
   <span class="sd-copy__label">{label}</span>
   <span class="sd-copy__value" data-f={field}>{value}</span>
-  <button class="sd-btn sd-btn--secondary sd-copy__btn" type="button" aria-label={`Copy ${label}`}><Icon name="copy" /><span data-f="copy-label" aria-hidden="true">Copy</span></button>
+  <button class="sd-btn sd-btn--secondary sd-copy__btn" type="button" aria-label={`Copy ${named}`}><Icon name="copy" /><span data-f="copy-label" aria-hidden="true">Copy</span></button>
   <span class="sd-sr" role="status" data-f="copy-status"></span>
 </div>

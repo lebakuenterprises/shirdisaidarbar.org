@@ -162,7 +162,7 @@ export function describeGift(c: Choice, today: Ymd): Described {
     }
     default: {
       const project = giving.projects.find((p) => `project:${p.id}` === c.door && !p.paybeeUrl);
-      if (!project) return fail('This project is not taking gifts here.');
+      if (!project) return fail('This project takes gifts on Paybee. Use its Give on Paybee button.');
       if (!amount) return fail(AMOUNT);
       return done({ offering: `Share in ${project.called}`, amount, thanks: `Your share goes to ${project.called}.` });
     }

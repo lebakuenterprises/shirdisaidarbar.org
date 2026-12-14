@@ -444,6 +444,11 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     open(to, link);
   });
   // /donate#robe (a shared link, or the way back from PayPal) opens that door.
-  const fromHash = location.hash.slice(1).replace(/^project-/, 'project:');
-  if (isDoor(fromHash)) open(fromHash, document.querySelector<HTMLElement>(`[data-gift="${fromHash}"]`));
+  // The same address on this page (search, the Back button) changes only the hash, so listen for that too.
+  const fromHash = () => {
+    const to = location.hash.slice(1).replace(/^project-/, 'project:');
+    if (isDoor(to) && !dialog.open) open(to, document.querySelector<HTMLElement>(`[data-gift="${to}"]`));
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 }

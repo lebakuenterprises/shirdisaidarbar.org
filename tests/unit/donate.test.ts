@@ -75,7 +75,7 @@ describe('describeGift', () => {
 
   it('a share in a temple project', () => {
     expect(gift({ door: 'project:palki', amount: 501 })).toMatchObject({ offering: 'Share in the Silver palki', amount: 501 });
-    expect(describeGift({ door: 'project:nowhere', amount: 501 }, today)).toEqual({ ok: false, error: 'This project is not taking gifts here.' });
+    expect(describeGift({ door: 'project:nowhere', amount: 501 }, today)).toEqual({ ok: false, error: 'This project takes gifts on Paybee. Use its Give on Paybee button.' });
   });
 });
 

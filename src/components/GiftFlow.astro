@@ -54,7 +54,7 @@ const need = (s: { need: number | null; offered: number | null }) => (s.need ? `
       <section class="sd-giftflow__screen" data-screen="annadanam" hidden>
         <fieldset class="sd-seva">
           <legend>Choose a meal</legend>
-          <SevaOption group="meal" value="thursday" title="Thursday evening" line="Per family, four families each Thursday" price={a.thursdayPrice} />
+          <SevaOption group="meal" value="thursday" title="Thursday evening" line="Per family. Up to four families each Thursday." price={a.thursdayPrice} />
           <SevaOption group="meal" value="weekend" title="Weekend meal" line="Breakfast, lunch or dinner on a Saturday or Sunday" price={a.weekendPrice} />
         </fieldset>
         <div class="sd-giftflow__sub" data-sub="thursday" hidden>
@@ -132,13 +132,13 @@ const need = (s: { need: number | null; offered: number | null }) => (s.need ? `
             <label><input type="radio" name="ded-kind" value="memory" />In memory of</label>
           </fieldset>
           <div class="sd-field">
-            <label for="gf-ded-name">Name</label>
+            <label for="gf-ded-name">Their name</label>
             <input class="sd-input" id="gf-ded-name" name="ded-name" type="text" autocomplete="off" />
           </div>
         </details>
         <div class="sd-check" data-f="wall" hidden>
           <input type="checkbox" id="gf-wall" name="wall" aria-describedby="gf-wall-note" />
-          <label for="gf-wall">Add our names to the Wall of Donors, <span data-f="wall-tier"></span></label>
+          <label for="gf-wall">Add our names to the Wall of Donors (<span data-f="wall-tier"></span>)</label>
           <p class="sd-field__help" id="gf-wall-note">We will email you to confirm the wording.</p>
         </div>
         <div class="sd-check">
