@@ -9,7 +9,7 @@ export interface NavLink { id: string; label: string; desc: string; href: string
 export interface NavGroup { id: string; label: string; /** the page's own name, e.g. "Sevas and pujas" */ page: string; blurb: string; href: string; title: string; lead: string; links: NavLink[] }
 export interface Seva {
   id: string; name: string; short?: string; desc: string; when?: string; special?: string; alsoWhen?: string;
-  amount: number | null; free?: boolean; any?: boolean; tags: string[]; action: { label: string; href: string }; keywords: string[];
+  amount: number | null; from?: boolean; free?: boolean; any?: boolean; tags: string[]; action: { label: string; href: string }; keywords: string[];
 }
 
 /** "site:paypal" -> the PayPal link in site.json; "site:directions" -> the Maps route; anything else as written. */
@@ -43,9 +43,9 @@ export const mostBooked: Seva[] = nav.mostBooked.map(seva);
 /** When a seva happens, in words. Weekly clock times come from schedule.json. */
 export const sevaWhen = (s: Seva): string => (s.special ? `${specialWhen(schedule, s.special)}${s.alsoWhen ? `, ${s.alsoWhen}` : ''}` : s.when ?? '');
 
-/** The suggested amount, in words. */
+/** The suggested amount, in words; "From" the lowest price when a seva has several (robe, Annadanam). */
 export const suggestedAmount = (s: Seva): string =>
-  s.amount ? `$${s.amount} suggested` : s.free ? 'Free' : s.any ? 'Any amount' : 'Ask the Darbar';
+  s.amount ? (s.from ? `From $${s.amount}` : `$${s.amount} suggested`) : s.free ? 'Free' : s.any ? 'Any amount' : 'Ask the Darbar';
 
 export interface IndexEntry { id: string; title: string; desc: string; href: string; group: string; kind: 'page' | 'seva'; keywords: string[] }
 

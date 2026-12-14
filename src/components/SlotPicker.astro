@@ -1,0 +1,29 @@
+---
+// The next four Thursday Annadanams with their seats: four dots each and "1 of 4 sponsored", read live from Paybee
+// through /api/annadanam (worker/index.ts). States: loading; live; a full Thursday ("All four sponsored. Thank you.",
+// not choosable); feed down (no dots, a link to see open dates on Paybee); stale ("as of 9:40 AM", over an hour old).
+// src/scripts/donate.ts (startSlots) fills it in; without the feed the link to Paybee is all there is.
+import Icon from './Icon.astro';
+import giving from '../data/giving.json';
+import { linkAttrs } from '../lib/site';
+import { opensNewTab } from '../lib/links';
+interface Props { group: string }
+const { group } = Astro.props;
+const paybee = giving.annadanam.paybeeUrl;
+---
+<fieldset class="sd-seva sd-slots" data-sd-slots data-group={group} aria-busy="true">
+  <legend>Choose a Thursday</legend>
+  <p class="sd-slots__note" data-f="slots-status" role="status">Finding the open Thursdays</p>
+  <div class="sd-slots__list" data-f="slots-list"></div>
+  <p class="sd-slots__asof" data-f="slots-asof" hidden></p>
+  <p class="sd-slots__down" data-f="slots-down" hidden>
+    <a {...linkAttrs(paybee)}>See open dates on Paybee<Icon name="arrow-square-out" />{opensNewTab(paybee) && <span class="sd-sr"> (opens in a new tab)</span>}</a>
+  </p>
+  <template data-f="slot-row">
+    <label class="sd-seva__opt sd-slot">
+      <input type="radio" />
+      <span class="sd-seva__name" data-f="slot-date"></span>
+      <span class="sd-seva__desc sd-slot__seats"><span class="sd-slot__dots" aria-hidden="true"></span><span data-f="slot-text"></span></span>
+    </label>
+  </template>
+</fieldset>

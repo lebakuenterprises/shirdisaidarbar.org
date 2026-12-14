@@ -1,0 +1,23 @@
+---
+// One offering as an arch-topped door: the photo (4:5) under a Dwarkamai arch, the title, one line and the price
+// hint. The whole card is one link to /donate#<id>; with JavaScript it opens the GiftFlow sheet there instead
+// (data-gift). size: "card" on /donate, "tile" where space is tight (homepage Give band, Sevas hub, Event cards).
+import ThaliDrawing from './ThaliDrawing.astro';
+import SampleTag from './SampleTag.astro';
+import giving from '../data/giving.json';
+type Door = (typeof giving.doors)[number];
+interface Props { door: Door; size?: 'card' | 'tile'; eager?: boolean }
+const { door, size = 'card', eager = false } = Astro.props;
+---
+<a class:list={['sd-door', `sd-door--${size}`]} href={`/donate#${door.id}`} data-gift={door.id}>
+  <span class="sd-door__arch">
+    {door.image === 'thali'
+      ? <span class="sd-door__drawing"><ThaliDrawing /></span>
+      : <img src={`/img/${door.image}.webp`} width="640" height="800" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+  </span>
+  <span class="sd-door__body">
+    <span class="sd-door__title">{door.title}</span>
+    <span class="sd-door__line">{door.line}</span>
+    <span class="sd-door__price">{door.priceHint}<SampleTag todo={'todo' in door ? door.todo : null} /></span>
+  </span>
+</a>

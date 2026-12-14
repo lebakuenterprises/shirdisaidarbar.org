@@ -1,0 +1,57 @@
+---
+// Other ways to give, as tabs: one panel at a time, each with the details to copy. Without JavaScript the tab row
+// stays hidden and every panel shows, one under the other (src/scripts/donate.ts, startTabs).
+import CopyField from './CopyField.astro';
+import Icon from './Icon.astro';
+import giving from '../data/giving.json';
+import { linkAttrs } from '../lib/site';
+import { opensNewTab } from '../lib/links';
+const w = giving.ways;
+const tabs = [
+  { id: 'zelle', label: 'Zelle' },
+  { id: 'check', label: 'Check' },
+  { id: 'stock', label: 'Stock' },
+  { id: 'match', label: 'Employer match' },
+  { id: 'in-person', label: 'In person' },
+  { id: 'festivals', label: 'Festival sponsorships' },
+];
+---
+<div class="sd-ways-tabs" data-sd-tabs>
+  <div class="sd-ways-tabs__list" role="tablist" aria-label="Ways to give" hidden>
+    {tabs.map((t, i) => <button class="sd-ways-tabs__tab" type="button" role="tab" id={`way-${t.id}-tab`} aria-controls={`way-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.label}</button>)}
+  </div>
+  <section class="sd-ways-tabs__panel" id="way-zelle" role="tabpanel" aria-labelledby="way-zelle-tab">
+    <h3 class="sd-ways-tabs__h">Zelle</h3>
+    <CopyField label="Email" value={w.zelle.email} />
+    <CopyField label="Phone" value={w.zelle.phone} />
+    <p class="sd-small">Zelle needs a US bank account. Put the seva or the name for the sankalp in the memo.</p>
+  </section>
+  <section class="sd-ways-tabs__panel" id="way-check" role="tabpanel" aria-labelledby="way-check-tab">
+    <h3 class="sd-ways-tabs__h">Check</h3>
+    <CopyField label="Payable to" value={w.check.payableTo} />
+    <CopyField label="Mail to" value={w.check.address} />
+    <p class="sd-small">Or drop it in any donation box or hundi at the Darbar.</p>
+  </section>
+  <section class="sd-ways-tabs__panel" id="way-stock" role="tabpanel" aria-labelledby="way-stock-tab">
+    <h3 class="sd-ways-tabs__h">Stock</h3>
+    <p class="sd-small">Transfer through {w.stock.broker} to {w.stock.accountName}.</p>
+    <CopyField label="Account number" value={w.stock.accountNo} />
+    <CopyField label="DTC number" value={w.stock.dtc} />
+    <p class="sd-small">Then email <a href={`mailto:${w.stock.email}`}>{w.stock.email}</a> so the office can thank you.</p>
+  </section>
+  <section class="sd-ways-tabs__panel" id="way-match" role="tabpanel" aria-labelledby="way-match-tab">
+    <h3 class="sd-ways-tabs__h">Employer match</h3>
+    <p class="sd-small">Give first, then ask your employer's giving portal to match it. Search for Shirdi Sai Darbar or use the tax ID.</p>
+    <CopyField label="Tax ID (EIN)" value={w.employerMatch.ein} />
+    <p class="sd-small">Questions about a match: <a href={`mailto:${w.employerMatch.email}`}>{w.employerMatch.email}</a></p>
+  </section>
+  <section class="sd-ways-tabs__panel" id="way-in-person" role="tabpanel" aria-labelledby="way-in-person-tab">
+    <h3 class="sd-ways-tabs__h">In person</h3>
+    <p class="sd-small">{w.inPerson}</p>
+  </section>
+  <section class="sd-ways-tabs__panel" id="way-festivals" role="tabpanel" aria-labelledby="way-festivals-tab">
+    <h3 class="sd-ways-tabs__h">Festival sponsorships</h3>
+    <p class="sd-small">Each festival's sponsorships are listed on Paybee, with their dates and amounts.</p>
+    <a class="sd-btn sd-btn--secondary" {...linkAttrs(w.festivals)}>See festival sponsorships<Icon name="arrow-square-out" />{opensNewTab(w.festivals) && <span class="sd-sr"> (opens in a new tab)</span>}</a>
+  </section>
+</div>

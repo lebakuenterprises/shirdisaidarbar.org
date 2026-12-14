@@ -1,0 +1,187 @@
+---
+// The GiftFlow sheet: one offering, three steps, one decision a screen. Any link with data-gift="<door>" opens it
+// (general, annadanam, robe, seva, project:<id>); without JavaScript those links go to /donate#<door> instead.
+// A 480px panel on the right from 768px, the full screen on phones. It is a modal <dialog>, so focus stays inside and
+// Esc closes it; closing keeps the choices (sessionStorage) until the thank-you clears them.
+// Step 1 Choose (per door) · Step 2 In whose name (optional) · Step 3 Give (PayPal or Zelle) · Thank you.
+// A Thursday Annadanam ends on step 1 with "Continue on Paybee", which keeps Paybee's four-family limit.
+// The rules live in src/lib/donate.ts; src/scripts/donate.ts moves between the steps.
+import Icon from './Icon.astro';
+import ThaliDrawing from './ThaliDrawing.astro';
+import SevaOption from './SevaOption.astro';
+import SlotPicker from './SlotPicker.astro';
+import PaymentChooser from './PaymentChooser.astro';
+import TrustStrip from './TrustStrip.astro';
+import ThankYou from './ThankYou.astro';
+import giving from '../data/giving.json';
+import { formatUsd, openSevas } from '../lib/donate';
+import { linkAttrs } from '../lib/site';
+const a = giving.annadanam;
+const need = (s: { need: number | null; offered: number | null }) => (s.need ? `${s.offered ?? 0} of ${s.need} Thursdays offered this month` : null);
+---
+<dialog class="sd-giftflow" data-sd-giftflow aria-labelledby="gf-title">
+  <div class="sd-giftflow__bar">
+    <button class="sd-btn sd-btn--quiet sd-giftflow__back" type="button" data-f="back"><Icon name="arrow-left" />Back</button>
+    <button class="sd-giftflow__close" type="button" data-f="dismiss" aria-label="Close"><Icon name="x" /></button>
+  </div>
+  <div class="sd-giftflow__body">
+    <header class="sd-giftflow__head">
+      <span class="sd-giftflow__arch" aria-hidden="true">
+        <img data-f="door-img" src="/img/door-general.webp" width="640" height="800" alt="" loading="lazy" decoding="async" />
+        <span class="sd-giftflow__drawing" data-f="door-drawing" hidden><ThaliDrawing /></span>
+      </span>
+      <div class="sd-giftflow__titles">
+        <p class="sd-giftflow__step" data-f="step">Step 1 of 3</p>
+        <h2 class="sd-giftflow__title" id="gf-title" tabindex="-1" data-f="title">Give any amount</h2>
+      </div>
+    </header>
+
+    <form class="sd-giftflow__form" novalidate data-f="form">
+      <!-- Step 1: general -->
+      <section class="sd-giftflow__screen" data-screen="general" hidden>
+        <div class="sd-field sd-amount">
+          <label for="gf-amount-general">Amount in dollars</label>
+          <div class="sd-amount__box"><span class="sd-amount__sign" aria-hidden="true">$</span><input class="sd-input" id="gf-amount-general" name="amount-general" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount" /></div>
+        </div>
+        <fieldset class="sd-seg">
+          <legend class="sd-sr">How often</legend>
+          <label><input type="radio" name="general-when" value="once" checked />One time</label>
+          <label><input type="radio" name="general-when" value="monthly" />Monthly</label>
+        </fieldset>
+      </section>
+
+      <!-- Step 1: annadanam -->
+      <section class="sd-giftflow__screen" data-screen="annadanam" hidden>
+        <fieldset class="sd-seva">
+          <legend>Choose a meal</legend>
+          <SevaOption group="meal" value="thursday" title="Thursday evening" line="Per family, four families each Thursday" price={a.thursdayPrice} />
+          <SevaOption group="meal" value="weekend" title="Weekend meal" line="Breakfast, lunch or dinner on a Saturday or Sunday" price={a.weekendPrice} />
+        </fieldset>
+        <div class="sd-giftflow__sub" data-sub="thursday" hidden>
+          <SlotPicker group="thursday" />
+        </div>
+        <div class="sd-giftflow__sub" data-sub="weekend" hidden>
+          <fieldset class="sd-seva">
+            <legend>Choose a day</legend>
+            <div class="sd-daychips" data-f="weekend-days"></div>
+          </fieldset>
+          <fieldset class="sd-seg sd-seg--wrap">
+            <legend class="sd-giftflow__legend">Choose the meal</legend>
+            {a.meals.map((m) => <label><input type="radio" name="sitting" value={m} />{m}</label>)}
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- Step 1: robe -->
+      <section class="sd-giftflow__screen" data-screen="robe" hidden>
+        <fieldset class="sd-seva">
+          <legend>Choose a robe</legend>
+          {giving.robes.map((r) => <SevaOption group="robe" value={r.id} title={r.name} line={r.when[0]!.toUpperCase() + r.when.slice(1)} price={r.price} />)}
+        </fieldset>
+        <div class="sd-field">
+          <label for="gf-robe-date">Date</label>
+          <input class="sd-input" id="gf-robe-date" name="robe-date" type="date" aria-describedby="gf-robe-note" />
+          <p class="sd-field__help" id="gf-robe-note">The office confirms your date.</p>
+        </div>
+      </section>
+
+      <!-- Step 1: daily seva -->
+      <section class="sd-giftflow__screen" data-screen="seva" hidden>
+        <fieldset class="sd-seva">
+          <legend>Choose a seva</legend>
+          {openSevas(giving.sevas).map((s) => <SevaOption group="seva" value={s.id} title={s.name} line={s.line} price={s.price} need={need(s)} image={s.image || undefined} todo={s.todo} />)}
+          <SevaOption group="seva" value="own" title="Choose your own amount for daily seva" />
+        </fieldset>
+        <div class="sd-field sd-amount" data-sub="seva-own" hidden>
+          <label for="gf-amount-seva">Amount in dollars</label>
+          <div class="sd-amount__box"><span class="sd-amount__sign" aria-hidden="true">$</span><input class="sd-input" id="gf-amount-seva" name="amount-seva" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount" /></div>
+        </div>
+      </section>
+
+      <!-- Step 1: a temple project -->
+      <section class="sd-giftflow__screen" data-screen="project" hidden>
+        <fieldset class="sd-seva">
+          <legend>Choose your share</legend>
+          <div class="sd-daychips">
+            {giving.shares.map((n) => <label class="sd-daychip"><input type="radio" name="share" value={n} /><span>{formatUsd(n)}</span></label>)}
+            <label class="sd-daychip"><input type="radio" name="share" value="other" /><span>Other</span></label>
+          </div>
+        </fieldset>
+        <div class="sd-field sd-amount" data-sub="share-other" hidden>
+          <label for="gf-amount-share">Amount in dollars</label>
+          <div class="sd-amount__box"><span class="sd-amount__sign" aria-hidden="true">$</span><input class="sd-input" id="gf-amount-share" name="amount-share" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount" /></div>
+        </div>
+      </section>
+
+      <!-- Step 2: in whose name -->
+      <section class="sd-giftflow__screen" data-screen="names" hidden>
+        <p class="sd-giftflow__lead">Optional. The names are read in the sankalp.</p>
+        <div class="sd-field">
+          <label for="gf-sankalp">Names for the sankalp</label>
+          <input class="sd-input" id="gf-sankalp" name="sankalp" type="text" autocomplete="name" />
+        </div>
+        <div class="sd-field">
+          <label for="gf-gotra">Gotra (optional)</label>
+          <input class="sd-input" id="gf-gotra" name="gotra" type="text" autocomplete="off" />
+        </div>
+        <details class="sd-dedication" data-f="dedication">
+          <summary>Add a dedication</summary>
+          <fieldset class="sd-seg sd-seg--wrap">
+            <legend class="sd-sr">Dedication</legend>
+            <label><input type="radio" name="ded-kind" value="honour" checked />In honour of</label>
+            <label><input type="radio" name="ded-kind" value="memory" />In memory of</label>
+          </fieldset>
+          <div class="sd-field">
+            <label for="gf-ded-name">Name</label>
+            <input class="sd-input" id="gf-ded-name" name="ded-name" type="text" autocomplete="off" />
+          </div>
+        </details>
+        <div class="sd-check" data-f="wall" hidden>
+          <input type="checkbox" id="gf-wall" name="wall" aria-describedby="gf-wall-note" />
+          <label for="gf-wall">Add our names to the Wall of Donors, <span data-f="wall-tier"></span></label>
+          <p class="sd-field__help" id="gf-wall-note">We will email you to confirm the wording.</p>
+        </div>
+        <div class="sd-check">
+          <input type="checkbox" id="gf-anon" name="anon" aria-describedby="gf-anon-note" />
+          <label for="gf-anon">Give anonymously</label>
+          <p class="sd-field__help" id="gf-anon-note">Your name is not shown in public. The office still receives the sankalp name.</p>
+        </div>
+      </section>
+
+      <!-- Step 3: give -->
+      <section class="sd-giftflow__screen" data-screen="give" hidden>
+        <div class="sd-summary" data-f="summary">
+          <span class="sd-summary__arch" aria-hidden="true"><img data-f="sum-img" src="/img/door-general.webp" width="640" height="800" alt="" loading="lazy" decoding="async" /></span>
+          <dl class="sd-summary__list">
+            <div><dt>Offering</dt><dd data-f="sum-what"></dd></div>
+            <div data-f="sum-date-row"><dt>Date</dt><dd data-f="sum-date"></dd></div>
+            <div><dt>Name</dt><dd data-f="sum-name"></dd></div>
+            <div><dt>Amount</dt><dd class="sd-num" data-f="sum-amount"></dd></div>
+          </dl>
+        </div>
+        <PaymentChooser />
+        <TrustStrip />
+      </section>
+
+      <!-- After the Paybee hand-off -->
+      <section class="sd-giftflow__screen" data-screen="paybee" hidden>
+        <p class="sd-giftflow__lead" data-f="paybee-line">Finish on Paybee. Choose the same Thursday there.</p>
+        <p class="sd-small">Paybee holds the four places for each Thursday, so the booking is made there.</p>
+      </section>
+
+      <section class="sd-giftflow__screen" data-screen="thanks" hidden>
+        <ThankYou />
+      </section>
+
+      <p class="sd-field__error sd-giftflow__error" data-f="error" role="alert" hidden><Icon name="warning-circle" /><span data-f="error-text"></span></p>
+
+      <div class="sd-giftflow__actions" data-f="actions">
+        <button class="sd-btn sd-btn--secondary" type="button" data-f="skip" hidden>Skip</button>
+        <button class="sd-btn sd-btn--primary" type="submit" data-f="next">Continue</button>
+        <a class="sd-btn sd-btn--primary" data-f="paybee" hidden {...linkAttrs(a.paybeeUrl)}>Continue on Paybee<Icon name="arrow-square-out" /><span class="sd-sr"> (opens in a new tab)</span></a>
+        <a class="sd-btn sd-btn--secondary" data-f="paybee-again" hidden {...linkAttrs(a.paybeeUrl)}>Open Paybee again<span class="sd-sr"> (opens in a new tab)</span></a>
+        <button class="sd-btn sd-btn--primary" type="button" data-f="done" hidden>Back to the page</button>
+      </div>
+    </form>
+  </div>
+</dialog>

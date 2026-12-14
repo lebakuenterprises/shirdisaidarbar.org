@@ -4,6 +4,7 @@
 // Settings tab gives a "raised" figure.
 import Icon from './Icon.astro';
 import DoorwayFrame from './DoorwayFrame.astro';
+import FundraisingMeter from './FundraisingMeter.astro';
 import SectionHead from './SectionHead.astro';
 import { linkAttrs, site } from '../lib/site';
 interface Props { settingsSrc: string }
@@ -24,11 +25,9 @@ const tour = site.templeTour;
     </DoorwayFrame>
   </div>
   <div class="sd-appeal__meter">
-    <div class="sd-meter" data-sd-meter data-src={settingsSrc} data-goal={goal} hidden>
-      <p class="sd-meter__figure"><span class="sd-meter__raised" data-f="raised"></span><span class="sd-meter__of">raised of the <span data-f="goal">{short(goal)}</span> immediate goal</span></p>
-      <div class="sd-meter__track" role="meter" aria-label="Construction fundraising" aria-valuemin="0" aria-valuemax={goal} aria-valuenow="0"><span class="sd-meter__tick" style="left:33.33%" aria-hidden="true"></span><span class="sd-meter__tick" style="left:66.67%" aria-hidden="true"></span><div class="sd-meter__fill" style="--pct:0%"></div></div>
+    <FundraisingMeter label="Construction fundraising" src={settingsSrc} goal={goal}>
       <p class="sd-meter__foot"><span data-f="pct"></span><span>Full vision: {short(vision)} new temple</span></p>
-    </div>
+    </FundraisingMeter>
     <p class="sd-small sd-appeal__note">Every gift is tax-deductible.</p>
   </div>
   <div class="sd-row sd-row--center">

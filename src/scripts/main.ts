@@ -6,6 +6,7 @@ import { startSevas } from './sevas';
 import { startLive } from './live';
 import { startMeter } from './meter';
 import { startVachan } from './vachan';
+import { startCopy, startGiftFlow, startTabs } from './donate';
 import { site } from '../lib/site';
 
 document.querySelectorAll<HTMLButtonElement>('[data-sd-theme]').forEach(startTheme);
@@ -17,6 +18,9 @@ startLive();
 document.querySelectorAll<HTMLElement>('[data-sd-events]').forEach(startEvents);
 document.querySelectorAll<HTMLElement>('[data-sd-meter]').forEach(startMeter);
 document.querySelectorAll<HTMLElement>('[data-sd-vachan]').forEach(startVachan);
+document.querySelectorAll<HTMLElement>('[data-sd-copy]').forEach(startCopy);
+document.querySelectorAll<HTMLElement>('[data-sd-tabs]').forEach(startTabs);
+document.querySelectorAll<HTMLDialogElement>('[data-sd-giftflow]').forEach(startGiftFlow);
 
 // Beta feedback: pre-fill the form's "Phone or computer?" answer from the screen. Nothing is sent unless the tester submits.
 const device = matchMedia('(pointer: coarse)').matches ? (Math.min(screen.width, screen.height) >= 600 ? 'Tablet' : 'Phone') : 'Computer';

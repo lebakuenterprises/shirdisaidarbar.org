@@ -1,0 +1,18 @@
+---
+// Where your gift goes: three pictures with one line each, no buttons. Until the temple's photos arrive each frame
+// holds a quiet mark and the dev-only Sample tag (giving.json whereGiftsGo, TODO:).
+import Icon from './Icon.astro';
+import SampleTag from './SampleTag.astro';
+import type { IconName } from './icons';
+import giving from '../data/giving.json';
+---
+<ul class="sd-gifts-go">
+  {giving.whereGiftsGo.map((w) => (
+    <li class="sd-gifts-go__item">
+      <span class="sd-gifts-go__frame">
+        {w.image ? <img src={`/img/${w.image}.webp`} width="800" height="600" alt="" loading="lazy" decoding="async" /> : <span class="sd-gifts-go__blank"><Icon name={w.icon as IconName} /></span>}
+      </span>
+      <p class="sd-gifts-go__caption">{w.caption}<SampleTag todo={w.todo} /></p>
+    </li>
+  ))}
+</ul>

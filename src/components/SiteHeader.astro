@@ -20,7 +20,7 @@ const path = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/,
 const current = groups.find((g) => g.href === path)?.id;
 const home = path === '/';
 const live = home ? '#live' : '/#live';
-const give = home ? '#give' : '/#give';
+const give = '/donate';
 // The group's own page has its button (panel) or first row (sheet), so a link to the same page is not repeated.
 const links = (g: (typeof groups)[number]) => g.links.filter((l) => l.href !== g.href);
 ---

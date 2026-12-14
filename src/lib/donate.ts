@@ -102,6 +102,8 @@ export interface Choice {
 /** One gift, ready for step 2 and 3: what the office reads, the amount, and the day it is offered. */
 export interface Gift {
   door: DoorId;
+  /** What is given, without its date (the summary card). */
+  what: string;
   offering: string;
   amount: number;
   monthly: boolean;
@@ -118,7 +120,7 @@ const AMOUNT = 'Enter an amount of $1 or more.';
 
 /** Step 1's choices -> the gift, or the one thing still missing, in words for the devotee. */
 export function describeGift(c: Choice, today: Ymd): Described {
-  const done = (g: Omit<Gift, 'door' | 'monthly'> & { monthly?: boolean }): Described => ({ ok: true, gift: { door: c.door, monthly: false, ...g } });
+  const done = (g: Omit<Gift, 'door' | 'monthly' | 'what'> & { monthly?: boolean; what?: string }): Described => ({ ok: true, gift: { door: c.door, monthly: false, what: g.offering, ...g } });
   const amount = c.amount && c.amount > 0 ? c.amount : null;
   switch (c.door) {
     case 'general':
@@ -132,20 +134,20 @@ export function describeGift(c: Choice, today: Ymd): Described {
       if (!robe) return fail('Choose the Kakad or the Shej robe.');
       if (!c.date || c.date <= today) return fail('Choose a date from tomorrow on.');
       const day = formatDateLong(c.date);
-      return done({ offering: `${robe.name}, ${day}`, amount: robe.price, date: c.date, thanks: `Your ${robe.name} will be offered ${robe.when} on ${day}.` });
+      return done({ what: robe.name, offering: `${robe.name}, ${day}`, amount: robe.price, date: c.date, thanks: `Your ${robe.name} will be offered ${robe.when} on ${day}.` });
     }
     case 'annadanam': {
       const a = giving.annadanam;
       if (c.meal === 'thursday') {
         if (!c.date) return fail('Choose a Thursday.');
         const day = formatDateLong(c.date);
-        return done({ offering: `Thursday Annadanam, ${day}`, amount: a.thursdayPrice, date: c.date, handoff: 'paybee', thanks: `Your Thursday Annadanam on ${day} is booked on Paybee.` });
+        return done({ what: 'Thursday Annadanam', offering: `Thursday Annadanam, ${day}`, amount: a.thursdayPrice, date: c.date, handoff: 'paybee', thanks: `Your Thursday Annadanam on ${day} is booked on Paybee.` });
       }
       if (c.meal === 'weekend') {
         if (!c.date || c.date <= today) return fail('Choose a Saturday or Sunday.');
         if (!c.sitting || !a.meals.includes(c.sitting)) return fail('Choose breakfast, lunch or dinner.');
         const meal = c.sitting.toLowerCase(), day = formatDateLong(c.date);
-        return done({ offering: `Weekend Annadanam, ${meal} on ${day}`, amount: a.weekendPrice, date: c.date, thanks: `Your ${meal} on ${day} will be served to the devotees as prasad.` });
+        return done({ what: `Weekend Annadanam, ${meal}`, offering: `Weekend Annadanam, ${meal} on ${day}`, amount: a.weekendPrice, date: c.date, thanks: `Your ${meal} on ${day} will be served to the devotees as prasad.` });
       }
       return fail('Choose a Thursday evening or a weekend meal.');
     }

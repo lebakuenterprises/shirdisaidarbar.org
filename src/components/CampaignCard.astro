@@ -1,0 +1,29 @@
+---
+// A temple project: its picture, name, one line, the meter, and "Give a share", which opens the GiftFlow sheet with
+// project:<id>. A project kept on Paybee links there instead. The new temple's meter is the live one from the Sheet.
+import FundraisingMeter from './FundraisingMeter.astro';
+import Flame from './Flame.astro';
+import Icon from './Icon.astro';
+import SampleTag from './SampleTag.astro';
+import giving from '../data/giving.json';
+import { linkAttrs, site } from '../lib/site';
+import { opensNewTab } from '../lib/links';
+type Project = (typeof giving.projects)[number];
+interface Props { project: Project; settingsSrc: string }
+const { project: p, settingsSrc } = Astro.props;
+---
+<article class="sd-campaign" aria-labelledby={`project-${p.id}-h`}>
+  <div class="sd-campaign__media">
+    {p.image ? <img src={`/img/${p.image}.webp`} width="1280" height="720" alt="" loading="lazy" decoding="async" /> : <span class="sd-campaign__blank"><Flame /></span>}
+  </div>
+  <div class="sd-campaign__body">
+    <h3 class="sd-campaign__name" id={`project-${p.id}-h`}>{p.name}<SampleTag todo={p.todo} /></h3>
+    <p class="sd-campaign__line">{p.line}</p>
+    {'meter' in p && p.meter === 'sheet'
+      ? <FundraisingMeter label={`${p.name} fundraising`} src={settingsSrc} goal={site.construction.goal}><p class="sd-meter__foot"><span data-f="pct"></span></p></FundraisingMeter>
+      : typeof p.goal === 'number' && typeof p.raised === 'number' && <FundraisingMeter label={`${p.name} fundraising`} goal={p.goal} raised={p.raised} />}
+    {'paybeeUrl' in p && p.paybeeUrl
+      ? <a class="sd-btn sd-btn--secondary sd-campaign__go" {...linkAttrs(p.paybeeUrl)}>Give on Paybee<Icon name="arrow-square-out" />{opensNewTab(p.paybeeUrl) && <span class="sd-sr"> (opens in a new tab)</span>}</a>
+      : <a class="sd-btn sd-btn--secondary sd-campaign__go" href={`/donate#project-${p.id}`} data-gift={`project:${p.id}`}>Give a share<span class="sd-sr"> to {p.called}</span></a>}
+  </div>
+</article>

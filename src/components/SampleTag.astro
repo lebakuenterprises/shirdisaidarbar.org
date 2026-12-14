@@ -1,0 +1,8 @@
+---
+// Dev only: a small "Sample" tag beside content the temple has not confirmed yet (a "TODO:" note in src/data).
+// Production builds render nothing.
+interface Props { todo?: string | null }
+const { todo } = Astro.props;
+const show = import.meta.env.DEV && typeof todo === 'string' && todo.startsWith('TODO:');
+---
+{show && <span class="sd-sample" title={todo}>Sample</span>}

@@ -1,0 +1,14 @@
+---
+// A label, its value and a Copy button. The script (src/scripts/donate.ts, startCopy) copies the value and says
+// "Copied" in a polite live region; if the clipboard is refused it selects the value so a long press can copy it.
+// field: set by the GiftFlow sheet when it fills the value in (amount, memo).
+import Icon from './Icon.astro';
+interface Props { label: string; value?: string; field?: string }
+const { label, value = '', field } = Astro.props;
+---
+<div class="sd-copy" data-sd-copy>
+  <span class="sd-copy__label">{label}</span>
+  <span class="sd-copy__value" data-f={field}>{value}</span>
+  <button class="sd-btn sd-btn--secondary sd-copy__btn" type="button" aria-label={`Copy ${label}`}><Icon name="copy" /><span data-f="copy-label" aria-hidden="true">Copy</span></button>
+  <span class="sd-sr" role="status" data-f="copy-status"></span>
+</div>

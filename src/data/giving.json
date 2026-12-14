@@ -6,8 +6,7 @@
       "title": "Give any amount",
       "line": "For Baba's daily worship and the temple's upkeep",
       "priceHint": "Any amount",
-      "image": "darbar-shrine",
-      "alt": "Baba's shrine in the Darbar hall, lit for aarti"
+      "image": "door-general"
     },
     {
       "id": "annadanam",
@@ -15,23 +14,21 @@
       "line": "Thursday and weekend prasad meals",
       "priceHint": "From $269",
       "image": "thali",
-      "alt": ""
+      "todo": "TODO: a photo of the Annadanam meal (the thali drawing stands in)"
     },
     {
       "id": "robe",
       "title": "Offer Baba a robe",
       "line": "Kakad in the morning, Shej at night",
       "priceHint": "From $65",
-      "image": "murti-arch",
-      "alt": "Baba's murti in a saffron robe under the Darbar's arch"
+      "image": "door-robe"
     },
     {
       "id": "seva",
       "title": "Support daily seva",
       "line": "Abhishekam, flowers, lamps and the kitchen",
       "priceHint": "From $21",
-      "image": "murti-face-wide",
-      "alt": "Baba's face, garlanded, at the Darbar"
+      "image": "door-seva"
     }
   ],
   "annadanam": {
@@ -243,5 +240,45 @@
       "label": "See current sponsorships"
     }
   ],
-  "wallTiersTodo": "TODO: confirm where Pillars starts. The spec ends Diamond Arch at $250,000 and starts Pillars at $251,000; the gap is closed at $250,001 for now"
+  "wallTiersTodo": "TODO: confirm where Pillars starts. The spec ends Diamond Arch at $250,000 and starts Pillars at $251,000; the gap is closed at $250,001 for now",
+  "whereGiftsGo": [
+    {
+      "id": "lamps",
+      "caption": "Lamps, oil and wicks for every aarti",
+      "image": "",
+      "icon": "flower-lotus",
+      "todo": "TODO: a photo of the lamps being lit"
+    },
+    {
+      "id": "flowers",
+      "caption": "Flowers and garlands for Baba each day",
+      "image": "",
+      "icon": "flower-lotus",
+      "todo": "TODO: a photo of the day's flowers and garlands"
+    },
+    {
+      "id": "kitchen",
+      "caption": "The Annadanam kitchen, and the companies that keep the Darbar clean",
+      "image": "",
+      "icon": "bowl-food",
+      "todo": "TODO: a photo of the Annadanam kitchen"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do I get a tax receipt?",
+      "a": "PayPal emails a receipt as soon as you give. For Zelle, a check or stock, email saiseva@shirdisaidarbar.org with the date and amount, and the office sends one. Shirdi Sai Darbar is a 501(c)(3) nonprofit, tax ID (EIN) 27-3235464.",
+      "todo": "TODO: the office to confirm how receipts are sent for Zelle, check and stock"
+    },
+    {
+      "q": "Can I give every month?",
+      "a": "Yes. Choose Give any amount, then Monthly. On PayPal, tick 'Make this a monthly donation'. You can stop it from your PayPal account at any time.",
+      "todo": null
+    },
+    {
+      "q": "Can I give from outside the US?",
+      "a": "Yes, by PayPal, with a card or a PayPal balance in most countries. Zelle needs a US bank account.",
+      "todo": null
+    }
+  ]
 }

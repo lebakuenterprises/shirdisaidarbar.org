@@ -1,0 +1,17 @@
+---
+// One choice as the DS radio card: name, one line, price, and (when the temple counts them) how many are still
+// needed this month. A small photo sits beside it once the temple has one. Selected: saffron border, sandal fill.
+import SampleTag from './SampleTag.astro';
+import { formatUsd } from '../lib/donate';
+interface Props { group: string; value: string; title: string; line?: string; price?: number | null; need?: string | null; image?: string; todo?: string | null }
+const { group, value, title, line, price, need, image, todo } = Astro.props;
+---
+<label class:list={['sd-seva__opt', 'sd-option', { 'sd-option--pic': !!image }]}>
+  <input type="radio" name={group} value={value} />
+  {image && <img class="sd-option__pic" src={`/img/${image}.webp`} width="112" height="140" alt="" loading="lazy" decoding="async" />}
+  <span class="sd-seva__name">{title}<SampleTag todo={todo} /></span>
+  {line && <span class="sd-seva__desc">{line}</span>}
+  {need && <span class="sd-seva__desc sd-option__need">{need}</span>}
+  {typeof price === 'number' && <span class="sd-seva__amt">{formatUsd(price)}</span>}
+  <slot />
+</label>

@@ -8,5 +8,5 @@ const at = (id: string) => (home ? `#${id}` : `/#${id}`);
 <nav class="sd-actionbar" aria-label="Quick actions">
   <a {...linkAttrs(directionsUrl)}><Icon name="navigation-arrow" />Directions</a>
   <a href={at('live')}><Icon name="broadcast" />Live</a>
-  <a class="is-primary" href={at('give')}><Icon name="hand-heart" />Donate</a>
+  <a class="is-primary" href="/donate"><Icon name="hand-heart" />Donate</a>
 </nav>

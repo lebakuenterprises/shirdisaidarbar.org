@@ -1,0 +1,40 @@
+---
+// How to pay, as the DS segmented control: "PayPal, Venmo or card" (the default) or "Zelle". The card number is
+// only ever typed on PayPal's page. PayPal: copy the amount, open the Darbar's donate button in a new tab, then ask
+// whether PayPal showed its thank-you (waiting). Zelle: the details to copy, then "I have sent it by Zelle".
+import CopyField from './CopyField.astro';
+import Icon from './Icon.astro';
+import giving from '../data/giving.json';
+---
+<div class="sd-pay" data-sd-pay>
+  <fieldset class="sd-seg sd-pay__seg">
+    <legend class="sd-sr">How to pay</legend>
+    <label><input type="radio" name="pay" value="paypal" checked />PayPal, Venmo or card</label>
+    <label><input type="radio" name="pay" value="zelle" />Zelle</label>
+  </fieldset>
+
+  <div class="sd-pay__panel" data-pay="paypal">
+    <div class="sd-pay__go" data-f="paypal-go">
+      <a class="sd-btn sd-btn--primary sd-btn--block" data-f="paypal-link" href="https://www.paypal.com/donate/" target="_blank" rel="noopener"><Icon name="copy" /><span data-f="paypal-label">Copy the amount and open PayPal</span><span class="sd-sr"> (opens in a new tab)</span></a>
+      <ul class="sd-pay__notes">
+        <li data-f="paypal-paste">Paste the amount in PayPal's amount box.</li>
+        <li>Card details are entered only on PayPal's page.</li>
+        <li data-f="paypal-monthly" hidden>Tick 'Make this a monthly donation' on PayPal.</li>
+      </ul>
+    </div>
+    <div class="sd-pay__wait" data-f="paypal-wait" hidden>
+      <p class="sd-pay__ask" tabindex="-1">Did PayPal show its thank-you?</p>
+      <button class="sd-btn sd-btn--primary sd-btn--block" type="button" data-f="paypal-done">Yes, I have given</button>
+      <a class="sd-btn sd-btn--secondary sd-btn--block" data-f="paypal-again" href="https://www.paypal.com/donate/" target="_blank" rel="noopener">Not yet, open PayPal again<span class="sd-sr"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+
+  <div class="sd-pay__panel" data-pay="zelle" hidden>
+    <CopyField label="Zelle email" value={giving.ways.zelle.email} />
+    <CopyField label="Zelle phone" value={giving.ways.zelle.phone} />
+    <CopyField label="Amount" field="zelle-amount" />
+    <CopyField label="Memo" field="zelle-memo" />
+    <p class="sd-small">Zelle needs a US bank account.</p>
+    <button class="sd-btn sd-btn--primary sd-btn--block" type="button" data-f="zelle-done">I have sent it by Zelle</button>
+  </div>
+</div>

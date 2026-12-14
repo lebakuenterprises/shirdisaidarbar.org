@@ -66,6 +66,13 @@ describe('describeGift', () => {
     expect(describeGift({ door: 'seva' }, today)).toEqual({ ok: false, error: 'Choose a seva, or an amount of your own.' });
   });
 
+  it('names what is given without its date, for the summary card', () => {
+    expect(gift({ door: 'robe', robe: 'kakad', date: '2026-12-24' }).what).toBe('Kakad robe');
+    expect(gift({ door: 'annadanam', meal: 'weekend', date: '2026-12-19', sitting: 'Lunch' }).what).toBe('Weekend Annadanam, lunch');
+    expect(gift({ door: 'annadanam', meal: 'thursday', date: '2026-12-24' }).what).toBe('Thursday Annadanam');
+    expect(gift({ door: 'seva', seva: 'palki' }).what).toBe('Palki seva');
+  });
+
   it('a share in a temple project', () => {
     expect(gift({ door: 'project:palki', amount: 501 })).toMatchObject({ offering: 'Share in the Silver palki', amount: 501 });
     expect(describeGift({ door: 'project:nowhere', amount: 501 }, today)).toEqual({ ok: false, error: 'This project is not taking gifts here.' });

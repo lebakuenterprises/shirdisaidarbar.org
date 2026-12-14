@@ -1,0 +1,16 @@
+---
+// The GiftFlow's last screen: the dhuni flame, "Thank you", what the gift becomes, how the receipt comes, and the
+// sign-off. src/scripts/donate.ts writes the line and the receipt for PayPal or Zelle.
+import Flame from './Flame.astro';
+---
+<div class="sd-thanks">
+  <Flame />
+  <h2 class="sd-thanks__h" tabindex="-1" data-f="thanks-h">Thank you</h2>
+  <p class="sd-thanks__line" data-f="thanks-line"></p>
+  <p class="sd-small sd-thanks__receipt" data-f="thanks-receipt"></p>
+  <div class="sd-signoff"><p class="sd-signoff__hi" lang="hi">सबका मालिक एक</p><p class="sd-signoff__en">Sabka Malik Ek. One God governs all.</p></div>
+  <div class="sd-thanks__actions">
+    <button class="sd-btn sd-btn--primary" type="button" data-f="again">Offer another</button>
+    <button class="sd-btn sd-btn--secondary" type="button" data-f="close">Back to the page</button>
+  </div>
+</div>

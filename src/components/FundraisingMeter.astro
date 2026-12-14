@@ -1,0 +1,22 @@
+---
+// The DS meter. Live: src is the Settings CSV and the meter stays hidden until it gives a "raised" figure
+// (src/scripts/meter.ts). Static: raised and goal from src/data, shown at once.
+import { formatUsd } from '../lib/donate';
+type Props = { label: string } & ({ src: string; goal: number; raised?: never } | { src?: never; goal: number; raised: number });
+const { label, src, goal, raised } = Astro.props;
+const short = (n: number) => `$${n / 1e6}M`;
+const pct = raised === undefined ? 0 : Math.min(100, Math.round((raised / goal) * 100));
+---
+{src !== undefined ? (
+  <div class="sd-meter" data-sd-meter data-src={src} data-goal={goal} hidden>
+    <p class="sd-meter__figure"><span class="sd-meter__raised" data-f="raised"></span><span class="sd-meter__of">raised of the <span data-f="goal">{short(goal)}</span> immediate goal</span></p>
+    <div class="sd-meter__track" role="meter" aria-label={label} aria-valuemin="0" aria-valuemax={goal} aria-valuenow="0"><span class="sd-meter__tick" style="left:33.33%" aria-hidden="true"></span><span class="sd-meter__tick" style="left:66.67%" aria-hidden="true"></span><div class="sd-meter__fill" style="--pct:0%"></div></div>
+    <slot />
+  </div>
+) : (
+  <div class="sd-meter">
+    <p class="sd-meter__figure"><span class="sd-meter__raised">{formatUsd(raised!)}</span><span class="sd-meter__of">raised of {formatUsd(goal)}</span></p>
+    <div class="sd-meter__track" role="meter" aria-label={label} aria-valuemin="0" aria-valuemax={goal} aria-valuenow={raised} aria-valuetext={`${formatUsd(raised!)} raised of ${formatUsd(goal)}`}><div class="sd-meter__fill" style={`--pct:${pct}%`}></div></div>
+    <p class="sd-meter__foot">{raised === 0 ? 'The campaign has just begun.' : raised! >= goal ? 'Goal reached. Thank you.' : `${pct}% raised, ${formatUsd(goal - raised!)} to go`}</p>
+  </div>
+)}

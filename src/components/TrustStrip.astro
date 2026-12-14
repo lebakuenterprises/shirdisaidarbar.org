@@ -1,0 +1,16 @@
+---
+// The Darbar's tax ID with a Copy button, its 501(c)(3) standing, and the Wall of Donors. On /donate, in the GiftFlow
+// sheet's last step, and wherever giving is asked for.
+import CopyField from './CopyField.astro';
+import Icon from './Icon.astro';
+import giving from '../data/giving.json';
+import { linkAttrs, site } from '../lib/site';
+import { opensNewTab } from '../lib/links';
+interface Props { wall?: boolean }
+const { wall = true } = Astro.props;
+---
+<div class="sd-truststrip">
+  <CopyField label="Tax ID (EIN)" value={giving.ein} />
+  <p class="sd-trust"><Icon name="seal-check" /><span>501(c)(3) nonprofit. Gifts are tax-deductible.</span></p>
+  {wall && <a class="sd-truststrip__wall" {...linkAttrs(site.links.donorLevels)}>See the Wall of Donors{opensNewTab(site.links.donorLevels) && <span class="sd-sr"> (opens in a new tab)</span>}</a>}
+</div>

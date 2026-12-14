@@ -229,12 +229,19 @@
         },
         {
           "id": "give",
-          "label": "Ways to give",
-          "desc": "PayPal, Zelle, check, stock and employer match",
-          "href": "/#give",
+          "label": "Offer to Baba",
+          "desc": "Any amount, Annadanam, a robe for Baba or a daily seva, by PayPal or Zelle",
+          "href": "/donate",
           "keywords": [
             "donate",
             "donation",
+            "give",
+            "offering",
+            "robe",
+            "vastra",
+            "annadanam",
+            "abhishekam",
+            "palki",
             "zelle",
             "paypal",
             "check",
@@ -487,7 +494,7 @@
       "short": "Robe",
       "desc": "Offer a new vastra to Baba on a Thursday, a festival or a family day. Baba wears it from the morning abhishekam, and your family's names are read at aarti.",
       "when": "Thursdays, festivals and family days",
-      "amount": 101,
+      "amount": 65,
       "tags": [
         "temple",
         "weekly",
@@ -507,14 +514,15 @@
         "birthday",
         "anniversary",
         "book robe"
-      ]
+      ],
+      "from": true
     },
     {
       "id": "annadanam",
       "name": "Thursday Annadanam",
       "short": "Annadanam",
       "desc": "Sponsor the free prasad meal served to every devotee who comes.",
-      "amount": 251,
+      "amount": 269,
       "tags": [
         "temple",
         "weekly",
@@ -535,7 +543,8 @@
         "prasad",
         "feed"
       ],
-      "when": "Thursdays and weekends"
+      "when": "Thursdays and weekends",
+      "from": true
     },
     {
       "id": "abhishekam",

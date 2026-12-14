@@ -605,3 +605,219 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 /* In the phone sheet the five rows are the way to browse; popular places only crowd them. */
 .sd-sheet .sd-search__popular { display: none; }
 .sd-search__input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* ---------------------------------------------------------------- Offer to Baba (/donate) and the GiftFlow sheet
+   The Sannidhi hero, shorter so the four doors rise over its foot within the first screen; the doors in the arch
+   of the festival frames; the sheet as a right-hand panel (full screen on phones). Lamp light only on the chosen
+   choice. docs/donation-page-spec.md. */
+.sd-sannidhi--give .sd-sannidhi__in { padding-bottom: calc(var(--today-overlap) + var(--space-5)); }
+.sd-sannidhi--give { --hero-img-h: min(22svh, 220px); }
+.sd-sannidhi--give .sd-sannidhi__copy { gap: var(--space-2); }
+@media (min-width: 768px) { .sd-sannidhi--give { --hero-img-h: min(30svh, 300px); } }
+@media (min-width: 1100px) {
+  .sd-sannidhi--give { min-height: 0; height: clamp(360px, calc(100svh - var(--header-h) - 400px), 520px); }
+  .sd-sannidhi--give .sd-sannidhi__img { background-position: 100% 6%; }
+  .sd-sannidhi--give .sd-sannidhi__in { padding: var(--space-6) var(--space-7) calc(var(--today-overlap) + var(--space-5)); }
+}
+
+/* The doors: one link each, rising 64px over the hero's foot onto the sandal below. */
+.sd-doors-foot { display: flow-root; background: var(--band-sandal); --ink-muted: var(--muted-on-tint); --link: var(--link-on-tint); }
+.sd-doors { position: relative; z-index: 3; width: min(calc(100% - 32px), var(--content-max)); margin: calc(var(--today-overlap) * -1) auto 0; }
+.sd-doors__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@media (min-width: 900px) { .sd-doors__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); } }
+.sd-door { --line: var(--gold); display: grid; grid-template-rows: auto 1fr; height: 100%; padding: var(--space-2) var(--space-2) var(--space-4); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-md) var(--radius-md); background: var(--surface-raised); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-md);
+  transition: box-shadow var(--dur-quick) var(--ease-out), transform var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out); }
+.sd-door__arch { display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); box-shadow: inset 0 0 0 1px var(--line); background: var(--sanctum); }
+.sd-door__arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sd-door__drawing { display: grid; place-items: center; height: 100%; padding: 0 10%; }
+.sd-door__drawing .sd-drawing { width: 100%; height: auto; }
+.sd-door__body { display: grid; gap: 2px; align-content: start; padding: var(--space-3) var(--space-2) 0; }
+.sd-door__title { font-family: var(--font-display); font-size: 22px; line-height: 1.15; color: var(--heading); text-wrap: balance; }
+.sd-door__line { font-size: 16px; line-height: 1.4; color: var(--ink-muted); }
+.sd-door__price { margin-top: var(--space-1); font-weight: 600; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.sd-door:hover { --line: var(--saffron-ui); border-color: var(--saffron-ui); box-shadow: var(--shadow-md), var(--shadow-glow); }
+.sd-door:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.sd-door:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: no-preference) { .sd-door:hover { transform: translateY(-1px); } }
+@media (min-width: 900px) { .sd-door { padding: var(--space-3) var(--space-3) var(--space-5); } .sd-door__title { font-size: 26px; } }
+@media (max-width: 599px) { .sd-door__line { display: none; } .sd-door__title { font-size: 20px; } }
+.sd-door--tile .sd-door__line { display: none; }
+
+/* Dev only: content the temple has not confirmed yet. */
+.sd-sample { display: inline-block; margin-left: var(--space-2); padding: 0 8px; border: 1px dashed var(--danger); border-radius: var(--radius-pill); color: var(--danger); font: 600 13px/1.6 var(--font-sans); vertical-align: middle; }
+
+/* Without JavaScript: a plain way to give each door's offering. */
+.sd-nojs { display: grid; gap: var(--space-4); padding: var(--space-7) var(--space-4) 0; }
+.sd-nojs__door p { max-width: 65ch; margin: var(--space-1) 0 0; color: var(--ink-muted); }
+
+/* Temple projects: three cards on the kolam sandal. */
+.sd-projects__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
+.sd-campaign { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: var(--shadow-soft); }
+.sd-campaign__media { aspect-ratio: 16 / 9; background: var(--surface-sunken); }
+.sd-campaign__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sd-campaign__blank { display: grid; place-items: center; height: 100%; color: var(--gold); }
+.sd-campaign__blank .sd-flame { transform: scale(1.6); }
+.sd-campaign__body { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); }
+.sd-campaign__name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--heading); }
+.sd-campaign__line { margin: 0; color: var(--ink-muted); }
+.sd-campaign .sd-meter__raised { font-size: 30px; }
+.sd-campaign__go { justify-self: start; align-self: end; margin-top: var(--space-2); }
+
+/* Where your gift goes: three frames with a line each. */
+.sd-gifts-go { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-5); }
+.sd-gifts-go__frame { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--gold); }
+.sd-gifts-go__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sd-gifts-go__blank { display: grid; place-items: center; height: 100%; color: var(--gold); }
+.sd-gifts-go__blank .sd-ic { width: 40px; height: 40px; }
+.sd-gifts-go__caption { margin: var(--space-3) 0 0; color: var(--ink); }
+
+/* Other ways to give: tabs over one panel; without JavaScript every panel shows. */
+.sd-ways-tabs { display: grid; gap: var(--space-4); margin-top: var(--space-2); }
+.sd-ways-tabs__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sd-ways-tabs__tab { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font: 600 16px/1 var(--font-sans); cursor: pointer; }
+.sd-ways-tabs__tab:hover { border-color: var(--heading); color: var(--heading); }
+.sd-ways-tabs__tab[aria-selected="true"] { border-color: var(--saffron-ui); background: var(--glow-soft); color: var(--heading); box-shadow: inset 0 0 0 1px var(--saffron-ui); }
+.sd-ways-tabs__tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sd-ways-tabs__panel { display: grid; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-raised); }
+.sd-ways-tabs.is-tabbed .sd-ways-tabs__h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sd-ways-tabs__panel .sd-small, .sd-ways-tabs__panel p { margin: 0; color: var(--ink-muted); }
+.sd-ways-tabs__panel .sd-btn { justify-self: start; }
+
+/* Copy: label above, the value, and a 44px Copy button. */
+.sd-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.sd-copy__label { grid-column: 1; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
+.sd-copy__value { grid-column: 1; font-size: 18px; color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; user-select: all; }
+.sd-copy__btn { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 16px; }
+.sd-copy.is-copied .sd-copy__btn { border-color: var(--open); color: var(--open); }
+
+/* The tax ID, the 501(c)(3) line and the Wall of Donors. */
+.sd-truststrip { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.sd-truststrip .sd-copy { border-top: 1px solid var(--line); }
+.sd-truststrip__wall { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+
+/* Questions, ruled like the giving disclosures. */
+.sd-faq .sd-way summary { grid-template-columns: 1fr 16px; }
+.sd-faq .sd-way__caret { grid-column: 2; grid-row: 1; }
+.sd-faq .sd-way p { padding-left: 0; }
+.sd-faq .sd-h2 { margin-bottom: var(--space-2); }
+
+/* ---- The GiftFlow sheet */
+.sd-giftflow { position: fixed; inset: 0 0 0 auto; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--ink); }
+.sd-giftflow[open] { display: grid; grid-template-rows: auto 1fr; }
+.sd-giftflow::backdrop { background: rgb(20 12 8 / 0.55); }
+@media (min-width: 768px) { .sd-giftflow { width: 480px; border-left: 1px solid var(--line-strong); box-shadow: var(--shadow-md); } }
+@media (prefers-reduced-motion: no-preference) {
+  .sd-giftflow[open] { animation: sd-sheet-in 220ms var(--ease-out); }
+  @keyframes sd-sheet-in { from { transform: translateX(24px); opacity: 0; } }
+}
+.sd-giftflow__bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding: 0 var(--space-3); border-bottom: 1px solid var(--line); }
+.sd-giftflow__back { margin-right: auto; }
+.sd-giftflow__back[hidden] + .sd-giftflow__close { margin-left: auto; }
+.sd-giftflow__close { display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--heading); cursor: pointer; }
+.sd-giftflow__close:hover { background: var(--glow-soft); }
+.sd-giftflow__close:focus-visible, .sd-giftflow__title:focus-visible, .sd-pay__ask:focus-visible, .sd-thanks__h:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.sd-giftflow__title:focus, .sd-pay__ask:focus, .sd-thanks__h:focus { outline: none; }
+.sd-giftflow__body { overflow-y: auto; overscroll-behavior: contain; padding: var(--space-5) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom)); }
+.sd-giftflow__head { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-5); }
+.sd-giftflow__arch { flex: none; width: 77px; height: 96px; overflow: hidden; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); box-shadow: inset 0 0 0 1px var(--gold); background: var(--sanctum); }
+.sd-giftflow__arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sd-giftflow__drawing { display: grid; place-items: center; height: 100%; padding: 0 6px; }
+.sd-giftflow__drawing .sd-drawing { width: 100%; height: auto; }
+.sd-giftflow__step { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink-muted); }
+.sd-giftflow__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.15; color: var(--heading); text-wrap: balance; }
+.sd-giftflow__form { display: grid; gap: var(--space-5); }
+.sd-giftflow__screen { display: grid; gap: var(--space-5); }
+.sd-giftflow__screen[hidden] { display: none; }
+.sd-giftflow__sub { display: grid; gap: var(--space-5); }
+.sd-giftflow__lead { margin: 0; color: var(--ink-muted); }
+.sd-giftflow__legend { padding: 0; margin-bottom: var(--space-3); font-weight: 600; }
+.sd-giftflow__error { margin: 0; }
+.sd-giftflow__error .sd-ic { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+/* The step's buttons stay in reach at the foot of the sheet while the choices scroll. */
+.sd-giftflow__actions { position: sticky; bottom: calc(-1 * (var(--space-5) + env(safe-area-inset-bottom))); z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-3);
+  margin: 0 calc(var(--space-5) * -1); padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom)); margin-bottom: calc(-1 * (var(--space-5) + env(safe-area-inset-bottom))); background: var(--surface); border-top: 1px solid var(--line); }
+.sd-giftflow__actions[hidden] { display: none; }
+.sd-giftflow__actions .sd-btn { width: 100%; white-space: normal; text-align: center; }
+.sd-giftflow .sd-field { max-width: none; }
+.sd-giftflow .sd-seva { max-width: none; }
+
+/* An amount box: the dollar sign inside the field. */
+.sd-amount__box { position: relative; }
+.sd-amount__sign { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--ink-muted); pointer-events: none; }
+.sd-amount .sd-input { padding-left: 30px; font-size: 20px; }
+
+/* Segmented controls that may wrap (meals, dedication), each segment a full 48px target. */
+.sd-seg--wrap { display: flex; flex-wrap: wrap; border-radius: var(--radius-md); }
+.sd-giftflow .sd-seg label { min-height: 48px; }
+.sd-giftflow .sd-seg { max-width: 100%; }
+
+/* Radio cards with a small photo; the "still needed" line. */
+.sd-option--pic { grid-template-columns: auto 56px 1fr auto; }
+.sd-option--pic .sd-seva__name, .sd-option--pic .sd-seva__desc { grid-column: 3; }
+.sd-option--pic .sd-seva__amt { grid-column: 4; }
+.sd-option__pic { grid-column: 2; grid-row: 1 / span 3; width: 56px; height: 70px; object-fit: cover; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); }
+.sd-option__need { color: var(--ink); }
+.sd-seva__opt:has(input:disabled) { cursor: not-allowed; opacity: 0.7; transform: none; box-shadow: none; }
+
+/* Thursday seats: four dots, sponsored ones filled. */
+.sd-slots { gap: var(--space-3); }
+.sd-slots__note, .sd-slots__asof { margin: 0; font-size: 16px; color: var(--ink-muted); }
+.sd-slots__list { display: grid; gap: var(--space-3); }
+.sd-slot__seats { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.sd-slot__dots { display: inline-flex; gap: 4px; }
+.sd-slot__dots span { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--saffron-ui); }
+.sd-slot__dots span.is-taken { background: var(--saffron-ui); }
+.sd-slots__down { margin: 0; }
+.sd-slots__down a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 600; color: var(--link); }
+.sd-slots[aria-busy="true"] .sd-slots__note::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: var(--space-2); border-radius: 50%; background: var(--gold); opacity: 0.6; }
+
+/* Day and share chips: pills, the chosen one lamp-lit. */
+.sd-daychips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sd-daychip { position: relative; display: inline-flex; }
+.sd-daychip input { position: absolute; opacity: 0; pointer-events: none; }
+.sd-daychip span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface-raised); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; cursor: pointer; }
+.sd-daychip span:hover { border-color: var(--heading); }
+.sd-daychip input:checked + span { border-color: var(--saffron-ui); background: var(--glow-soft); color: var(--heading); box-shadow: inset 0 0 0 1px var(--saffron-ui); }
+.sd-daychip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Step 2: the dedication disclosure and the two checkboxes. */
+.sd-dedication { display: grid; gap: var(--space-4); }
+.sd-dedication summary { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; color: var(--link); cursor: pointer; }
+.sd-dedication[open] summary { margin-bottom: var(--space-3); }
+.sd-dedication > :not(summary) + :not(summary) { margin-top: var(--space-4); }
+.sd-check { display: grid; grid-template-columns: 24px 1fr; gap: 2px var(--space-3); align-items: start; }
+.sd-check input { width: 24px; height: 24px; margin: 12px 0 0; }
+.sd-check label { display: flex; align-items: center; min-height: 48px; font-weight: 600; }
+.sd-check .sd-field__help { grid-column: 2; margin: 0; }
+.sd-check:has(input:disabled) label { color: var(--ink-muted); }
+
+/* Step 3: the summary card. */
+.sd-summary { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: var(--shadow-soft); }
+.sd-summary__arch { flex: none; width: 56px; height: 70px; overflow: hidden; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); background: var(--sanctum); }
+.sd-summary__arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sd-summary__list { display: grid; gap: var(--space-1); margin: 0; flex: 1; min-width: 0; }
+.sd-summary__list div { display: grid; grid-template-columns: 5.5em 1fr; gap: var(--space-2); }
+.sd-summary__list div[hidden] { display: none; }
+.sd-summary__list dt { color: var(--ink-muted); font-size: 16px; }
+.sd-summary__list dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.sd-summary__list .sd-num { font-size: 20px; color: var(--heading); font-variant-numeric: tabular-nums lining-nums; }
+
+/* PayPal or Zelle. */
+.sd-pay { display: grid; gap: var(--space-4); }
+.sd-pay__seg { width: 100%; grid-auto-columns: 1fr; }
+.sd-pay__seg label { justify-content: center; text-align: center; padding: 0 var(--space-3); }
+.sd-pay__panel { display: grid; gap: var(--space-3); }
+.sd-pay__panel[hidden], .sd-pay__go[hidden], .sd-pay__wait[hidden] { display: none; }
+.sd-pay__go, .sd-pay__wait { display: grid; gap: var(--space-3); }
+.sd-pay__notes { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); font-size: 16px; color: var(--ink-muted); }
+.sd-pay__ask { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 1.2; color: var(--heading); }
+.sd-btn--block { white-space: normal; text-align: center; }
+
+/* The thank-you. */
+.sd-thanks { display: grid; gap: var(--space-3); justify-items: center; text-align: center; padding-top: var(--space-5); }
+.sd-thanks .sd-flame { width: 48px; height: 48px; }
+.sd-thanks__h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 40px; line-height: 1.1; color: var(--heading); }
+.sd-thanks__line { margin: 0; font-size: 20px; line-height: 1.5; max-width: 30ch; }
+.sd-thanks__receipt { margin: 0; color: var(--ink-muted); }
+.sd-thanks__actions { display: grid; gap: var(--space-3); width: 100%; margin-top: var(--space-3); }

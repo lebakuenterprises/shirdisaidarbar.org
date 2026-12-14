@@ -1,0 +1,18 @@
+---
+// Preloads the Sannidhi hero photo for the chosen theme, inside <Fragment slot="head">. The media queries match
+// site.css exactly, so it is the one file used (DESIGN.md, Hero).
+---
+<script is:inline>
+  // Preload the hero photo for the chosen theme. The media queries match site.css exactly, so it is the one file used.
+  (function () {
+    var light = document.documentElement.dataset.theme === 'night' ? '' : '-light';
+    [['(max-width: 1099px)', '/img/murti-face-wide' + light + '.webp'],
+     ['(min-width: 1100px) and (max-width: 1399px) and (max-resolution: 1.49dppx)', '/img/murti-hero-wide' + light + '-1280.webp'],
+     ['(min-width: 1400px), (min-width: 1100px) and (min-resolution: 1.5dppx)', '/img/murti-hero-wide' + light + '-1920.webp']]
+      .forEach(function (p) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image'; l.media = p[0]; l.href = p[1]; l.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(l);
+      });
+  })();
+</script>
