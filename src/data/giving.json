@@ -1,10 +1,240 @@
 {
-  "ways": [
-    { "icon": "phone", "name": "Zelle", "summary": "donations@shirdisaidarbar.org", "text": "Send to **donations@shirdisaidarbar.org** or **408-482-0089**. Add the seva in the memo." },
-    { "icon": "envelope-simple", "name": "Check", "summary": "Payable to Shirdi Sai Darbar", "text": "Drop it in the hundi, or mail it to 255 San Geronimo Way, Sunnyvale, CA 94085." },
-    { "icon": "credit-card", "name": "Card at the temple", "summary": "The lobby terminal", "text": "Use the card terminal in the lobby during temple hours." },
-    { "icon": "chart-line-up", "name": "Stock", "summary": "Charles Schwab, DTC 0164", "text": "Account **5456-3049**, for Shirdi Sai Darbar. Email saiseva@shirdisaidarbar.org so we can thank you." },
-    { "icon": "buildings", "name": "Company match", "summary": "Many employers double your gift", "text": "Give, then ask your employer's giving portal to match it, using EIN 27-3235464." },
-    { "icon": "calendar-plus", "name": "Festival sponsorships", "summary": "On Paybee", "text": "Each festival's sponsorships are listed on Paybee.", "link": "paybee", "label": "See current sponsorships" }
-  ]
+  "note": "Giving content for /donate and the GiftFlow sheet (docs/donation-page-spec.md), and the homepage Give band (homeWays). Amounts are US dollars. Anything still to confirm starts with TODO: and shows a dev-only Sample tag.",
+  "doors": [
+    {
+      "id": "general",
+      "title": "Give any amount",
+      "line": "For Baba's daily worship and the temple's upkeep",
+      "priceHint": "Any amount",
+      "image": "darbar-shrine",
+      "alt": "Baba's shrine in the Darbar hall, lit for aarti"
+    },
+    {
+      "id": "annadanam",
+      "title": "Feed the devotees",
+      "line": "Thursday and weekend prasad meals",
+      "priceHint": "From $269",
+      "image": "thali",
+      "alt": ""
+    },
+    {
+      "id": "robe",
+      "title": "Offer Baba a robe",
+      "line": "Kakad in the morning, Shej at night",
+      "priceHint": "From $65",
+      "image": "murti-arch",
+      "alt": "Baba's murti in a saffron robe under the Darbar's arch"
+    },
+    {
+      "id": "seva",
+      "title": "Support daily seva",
+      "line": "Abhishekam, flowers, lamps and the kitchen",
+      "priceHint": "From $21",
+      "image": "murti-face-wide",
+      "alt": "Baba's face, garlanded, at the Darbar"
+    }
+  ],
+  "annadanam": {
+    "thursdayPrice": 789,
+    "perThursday": 4,
+    "paybeeUrl": "https://paybee.io/@ssd_paybee@71",
+    "weekendPrice": 269,
+    "meals": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ]
+  },
+  "robes": [
+    {
+      "id": "kakad",
+      "name": "Kakad robe",
+      "price": 125,
+      "when": "at the morning aarti"
+    },
+    {
+      "id": "shej",
+      "name": "Shej robe",
+      "price": 65,
+      "when": "at the night aarti"
+    }
+  ],
+  "sevas": [
+    {
+      "id": "abhishekam",
+      "name": "Abhishekam for one Thursday",
+      "price": 221,
+      "line": "Thursday morning abhishekam of Baba's murti",
+      "need": null,
+      "offered": null,
+      "image": "",
+      "active": true,
+      "todo": "TODO: confirm the abhishekam amount (spec sample), how many Thursdays are offered this month, and a photo"
+    },
+    {
+      "id": "aarti",
+      "name": "Sponsor an aarti",
+      "price": 21,
+      "line": "Kakad, Madhyan, Dhoop or Shej, in your family's name",
+      "need": null,
+      "offered": null,
+      "image": "",
+      "active": true,
+      "todo": "TODO: confirm the aarti amount and a photo"
+    },
+    {
+      "id": "palki",
+      "name": "Palki seva",
+      "price": 51,
+      "line": "Thursday's palanquin procession, with bhajans",
+      "need": null,
+      "offered": null,
+      "image": "",
+      "active": true,
+      "todo": "TODO: confirm the palki seva amount and a photo"
+    },
+    {
+      "id": "sandwich",
+      "name": "Sandwich seva",
+      "price": 101,
+      "line": "A month's ingredients for sandwiches made for Bay Area shelters",
+      "need": null,
+      "offered": null,
+      "image": "",
+      "active": true,
+      "todo": "TODO: confirm the sandwich seva amount and a photo"
+    }
+  ],
+  "projects": [
+    {
+      "id": "palki",
+      "name": "Silver palki",
+      "line": "A silver palanquin for Baba's Thursday procession",
+      "goal": 125000,
+      "raised": 0,
+      "image": "",
+      "todo": "TODO: a photo or drawing of the silver palki"
+    },
+    {
+      "id": "temple",
+      "name": "Baba's new temple",
+      "line": "A marble temple with an Annadanam kitchen and hall",
+      "goal": null,
+      "raised": null,
+      "meter": "sheet",
+      "image": "temple-tour",
+      "todo": "TODO: confirm the new temple goal shown here"
+    },
+    {
+      "id": "debt-free",
+      "name": "Temple debt-free",
+      "line": "Toward a temple free of debt",
+      "goal": null,
+      "raised": null,
+      "paybeeUrl": "https://paybee.io/@ssd_paybee@124",
+      "image": "",
+      "todo": "TODO: the debt-free goal, amount raised and a photo"
+    }
+  ],
+  "shares": [
+    101,
+    251,
+    501,
+    1001
+  ],
+  "ways": {
+    "zelle": {
+      "email": "donations@shirdisaidarbar.org",
+      "phone": "408-482-0089"
+    },
+    "paypal": {
+      "account": "saiseva@shirdisaidarbar.org",
+      "hostedButtonId": "TDSGKU5BHTFFS"
+    },
+    "check": {
+      "payableTo": "SHIRDI SAI DARBAR",
+      "address": "255 San Geronimo Way, Sunnyvale, CA 94085"
+    },
+    "stock": {
+      "broker": "Charles Schwab",
+      "accountName": "SHIRDI SAI DARBAR",
+      "accountNo": "5456-3049",
+      "dtc": "0164",
+      "email": "saiseva@shirdisaidarbar.org"
+    },
+    "employerMatch": {
+      "ein": "27-3235464",
+      "email": "shirdisaisevak@yahoo.com"
+    },
+    "inPerson": "Cash or check in any donation box or hundi, or a card at the Square or Clover terminal in the lobby during temple hours.",
+    "festivals": "https://paybee.io/quickpay.html?handle=ssd_paybee#campaignList"
+  },
+  "ein": "27-3235464",
+  "wallTiers": [
+    {
+      "name": "Bronze Arch",
+      "from": 2001
+    },
+    {
+      "name": "Silver Arch",
+      "from": 5001
+    },
+    {
+      "name": "Gold Arch",
+      "from": 15001
+    },
+    {
+      "name": "Platinum Arch",
+      "from": 25001
+    },
+    {
+      "name": "Diamond Arch",
+      "from": 50001
+    },
+    {
+      "name": "Pillars",
+      "from": 250001
+    }
+  ],
+  "homeWays": [
+    {
+      "icon": "phone",
+      "name": "Zelle",
+      "summary": "donations@shirdisaidarbar.org",
+      "text": "Send to **donations@shirdisaidarbar.org** or **408-482-0089**. Add the seva in the memo."
+    },
+    {
+      "icon": "envelope-simple",
+      "name": "Check",
+      "summary": "Payable to Shirdi Sai Darbar",
+      "text": "Drop it in the hundi, or mail it to 255 San Geronimo Way, Sunnyvale, CA 94085."
+    },
+    {
+      "icon": "credit-card",
+      "name": "Card at the temple",
+      "summary": "The lobby terminal",
+      "text": "Use the card terminal in the lobby during temple hours."
+    },
+    {
+      "icon": "chart-line-up",
+      "name": "Stock",
+      "summary": "Charles Schwab, DTC 0164",
+      "text": "Account **5456-3049**, for Shirdi Sai Darbar. Email saiseva@shirdisaidarbar.org so we can thank you."
+    },
+    {
+      "icon": "buildings",
+      "name": "Company match",
+      "summary": "Many employers double your gift",
+      "text": "Give, then ask your employer's giving portal to match it, using EIN 27-3235464."
+    },
+    {
+      "icon": "calendar-plus",
+      "name": "Festival sponsorships",
+      "summary": "On Paybee",
+      "text": "Each festival's sponsorships are listed on Paybee.",
+      "link": "paybee",
+      "label": "See current sponsorships"
+    }
+  ],
+  "wallTiersTodo": "TODO: confirm where Pillars starts. The spec ends Diamond Arch at $250,000 and starts Pillars at $251,000; the gap is closed at $250,001 for now"
 }

@@ -11,7 +11,7 @@ import type { IconName } from './icons';
 import { linkAttrs, site } from '../lib/site';
 const general = site.links.paypal;
 const bold = (s: string) => s.split('**').map((part, i) => ({ part, strong: i % 2 === 1 }));
-const ways = giving.ways.map((w) => ({ ...w, href: w.link ? site.links[w.link as keyof typeof site.links] : undefined }));
+const ways = giving.homeWays.map((w) => ({ ...w, href: w.link ? site.links[w.link as keyof typeof site.links] : undefined }));
 ---
 <section class="sd-band sd-band--sunken" id="give" aria-labelledby="give-h"><div class="sd-band__in sd-split sd-split--wide">
   <div class="sd-stack">

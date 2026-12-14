@@ -1,0 +1,59 @@
+{
+  "_note": "Trimmed from POST https://paybee.io/api/campaign/get (campaign 71), recorded 2026-12-13. Only the fields upcomingSlots reads, plus neighbours.",
+  "name": "Thursday Annadanam - 2026",
+  "intid": 71,
+  "campaignTypeData": {
+    "presetOptions": [
+      {
+        "id": "69258e4645e19485c5efbc6f",
+        "rank": 0,
+        "amount": 789,
+        "name": "Thursday, December 4, 2025",
+        "status": 0,
+        "inventory": 4,
+        "availableInventory": 0,
+        "bookedCount": 4
+      },
+      {
+        "id": "692e3c44c707cf263bf3da38",
+        "rank": 0,
+        "amount": 789,
+        "name": "Thursday, December 10, 2026",
+        "status": 0,
+        "inventory": 4,
+        "availableInventory": 0,
+        "bookedCount": 0
+      },
+      {
+        "id": "692e3c50c707cf263bf3da41",
+        "rank": 0,
+        "amount": 789,
+        "name": "Thursday, December 17, 2026",
+        "status": 0,
+        "inventory": 4,
+        "availableInventory": 0,
+        "bookedCount": 0
+      },
+      {
+        "id": "692e3c5cc707cf263bf3da46",
+        "rank": 0,
+        "amount": 789,
+        "name": "Thursday, December 24, 2026",
+        "status": 0,
+        "inventory": 4,
+        "availableInventory": 0,
+        "bookedCount": 1
+      },
+      {
+        "id": "692e3c6722492b81a4837f5e",
+        "rank": 0,
+        "amount": 789,
+        "name": "Thursday, December 31, 2026",
+        "status": 0,
+        "inventory": 4,
+        "availableInventory": 0,
+        "bookedCount": 0
+      }
+    ]
+  }
+}
