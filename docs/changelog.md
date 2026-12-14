@@ -2,6 +2,11 @@
 
 Format: one entry per milestone, newest first ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+## Donate page (2026-12-14)
+- New /donate "Offer to Baba": four offering doors (any amount, Annadanam, Baba's robe, daily seva) and Temple project shares open a three-step sheet (choose, names for the sankalp, PayPal or Zelle) that carries the offering, names and any Wall of Donors request to the office; the header and phone Donate now go there.
+- A Worker serves `/api/annadanam` (Thursday seats from Paybee, cached 10 minutes, with a fallback link when the feed is down); the yearly campaign switch is in docs/ops.md (ADR 0003).
+- Playwright covers each door, the Wall threshold, the feed going down, 320px and axe in Day and Night; robe from $65 and Annadanam from $269 everywhere.
+
 ## Nav v1 (2026-12-13)
 - Header with five groups (Visit, Worship, Seva and give, Events, About), each opening a panel of described links; Seva and give leads with Most booked (Robe, Annadanam, Abhishekam); phones get a full-screen sheet with search on top; footer site map from the same `src/data/nav.json`.
 - New pages /visit, /worship, /sevas (hub with filters), /events and /about; client-side search over `/search.json` that knows temple words (vastra, abhishekam, gruhapravesham); old-site and preview-site paths redirect to them.
