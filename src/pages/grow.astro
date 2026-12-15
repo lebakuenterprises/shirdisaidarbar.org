@@ -1,0 +1,50 @@
+---
+// Help our temple grow: the two large appeals, paying off the temple loan and buying neighboring buildings, and one
+// request for an introduction. Short on purpose, so the link can be forwarded; Ashok ji's full letters are in
+// docs/appeals.md and on Paybee. Content is giving.json appeals. Bands: ivory head, sandal, ivory, sandal.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Flame from '../components/Flame.astro';
+import Icon from '../components/Icon.astro';
+import CopyField from '../components/CopyField.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import giving from '../data/giving.json';
+import { linkAttrs } from '../lib/site';
+const { contact, questionsEmail, list } = giving.appeals;
+const mail = (to: string, subject: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
+---
+<Base title="Help our temple grow · Shirdi Sai Darbar" description="Two ways to secure Baba's home in Sunnyvale: pay off the $6.3 million temple loan, and buy neighboring buildings for parking, safer access and space. Can you introduce us to one person who could help?">
+  <SiteHeader />
+  <main id="main">
+    <header class="sd-band sd-pagehead" aria-labelledby="page-h"><div class="sd-band__in sd-pagehead__in">
+      <span class="sd-section-head__mark"><Flame /></span>
+      <h1 class="sd-pagehead__title" id="page-h">Help our temple grow</h1>
+      <p class="sd-lead sd-pagehead__lead">Two ways to secure Baba's home in Sunnyvale for generations to come.</p>
+    </div></header>
+
+    <div class="sd-band sd-band--sunken"><div class="sd-band__in sd-split sd-split--wide">
+      {list.map((a) => (
+        <section class="sd-growth" aria-labelledby={a.id}>
+          <h2 class="sd-h2" id={a.id}>{a.title}</h2>
+          <p class="sd-growth__figure"><strong>{a.figure}</strong> {a.figureNote}</p>
+          <p>{a.text}</p>
+          <ul>{a.points.map((p) => <li>{p}</li>)}</ul>
+          <a class="sd-btn sd-btn--primary" {...linkAttrs(a.paybeeUrl)}>Give on Paybee<Icon name="arrow-square-out" /><span class="sd-sr">, {a.title} (opens in a new tab)</span></a>
+          <p class="sd-small">Questions about giving? Email <a href={mail(questionsEmail, a.subject)}>{questionsEmail}</a>.</p>
+        </section>
+      ))}
+    </div></div>
+
+    <section class="sd-band" aria-labelledby="introduce"><div class="sd-band__in sd-stack sd-page__narrow sd-prose">
+      <h2 class="sd-h2" id="introduce">Can you introduce us to one person who could help?</h2>
+      <p>Do you know a founder, business owner, executive, investor or family who may want to support Baba's temple? I would welcome a private conversation to share our plans and how a gift could help.</p>
+      <p><strong>{contact.name}</strong>, {contact.role}</p>
+      <CopyField label="Email" value={contact.email} />
+      <div class="sd-row"><a class="sd-btn sd-btn--primary" href={mail(contact.email, "An introduction for Baba's temple")}><Icon name="envelope-simple" />Email Ashok ji</a></div>
+      <p class="sd-small">Shirdi Sai Darbar is a 501(c)(3) nonprofit, EIN <span class="sd-nowrap">{giving.ein}</span>.</p>
+    </div></section>
+  </main>
+  <Footer />
+  <MobileActionBar />
+</Base>

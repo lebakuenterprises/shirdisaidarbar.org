@@ -124,12 +124,42 @@
     {
       "id": "grow",
       "title": "Help your Shirdi Sai Baba temple grow",
-      "line": "Any amount toward Baba's daily needs: oil and wicks, flowers, fruits for puja, abhishekam supplies and a clean Darbar.",
+      "line": "Help pay off the temple loan, or buy a neighboring building for parking and space.",
       "icon": "hand-heart",
-      "href": "/donate#general",
-      "gift": "general"
+      "href": "/grow",
+      "gift": null
     }
   ],
+  "appeals": {
+    "contact": { "name": "Ashok Kumar", "role": "Founder", "email": "ashokkumar@shirdisaidarbar.org" },
+    "questionsEmail": "donations@shirdisaidarbar.org",
+    "list": [
+      {
+        "id": "debt-free",
+        "title": "Make Baba's temple debt-free",
+        "figure": "About $6.3 million",
+        "figureNote": "remains on the temple loan.",
+        "text": "Once it is paid off, more of every future donation can go toward building a beautiful temple for Baba.",
+        "points": [
+          "Gifts of any amount are welcome.",
+          "One donor or family could pay off the full balance.",
+          "For a full payoff or a $1 million leadership gift, Ashok ji will share the payoff plan with you privately."
+        ],
+        "paybeeUrl": "https://paybee.io/@ssd_paybee@124",
+        "subject": "Debt-Free Temple"
+      },
+      {
+        "id": "expansion",
+        "title": "Make room for more devotees",
+        "figure": "$20 million",
+        "figureNote": "is the goal for each neighboring building.",
+        "text": "Thousands come for Baba's darshan at major festivals. Limited parking and crowded entrances make it hard for elders and families with children. Each building would give us:",
+        "points": ["More parking", "Safer access during festivals", "Space for the temple to grow for generations"],
+        "paybeeUrl": "https://paybee.io/@ssd_paybee@125",
+        "subject": "Temple Expansion Appeal"
+      }
+    ]
+  },
   "projects": [
     {
       "id": "palki",
@@ -148,22 +178,12 @@
       "called": "the Silver palki"
     },
     {
-      "id": "temple",
-      "name": "Baba's new temple",
-      "line": "A marble temple with an Annadanam kitchen and hall",
+      "id": "debt-free",
+      "name": "Temple debt-free",
+      "line": "About $6.3 million remains on the temple loan",
       "goal": null,
       "raised": null,
       "meter": "sheet",
-      "image": "temple-tour",
-      "called": "Baba's new temple",
-      "todo": "TODO: confirm the new temple goal shown here"
-    },
-    {
-      "id": "debt-free",
-      "name": "Temple debt-free",
-      "line": "Toward a temple free of debt",
-      "goal": null,
-      "raised": null,
       "paybeeUrl": "https://paybee.io/@ssd_paybee@124",
       "image": "placeholder/debt-free",
       "alt": "The front of Shirdi Sai Darbar in Sunnyvale",
@@ -174,7 +194,7 @@
         "source": "/img/darbar-front.webp"
       },
       "called": "a debt-free temple",
-      "todo": "TODO: the debt-free goal and amount raised"
+      "todo": "TODO: confirm the amount raised, read from the sign at the temple, matches the $6.3 million left on the loan"
     }
   ],
   "shares": [

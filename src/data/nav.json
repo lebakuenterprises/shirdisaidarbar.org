@@ -254,6 +254,13 @@
           ]
         },
         {
+          "id": "grow",
+          "label": "Help our temple grow",
+          "desc": "Pay off the temple loan, or help buy a neighboring building",
+          "href": "/grow",
+          "keywords": ["loan", "debt", "debt free", "expansion", "neighboring building", "more parking", "leadership gift", "major donor", "introduce", "appeal"]
+        },
+        {
           "id": "temple",
           "label": "Build Baba's temple",
           "desc": "The new marble temple: see the tour and how far we have come",

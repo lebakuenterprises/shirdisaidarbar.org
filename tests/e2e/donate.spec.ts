@@ -242,17 +242,28 @@ test('a shared link to company match opens its tab', async ({ page }) => {
   await expect(page.getByRole('tabpanel', { name: 'Company match' })).toBeInViewport();
 });
 
-test('help the temple grow opens the any-amount gift', async ({ page }) => {
+test('help the temple grow opens its own page', async ({ page }) => {
   await setup(page);
   await page.getByRole('link', { name: /Help your Shirdi Sai Baba temple grow/ }).click();
-  await expect(sheet(page).getByLabel('Amount in dollars').filter({ visible: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/grow$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Help our temple grow' })).toBeVisible();
 });
 
-test('at most 22 controls between the header and the footer', async ({ page }) => {
+test('the loan has one project card, with its meter and Paybee', async ({ page }) => {
+  await setup(page);
+  await expect(page.locator('.sd-campaign')).toHaveCount(2);
+  const card = page.getByRole('article', { name: 'Temple debt-free' });
+  await expect(card).toContainText('About $6.3 million remains on the temple loan');
+  await expect(card.getByRole('link', { name: /Give on Paybee/ })).toHaveAttribute('href', 'https://paybee.io/@ssd_paybee@124');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.getByRole('meter')).toBeVisible();
+});
+
+test('at most 21 controls between the header and the footer', async ({ page }) => {
   await setup(page);
   const count = await page.locator('main').evaluate((main) =>
     [...main.querySelectorAll('a[href], button, input, select, textarea, summary')].filter((el) => el.checkVisibility()).length);
-  expect(count).toBeLessThanOrEqual(22);
+  expect(count).toBeLessThanOrEqual(21);
 });
 
 test('nothing scrolls sideways at 320px, page or sheet', async ({ page }) => {

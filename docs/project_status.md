@@ -1,6 +1,6 @@
 # Project status
 
-**Updated:** 2026-12-14 · **Branch:** `feature/donate-page` (from `nav-v1`, awaiting Ashok ji) · **Current:** M3 in progress
+**Updated:** 2026-12-15 · **Branch:** `feature/donate-page` (from `nav-v1`, awaiting Ashok ji) · **Current:** M3 in progress
 
 ## Milestones
 - [x] M0 Docs: research, spec, architecture, CLAUDE.md, glossary, ADRs
@@ -14,7 +14,7 @@
 - [x] M2.6 Day and Night hero (DS light photos), bands shifted, shrine on Live, OSM street map on Visit, Give in the nav
 - [x] M2.7 Stage photo in the Visit doorway; labelled OSM map with a Darbar marker; hero capped at 1600px
 - [x] Nav v1: five groups (Visit, Worship, Seva and give, Events, About) with panels, phone sheet, search; pages /visit /worship /sevas /events /about; hours from the corrected timings
-- [x] Donate page: /donate, the GiftFlow sheet, the Paybee Worker (`/api/annadanam`), Playwright e2e
+- [x] Donate page: /donate, the GiftFlow sheet, the Paybee Worker (`/api/annadanam`), Playwright e2e; /grow with the loan and expansion appeals
 - [ ] M3 Live data: Sheet CSVs wired (done), album and volunteer links (done), temple renderings (done), placeholder Seva amounts (done); left: admin guide draft, real photos placed, placeholder build guard check
 - [ ] M4 Demo-ready: Playwright + Lighthouse ≥ 90 ×4, admin guide
 

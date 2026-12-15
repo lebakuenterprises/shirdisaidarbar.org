@@ -652,6 +652,13 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-option:hover { border-color: var(--saffron-ui); box-shadow: var(--shadow-md), var(--shadow-glow); }
 .sd-option:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
+/* /grow: the two large appeals side by side, each led by its amount. */
+.sd-growth { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+.sd-growth p { margin: 0; max-width: 60ch; }
+.sd-growth__figure strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 2rem + 2vw, 3.25rem); line-height: 1.1; color: var(--heading); font-variant-numeric: lining-nums; }
+.sd-growth ul { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; max-width: 56ch; }
+.sd-nowrap { white-space: nowrap; }
+
 /* Dev only: content the temple has not confirmed yet. */
 .sd-sample { display: inline-block; margin-left: var(--space-2); padding: 0 8px; border: 1px dashed var(--danger); border-radius: var(--radius-pill); color: var(--danger); font: 600 13px/1.6 var(--font-sans); vertical-align: middle; }
 

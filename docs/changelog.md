@@ -2,8 +2,12 @@
 
 Format: one entry per milestone, newest first ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+## Help our temple grow (2026-12-15)
+- New /grow: two short appeals from Ashok ji, paying off the $6.3 million temple loan and buying neighboring buildings at $20 million each, with one request for an introduction. His full letters are kept in docs/appeals.md.
+- /donate: the "temple grow" card opens it, and "Baba's new temple" and "Temple debt-free" are one card, because the $6.3 million still to raise is the loan.
+
 ## Donate options (2026-12-15)
-- Two cards under the doors, asked for by Ashok ji: "Double your donation by company match" opens the Company match tab (steps, the matching companies, and the details to send a company that is not listed, from the temple's current site), and "Help your Shirdi Sai Baba temple grow" opens the any-amount gift for daily temple needs.
+- Two cards under the doors, asked for by Ashok ji: "Double your donation by company match" opens the Company match tab (steps, the matching companies, and the details to send a company that is not listed, from the temple's current site), and "Help your Shirdi Sai Baba temple grow" first opened the any-amount gift (now /grow, above).
 - Still to confirm: that the company list is current.
 
 ## Donate receipts (2026-12-15)

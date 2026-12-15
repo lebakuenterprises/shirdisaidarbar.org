@@ -45,7 +45,7 @@ One Seva or Donation given through the GiftFlow sheet: one offering, one amount,
 _Avoid_: order, cart, checkout
 
 **Temple project**:
-A named fundraising goal on /donate (the Silver palki, Baba's new temple, Temple debt-free) that devotees give a share toward.
+A named fundraising goal on /donate (the Silver palki, Temple debt-free) that devotees give a share toward.
 _Avoid_: campaign (in UI copy), cause
 
 **Sponsorship**:
@@ -55,6 +55,10 @@ _Avoid_: festival seva, campaign
 **Temple construction**:
 The project to build the new marble temple: a $3M immediate goal toward a $10M full vision.
 _Avoid_: new temple fund, building fund
+
+**Temple expansion**:
+Buying neighboring buildings for parking, safer festival access and space, $20M each; the second appeal on /grow. Separate from the Temple construction and from the temple loan.
+_Avoid_: new temple, construction
 
 **Priest service**:
 A puja the priest performs on a devotee's request, arranged by contacting the Darbar rather than through giving.

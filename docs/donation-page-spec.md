@@ -14,7 +14,7 @@ A devotee picks one offering and gives in 3 steps or fewer. One decision per scr
 
 ## Rules
 - One offering per gift. No cart, basket, quantities or steppers.
-- At most 22 interactive controls between header and footer (20, plus the two options Ashok ji added on 15 Dec 2026).
+- At most 21 interactive controls between header and footer (20 at first; two options added and one project card merged on 15 Dec 2026).
 - First viewport: hero + all 4 doors at 1440x900; hero + first row of 2 doors at 390x844.
 - Each GiftFlow step has exactly one primary button.
 - Targets 48px (Copy 44px). Body 18px, floor 16px. WCAG AA in day and night themes. Works at 200% text. Respect reduced motion.
@@ -25,8 +25,8 @@ A devotee picks one offering and gives in 3 steps or fewer. One decision per scr
 ## Page sections (top to bottom)
 1. **Hero** (sanctum band, toran on top; same composition as the homepage hero). Left: H1 "Offer to Baba", line "Every gift stays here at the Darbar in Sunnyvale." Right: Baba image (`murti-hero-wide`). Text never covers Baba's face.
 2. **Doors**: 4 `OfferingDoor`s, overlapping the hero foot by 64px. Row of 4 on desktop, 2x2 on phone.
-   Under them, 2 `GiveOption` cards (Ashok ji, 15 Dec 2026): "Double your donation by company match" (opens the Company match tab) and "Help your Shirdi Sai Baba temple grow" (opens `general`).
-3. **Temple projects** (sandal band, kolam): 3 `CampaignCard`s.
+   Under them, 2 `GiveOption` cards (Ashok ji, 15 Dec 2026): "Double your donation by company match" (opens the Company match tab) and "Help your Shirdi Sai Baba temple grow" (opens `/grow`).
+3. **Temple projects** (sandal band, kolam): 2 `CampaignCard`s, the Silver palki and Temple debt-free (the new temple's card was the same money as the loan). The large appeals are on `/grow` (docs/appeals.md).
 4. **Where your gift goes** (surface): `WhereGiftsGo`.
 5. **Other ways to give** (sandal): `WaysToGive`, then `TrustStrip`.
 6. **Questions**: 3 `<details>`: tax receipt; monthly giving; giving from outside the US.
