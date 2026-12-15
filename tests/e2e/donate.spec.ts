@@ -250,3 +250,38 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#robe').getByRole('link', { name: 'PayPal' })).toHaveAttribute('href', /hosted_button_id=TDSGKU5BHTFFS/);
   });
 });
+
+/** Visible controls smaller than 48px either way; a radio or checkbox counts with its label. */
+const smallTargets = (root: Element) => [...root.querySelectorAll<HTMLElement>('a, button, input, summary')].flatMap((el) => {
+  if (!el.checkVisibility()) return [];
+  const label = el instanceof HTMLInputElement ? el.labels?.[0] : null;
+  const boxes = [el, label].flatMap((x) => (x ? [x.getBoundingClientRect()] : [])).filter((r) => r.width && r.height);
+  if (!boxes.length) return [];
+  const w = Math.max(...boxes.map((r) => r.width)), h = Math.max(...boxes.map((r) => r.height));
+  return w < 47.5 || h < 47.5 ? [`${el.textContent?.trim() || el.getAttribute('name')} ${Math.round(w)}x${Math.round(h)}`] : [];
+});
+
+test('every control on the page and in the sheet is at least 48px', async ({ page }) => {
+  await setup(page, 'down');
+  expect(await page.locator('main').evaluate(smallTargets)).toEqual([]);
+  const small = () => sheet(page).evaluate(smallTargets);
+  for (const name of [/Offer Baba a robe/, /Support daily seva/]) {
+    await door(page, name).click();
+    expect(await small()).toEqual([]);
+    await page.keyboard.press('Escape');
+  }
+  await door(page, /Feed the devotees/).click();
+  for (const meal of ['Thursday evening', 'Weekend meal']) {
+    await sheet(page).getByText(meal, { exact: true }).click();
+    expect(await small()).toEqual([]);
+  }
+  await page.keyboard.press('Escape');
+  await door(page, /Give any amount/).click();
+  await sheet(page).getByLabel('Amount in dollars').filter({ visible: true }).fill('2500');
+  await next(page).click();
+  expect(await small()).toEqual([]);
+  await sheet(page).getByRole('button', { name: 'Skip' }).click();
+  expect(await small()).toEqual([]);
+  await sheet(page).getByText('Zelle', { exact: true }).first().click();
+  expect(await small()).toEqual([]);
+});

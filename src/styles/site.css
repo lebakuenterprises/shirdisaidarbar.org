@@ -670,7 +670,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 /* Other ways to give: tabs over one panel; without JavaScript every panel shows. */
 .sd-ways-tabs { display: grid; gap: var(--space-4); margin-top: var(--space-2); }
 .sd-ways-tabs__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.sd-ways-tabs__tab { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font: 600 16px/1 var(--font-sans); cursor: pointer; }
+.sd-ways-tabs__tab { min-height: 48px; padding: 0 18px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font: 600 16px/1 var(--font-sans); cursor: pointer; }
 .sd-ways-tabs__tab:hover { border-color: var(--heading); color: var(--heading); }
 .sd-ways-tabs__tab[aria-selected="true"] { border-color: var(--saffron-ui); background: var(--glow-soft); color: var(--heading); box-shadow: inset 0 0 0 1px var(--saffron-ui); }
 .sd-ways-tabs__tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -679,17 +679,17 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-ways-tabs__panel .sd-small, .sd-ways-tabs__panel p { margin: 0; color: var(--ink-muted); }
 .sd-ways-tabs__panel .sd-btn { justify-self: start; }
 
-/* Copy: label above, the value, and a 44px Copy button. */
+/* Copy: label above, the value, and a 48px Copy button. */
 .sd-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 .sd-copy__label { grid-column: 1; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
 .sd-copy__value { grid-column: 1; font-size: 18px; color: var(--ink); overflow-wrap: break-word; font-variant-numeric: tabular-nums; user-select: all; }
-.sd-copy__btn { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 16px; }
+.sd-copy__btn { grid-column: 2; grid-row: 1 / span 2; min-height: 48px; padding: 0 16px; }
 .sd-copy.is-copied .sd-copy__btn { border-color: var(--open); color: var(--open); }
 
 /* The tax ID, the 501(c)(3) line and the Wall of Donors. */
 .sd-truststrip { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
 .sd-truststrip .sd-copy { border-top: 1px solid var(--line); }
-.sd-truststrip__wall { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.sd-truststrip__wall { justify-self: start; min-height: 48px; display: inline-flex; align-items: center; font-weight: 600; }
 
 /* Questions, ruled like the giving disclosures. */
 .sd-faq .sd-way summary { grid-template-columns: 1fr 16px; }
@@ -707,7 +707,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
   @keyframes sd-sheet-in { from { transform: translateX(24px); opacity: 0; } }
 }
 .sd-giftflow__bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding: 0 var(--space-3); border-bottom: 1px solid var(--line); }
-.sd-giftflow__back { margin-right: auto; }
+.sd-giftflow__back { min-height: 48px; margin-right: auto; }
 .sd-giftflow__back[hidden] + .sd-giftflow__close { margin-left: auto; }
 .sd-giftflow__close { display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--heading); cursor: pointer; }
 .sd-giftflow__close:hover { background: var(--glow-soft); }
@@ -763,7 +763,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-slot__dots span { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--saffron-ui); }
 .sd-slot__dots span.is-taken { background: var(--saffron-ui); }
 .sd-slots__down { margin: 0; }
-.sd-slots__down a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 600; color: var(--link); }
+.sd-slots__down a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; font-weight: 600; color: var(--link); }
 .sd-slots[aria-busy="true"] .sd-slots__note::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: var(--space-2); border-radius: 50%; background: var(--gold); opacity: 0.6; }
 
 /* Day and share chips: pills, the chosen one lamp-lit. */
