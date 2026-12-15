@@ -1,0 +1,78 @@
+# Old addresses -> the matching page of the new site, so printed QR codes, WhatsApp forwards and Google results keep
+# working. Format: old-path  new-path  status (301 = moved permanently). Never list a path the site itself serves
+# (/visit, /worship, /sevas, /events, /about, /privacy): a rule here would shadow the page.
+
+# shirdisaidarbar.org: about, activities, temple details, gallery
+/aboutsaibaba.html                                   /about                  301
+/activities.html                                     /worship#weekly         301
+/templatedetails.html                                /about#darbar           301
+/photogallery.html                                   /events                 301
+
+# shirdisaidarbar.org: priest services and paid sevas
+/priest.html                                         /worship#priest         301
+/weekly-monthly-services.html                        /worship#weekly         301
+/priest-service-phase.php                            /worship#priest         301
+/paid-sevas.html                                     /sevas                  301
+/annual-abhishekam-sponsor.php                       /sevas#abhishekam       301
+
+# shirdisaidarbar.org: giving and sponsorship
+/robe-sponsor.php                                    /sevas#robe             301
+/onetime-donation.html                               /#give                  301
+/ways_you_can_donate.html                            /#give                  301
+/donation_company_matching.html                      /#give                  301
+/all_dp.html                                         /sevas                  301
+/donation-moorthi-staphana.html                      /sevas#murtis           301
+/Sponsor-Shirdi-Sai-Baba-Aarthi.html                 /sevas#aarti            301
+/thursday_sandwitch_seva.html                        /sevas#sandwich         301
+/wall-of-donors.html                                 https://new-temple-construction.shirdisaidarbar.org/ 301
+/pledge-newtemple-construction.html                  /about#new-temple       301
+
+# shirdisaidarbar.org: events
+/upcomingevents.html                                 /events                 301
+/suvasini-puja-2026.html                             /events                 301
+/grand-lord-muruga-shashti-2026.html                 /events                 301
+/monthly-group-satyanarayana-puja-2024.html          /sevas#satyanarayana    301
+/grand_shri_krishna_janmasthami_and_ganesh_chathurthi_celebration.html  /events  301
+
+# shirdisaidarbar.org: contact, directions, signups
+/contact.php                                         /visit#contact          301
+/direction.html                                      /visit#directions       301
+/volinteer-signup.php                                /visit#contact          301
+/devotee-signup.php                                  /events                 301
+
+# The developer preview (ssd.trysimmer.com), in case its addresses were shared
+/program                                             /worship#weekly         301
+/weekly-and-monthly-services                         /worship#weekly         301
+/preist-contact                                      /worship#priest         301
+/contact                                             /visit#contact          301
+/contact/direction                                   /visit#directions       301
+/temple                                              /about#darbar           301
+/satcharitra                                         /about#satcharitra      301
+/temple-announcements                                /events#notices         301
+/events/archive                                      /events                 301
+/events/satyanarayana-puja                           /sevas#satyanarayana    301
+/robe-sponsor                                        /sevas#robe             301
+/sponser                                             /sevas?for=sponsor      301
+/sponser/monthly                                     /#give                  301
+/sponser/onetime-donation                            /#give                  301
+/donation                                            /sevas                  301
+/donation/thrusday-annadanam                         /sevas#annadanam        301
+/donation/palki                                      /sevas#palki            301
+/donation/singhasan                                  /sevas#singhasan        301
+/donation/moorthi                                    /sevas#murtis           301
+/donation/temple-construction                        /about#new-temple       301
+/donation/pledge                                     /about#new-temple       301
+/donation/general-operation                          /#give                  301
+/donation/waytodonate                                /#give                  301
+/donation/company-match                              /#give                  301
+/wallofdonar                                         /about#new-temple       301
+
+# Legal pages
+/termsandconditions_shirdisaidarbar.html             /privacy                301
+/disclaimer_shirdisaidarbar.html                     /privacy                301
+/privacy_policy_shirdisaidarbar.html                 /privacy                301
+
+# Old home page addresses
+/index.php                                           /                       301
+/home.html                                           /                       301
+/index.html                                          /                       301

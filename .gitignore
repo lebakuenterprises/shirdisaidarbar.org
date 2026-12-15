@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.env
+.env.*
+.playwright-mcp/
+.impeccable/review/
+.impeccable/config.local.json
+
+# Raw downloads from the old site (source material, not shipped)
+images/
+
+# Design-tool working files (impeccable), kept locally
+.impeccable/
+
+# Large source files kept locally (the site links to the calendar on the current site)
+/*.pdf
+
+# Claude Code per-user settings
+.claude/settings.local.json

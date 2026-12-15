@@ -1,0 +1,87 @@
+---
+// Visit: hours and aarti times (from schedule.json), directions and parking, what to know before you come, and how
+// to reach the Darbar. Bands alternate from the ivory page head: sandal, ivory, sandal, then the ivory footer.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHead from '../components/PageHead.astro';
+import WeekHours from '../components/WeekHours.astro';
+import AartiList from '../components/AartiList.astro';
+import DoorwayFrame from '../components/DoorwayFrame.astro';
+import KolamThreshold from '../components/KolamThreshold.astro';
+import Icon from '../components/Icon.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import visit from '../data/visit.json';
+import schedule from '../data/schedule.json';
+import type { IconName } from '../components/icons';
+import { directionsUrl, fullAddress, linkAttrs, site } from '../lib/site';
+import { formatTime } from '../lib/time';
+const opens = formatTime(schedule.hours[0]!.windows[0]![0]);
+---
+<Base title="Plan your visit · Shirdi Sai Darbar" description="Temple hours, the four daily aarti times, directions and parking, and what to know before you visit Shirdi Sai Darbar in Sunnyvale.">
+  <SiteHeader />
+  <main id="main">
+    <PageHead id="visit">
+      <p class="sd-status" data-sd-status><span class="sd-today__dot" aria-hidden="true"></span><span data-f="status">Open daily from {opens}</span></p>
+    </PageHead>
+
+    <section class="sd-band sd-band--sunken" aria-labelledby="hours"><div class="sd-band__in">
+      <h2 class="sd-h2 sd-page__h2" id="hours">Hours and aarti times</h2>
+      <p class="sd-small sd-page__note">All times are Pacific time, at the temple.</p>
+      <WeekHours />
+      <div class="sd-split sd-page__split">
+        <div class="sd-stack">
+          <h3 class="sd-h3">The four daily aartis</h3>
+          <AartiList />
+        </div>
+        <div class="sd-stack sd-page__aside">
+          <p>Every aarti is held every day, and each one streams live, so you can join from home too.</p>
+          <div class="sd-row">
+            <a class="sd-btn sd-btn--secondary" href="/#live"><Icon name="broadcast" />Watch live darshan</a>
+            <a class="sd-btn sd-btn--quiet" href="/worship#weekly">See the weekly pujas<span class="sd-btn__go"><Icon name="arrow-right" /></span></a>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="sd-band" aria-labelledby="directions"><div class="sd-band__in sd-split sd-split--center">
+      <figure class="sd-doorway">
+        <DoorwayFrame><a class="sd-visit-photo" {...linkAttrs(directionsUrl)} aria-label={`Open directions to ${site.name} in Maps (opens in a new tab)`}><img class="sd-photo" src="/img/darbar-front.webp" srcset="/img/darbar-front-800.webp 800w, /img/darbar-front.webp 1600w" sizes="(min-width: 900px) 540px, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Shirdi Sai Darbar from San Geronimo Way: a small white shikhara over the gated forecourt, with the temple sign on the lawn" /><span class="sd-visit-photo__chip" aria-hidden="true"><Icon name="map-pin" />Open in Maps</span></a></DoorwayFrame>
+        <KolamThreshold />
+      </figure>
+      <div class="sd-stack">
+        <h2 class="sd-h2" id="directions">Directions and parking</h2>
+        <address class="sd-address"><strong>{site.name}</strong><span>{fullAddress}</span></address>
+        <p>The Darbar is in north Sunnyvale, a few minutes from US-101, CA-237 and El Camino Real.</p>
+        <p><strong>Parking is free</strong> in the temple lot and along San Geronimo Way. On Thursday evenings and festival days, please follow the volunteers' directions.</p>
+        <div class="sd-row"><a class="sd-btn sd-btn--primary" {...linkAttrs(directionsUrl)}><Icon name="navigation-arrow" />Get directions<span class="sd-sr"> (opens in a new tab)</span></a></div>
+      </div>
+    </div></section>
+
+    <section class="sd-band sd-band--sunken" aria-label="Before you visit and contact"><div class="sd-band__in sd-split">
+      <div class="sd-stack">
+        <h2 class="sd-h2" id="etiquette">Before you visit</h2>
+        <ul class="sd-guides">
+          {visit.guides.map((g) => (
+            <li><span class="sd-guides__icon"><Icon name={g.icon as IconName} /></span><span><strong>{g.title}</strong><span class="sd-small">{g.text}</span></span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="sd-stack">
+        <h2 class="sd-h2" id="contact">Contact the Darbar</h2>
+        <p>The quickest way to reach a volunteer is a text or WhatsApp message to the Darbar's number.</p>
+        <ul class="sd-contact">
+          <li><Icon name="phone" /><span><a href={`sms:${site.phone.e164}`}>{site.phone.display}</a><span class="sd-small">Text or WhatsApp</span></span></li>
+          <li><Icon name="envelope-simple" /><span><a href={`mailto:${site.email}`}>{site.email}</a><span class="sd-small">Email</span></span></li>
+          <li><Icon name="map-pin" /><span>{fullAddress}<span class="sd-small">Address for mail and checks</span></span></li>
+        </ul>
+        <div class="sd-row">
+          <a class="sd-btn sd-btn--secondary" {...linkAttrs(site.links.volunteer)}><Icon name="users-three" />Volunteer with us<span class="sd-sr"> (opens in a new tab)</span></a>
+          <a class="sd-btn sd-btn--quiet" {...linkAttrs(site.links.shop)}>Visit the gift shop<span class="sd-btn__go"><Icon name="arrow-up-right" /></span><span class="sd-sr"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+  <MobileActionBar />
+</Base>

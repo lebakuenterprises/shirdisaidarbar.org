@@ -1,0 +1,75 @@
+---
+// Worship: the four daily aartis (schedule.json) with live darshan, the week's pujas (worship.json), and priest
+// services at the temple or at home. Bands: ivory head, sandal, ivory, sandal, then the ivory footer.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHead from '../components/PageHead.astro';
+import AartiList from '../components/AartiList.astro';
+import Icon from '../components/Icon.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import worship from '../data/worship.json';
+import { schedule } from '../lib/schedule-data';
+import { specialHours } from '../lib/schedule';
+import { linkAttrs, site } from '../lib/site';
+// A special's own days are already the row's day: keep only its clock times ("9:00 AM to 9:00 PM").
+const when = (r: { when?: string; special?: string }) => (r.special ? specialHours(schedule, r.special) : r.when!);
+---
+<Base title="Worship · Shirdi Sai Darbar" description="The four daily aartis at Shirdi Sai Darbar, live darshan, the week's abhishekams and archanas, and priest services at the temple or at your home.">
+  <SiteHeader />
+  <main id="main">
+    <PageHead id="worship" />
+
+    <section class="sd-band sd-band--sunken" aria-labelledby="aartis"><div class="sd-band__in sd-split">
+      <div class="sd-stack">
+        <h2 class="sd-h2" id="aartis">Daily aartis</h2>
+        <p>Four aartis mark Baba's day at the Darbar, as they do at Shirdi: Kakad wakes him in the morning, Madhyan honours him at noon, Dhoop greets the evening, and Shej puts him to rest. All times are Pacific.</p>
+        <AartiList />
+      </div>
+      <div class="sd-stack sd-page__aside">
+        <h3 class="sd-h3">Live darshan</h3>
+        <p>Every aarti streams live on Twitch, so family near and far can join.</p>
+        <div class="sd-row">
+          <a class="sd-btn sd-btn--primary" href="/#live"><Icon name="broadcast" />Watch live darshan</a>
+          <a class="sd-btn sd-btn--secondary" {...linkAttrs(site.links.twitch)}><Icon name="twitch-logo" />Open on Twitch<span class="sd-sr"> (opens in a new tab)</span></a>
+        </div>
+        <p class="sd-small"><a href="/visit#hours">Temple hours for each day</a></p>
+      </div>
+    </div></section>
+
+    <section class="sd-band" aria-labelledby="weekly"><div class="sd-band__in">
+      <h2 class="sd-h2 sd-page__h2" id="weekly">Weekly and monthly pujas</h2>
+      <p class="sd-lead sd-page__lead">Alongside the daily aartis, each day of the week has its own puja. Times can change for festivals, so check <a {...linkAttrs(site.links.whatsapp)}>WhatsApp<span class="sd-sr"> (opens in a new tab)</span></a> for notices.</p>
+      <table class="sd-pujas">
+        <thead><tr><th scope="col">Day</th><th scope="col">Puja</th><th scope="col">When</th></tr></thead>
+        <tbody>
+          {worship.weekly.map((r, i) => (
+            <tr class:list={{ 'is-first': i === 0 || worship.weekly[i - 1]!.day !== r.day }}><th scope="row">{r.day}</th><td>{r.pujas}</td><td>{when(r)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="sd-band sd-band--sunken" aria-labelledby="priest"><div class="sd-band__in">
+      <h2 class="sd-h2 sd-page__h2" id="priest">Priest services</h2>
+      <p class="sd-lead sd-page__lead">The Darbar's priest performs pujas and homams at the temple or at your home. Text the Darbar with the puja, the date and the place, and a volunteer will reply to confirm.</p>
+      <div class="sd-grid-2 sd-page__cards">
+        <div class="sd-card sd-stack">
+          <h3 class="sd-h3">At the temple</h3>
+          <ul class="sd-ticks">{worship.priest.temple.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div class="sd-card sd-stack">
+          <h3 class="sd-h3">At your home</h3>
+          <ul class="sd-ticks">{worship.priest.home.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </div>
+      <p class="sd-page__note">Not on the list? Ask: the priest performs many other pujas.</p>
+      <div class="sd-row">
+        <a class="sd-btn sd-btn--primary" {...linkAttrs(site.links.priestService)}><Icon name="phone" />Text the Darbar for a priest</a>
+        <a class="sd-btn sd-btn--quiet" {...linkAttrs(site.links.panchangam)}>Today's Panchangam<span class="sd-btn__go"><Icon name="arrow-up-right" /></span><span class="sd-sr"> (opens in a new tab)</span></a>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+  <MobileActionBar />
+</Base>

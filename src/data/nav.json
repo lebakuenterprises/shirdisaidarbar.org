@@ -1,0 +1,897 @@
+{
+  "note": "The site's map. This one file drives the header menu, the phone menu, the footer site map, the Sevas and pujas hub cards and the search index. Links: a path on this site (/visit#hours), a full https address, or site:<name> for a link kept in site.json (site:directions is the Google Maps route). Times never live here: a seva's \"special\" names a weekly time in schedule.json. Amounts are suggested, still to confirm with Ashok ji; null means \"ask the Darbar\". keywords feed search only.",
+  "groups": [
+    {
+      "id": "visit",
+      "label": "Visit",
+      "page": "Visit",
+      "blurb": "Hours, directions and what to know",
+      "href": "/visit",
+      "title": "Plan your visit",
+      "lead": "When the doors are open, how to find us, and what to know before you come.",
+      "links": [
+        {
+          "id": "hours",
+          "label": "Hours and aarti times",
+          "desc": "When the doors open, and the four daily aartis",
+          "href": "/visit#hours",
+          "keywords": [
+            "timings",
+            "open",
+            "closed",
+            "schedule",
+            "time",
+            "today",
+            "kakad",
+            "madhyan",
+            "dhoop",
+            "shej"
+          ]
+        },
+        {
+          "id": "directions",
+          "label": "Directions and parking",
+          "desc": "255 San Geronimo Way, Sunnyvale, with free parking",
+          "href": "/visit#directions",
+          "keywords": [
+            "address",
+            "map",
+            "location",
+            "parking",
+            "drive",
+            "route"
+          ]
+        },
+        {
+          "id": "etiquette",
+          "label": "Before you visit",
+          "desc": "Shoes, dress, prasad and photos in the hall",
+          "href": "/visit#etiquette",
+          "keywords": [
+            "dress code",
+            "shoes",
+            "footwear",
+            "rules",
+            "guidelines",
+            "photography",
+            "prasad",
+            "first visit"
+          ]
+        },
+        {
+          "id": "contact",
+          "label": "Contact the Darbar",
+          "desc": "Text or WhatsApp 408-482-0089, or send an email",
+          "href": "/visit#contact",
+          "keywords": [
+            "phone",
+            "email",
+            "call",
+            "text",
+            "whatsapp",
+            "message"
+          ]
+        },
+        {
+          "id": "volunteer",
+          "label": "Volunteer with us",
+          "desc": "Sign up to help in the kitchen, at festivals and on Thursdays",
+          "href": "site:volunteer",
+          "keywords": [
+            "seva",
+            "help",
+            "sign up",
+            "join"
+          ]
+        },
+        {
+          "id": "shop",
+          "label": "Gift shop",
+          "desc": "Books, pictures of Baba and puja items, online",
+          "href": "site:shop",
+          "keywords": [
+            "store",
+            "buy",
+            "books",
+            "satcharitra",
+            "photo frame"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worship",
+      "label": "Worship",
+      "page": "Worship",
+      "blurb": "Aartis, pujas and priest services",
+      "href": "/worship",
+      "title": "Worship at the Darbar",
+      "lead": "The four daily aartis, the week's pujas, and priest services at the temple or at your home.",
+      "links": [
+        {
+          "id": "aartis",
+          "label": "Daily aartis",
+          "desc": "Kakad, Madhyan, Dhoop and Shej, every day",
+          "href": "/worship#aartis",
+          "keywords": [
+            "aarti",
+            "arati",
+            "arti",
+            "kakad",
+            "madhyan",
+            "dhoop",
+            "shej",
+            "prayer"
+          ]
+        },
+        {
+          "id": "live",
+          "label": "Live darshan",
+          "desc": "Watch each aarti from wherever you are",
+          "href": "/#live",
+          "keywords": [
+            "live",
+            "stream",
+            "twitch",
+            "watch",
+            "online",
+            "video"
+          ]
+        },
+        {
+          "id": "weekly",
+          "label": "Weekly and monthly pujas",
+          "desc": "Abhishekams, archanas, the Thursday palki and Satyanarayana puja",
+          "href": "/worship#weekly",
+          "keywords": [
+            "abhishekam",
+            "archana",
+            "rudrabhishekam",
+            "hanuman chalisa",
+            "lalitha",
+            "sankashti",
+            "pournami",
+            "full moon",
+            "bhajans",
+            "parayan"
+          ]
+        },
+        {
+          "id": "priest",
+          "label": "Priest services",
+          "desc": "Pujas and homams at the temple or at your home",
+          "href": "/worship#priest",
+          "keywords": [
+            "pooja",
+            "puja",
+            "homam",
+            "havan",
+            "gruhapravesham",
+            "housewarming",
+            "naming",
+            "namakaranam",
+            "pandit",
+            "pujari"
+          ]
+        },
+        {
+          "id": "book-priest",
+          "label": "Ask for a priest",
+          "desc": "Text the Darbar with the puja, date and place",
+          "href": "site:priestService",
+          "keywords": [
+            "booking",
+            "pandit",
+            "pujari",
+            "appointment"
+          ]
+        },
+        {
+          "id": "panchangam",
+          "label": "Panchangam",
+          "desc": "Today's tithi, nakshatra and good times for Sunnyvale",
+          "href": "site:panchangam",
+          "keywords": [
+            "panchang",
+            "tithi",
+            "nakshatra",
+            "muhurtham",
+            "rahu kalam",
+            "sunrise",
+            "moonrise",
+            "calendar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sevas",
+      "label": "Seva and give",
+      "page": "Sevas and pujas",
+      "blurb": "Book a seva, sponsor or donate",
+      "href": "/sevas",
+      "title": "Sevas and pujas",
+      "lead": "Offer a seva at the Darbar, sponsor a puja, or ask for a priest service. Amounts are suggested, and any amount is welcome.",
+      "links": [
+        {
+          "id": "all-sevas",
+          "label": "All sevas and pujas",
+          "desc": "Every seva with when it happens and the suggested amount",
+          "href": "/sevas",
+          "keywords": [
+            "seva",
+            "sponsor",
+            "offering",
+            "book",
+            "price",
+            "cost"
+          ]
+        },
+        {
+          "id": "give",
+          "label": "Ways to give",
+          "desc": "PayPal, Zelle, check, stock and employer match",
+          "href": "/#give",
+          "keywords": [
+            "donate",
+            "donation",
+            "zelle",
+            "paypal",
+            "check",
+            "stock",
+            "company match",
+            "matching",
+            "tax",
+            "ein",
+            "receipt"
+          ]
+        },
+        {
+          "id": "temple",
+          "label": "Build Baba's temple",
+          "desc": "The new marble temple: see the tour and how far we have come",
+          "href": "/#temple",
+          "keywords": [
+            "construction",
+            "new temple",
+            "building",
+            "fundraising",
+            "marble"
+          ]
+        },
+        {
+          "id": "donors",
+          "label": "Donor recognition",
+          "desc": "How families are honoured on the Wall of Donors",
+          "href": "site:donorLevels",
+          "keywords": [
+            "wall of donors",
+            "donor wall",
+            "recognition",
+            "levels",
+            "brochure"
+          ]
+        },
+        {
+          "id": "pledge",
+          "label": "Make a pledge",
+          "desc": "Pledge monthly or yearly toward the new temple",
+          "href": "site:pledgeForm",
+          "keywords": [
+            "pledge",
+            "monthly",
+            "commitment",
+            "form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "page": "Events",
+      "blurb": "Festivals and the year's calendar",
+      "href": "/events",
+      "title": "Events at the Darbar",
+      "lead": "Festivals, pujas and seva days, the year's calendar, and how to sponsor a festival.",
+      "links": [
+        {
+          "id": "upcoming",
+          "label": "Upcoming events",
+          "desc": "Festivals, pujas and seva days with dates and times",
+          "href": "/events#events",
+          "keywords": [
+            "festival",
+            "celebration",
+            "upcoming",
+            "next",
+            "this week",
+            "program"
+          ]
+        },
+        {
+          "id": "calendar",
+          "label": "2026 temple calendar",
+          "desc": "Every festival of the year, as a PDF to print",
+          "href": "site:calendarPdf",
+          "keywords": [
+            "calendar",
+            "pdf",
+            "dates",
+            "year",
+            "print"
+          ]
+        },
+        {
+          "id": "notices",
+          "label": "Notices and documents",
+          "desc": "Saturday Shani abhishek, donor forms and Baba's pocket picture",
+          "href": "/events#notices",
+          "keywords": [
+            "announcements",
+            "news",
+            "notice",
+            "pocket card",
+            "brochure",
+            "documents"
+          ]
+        },
+        {
+          "id": "festival-sponsor",
+          "label": "Sponsor a festival",
+          "desc": "Each festival's sponsorships, made on Paybee",
+          "href": "/events#sponsor",
+          "keywords": [
+            "sponsorship",
+            "paybee",
+            "festival sponsor",
+            "archana"
+          ]
+        },
+        {
+          "id": "photos",
+          "label": "Past events and photos",
+          "desc": "Photo albums from festivals at the Darbar",
+          "href": "site:photos",
+          "keywords": [
+            "gallery",
+            "pictures",
+            "album",
+            "past",
+            "archive"
+          ]
+        },
+        {
+          "id": "whatsapp",
+          "label": "Join on WhatsApp",
+          "desc": "Every notice reaches WhatsApp first",
+          "href": "site:whatsapp",
+          "keywords": [
+            "community",
+            "group",
+            "channel",
+            "updates",
+            "news"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "page": "About",
+      "blurb": "Baba, his teaching and the Darbar",
+      "href": "/about",
+      "title": "About the Darbar",
+      "lead": "Shri Sai Baba of Shirdi, his teaching, and the volunteer-run home devotees built for him in Sunnyvale.",
+      "links": [
+        {
+          "id": "baba",
+          "label": "Shri Shirdi Sai Baba",
+          "desc": "His life in Shirdi and his teaching of faith and patience",
+          "href": "/about#baba",
+          "keywords": [
+            "sai baba",
+            "shirdi",
+            "biography",
+            "life",
+            "shraddha",
+            "saburi",
+            "dwarkamai"
+          ]
+        },
+        {
+          "id": "assurances",
+          "label": "Baba's eleven assurances",
+          "desc": "His promises to every devotee, in full",
+          "href": "/about#assurances",
+          "keywords": [
+            "vachan",
+            "promises",
+            "eleven",
+            "sayings",
+            "quotes"
+          ]
+        },
+        {
+          "id": "satcharitra",
+          "label": "Shri Sai Satcharitra",
+          "desc": "The book of Baba's life, and the Thursday parayan",
+          "href": "/about#satcharitra",
+          "keywords": [
+            "satcharitra",
+            "parayan",
+            "parayana",
+            "book",
+            "reading",
+            "hemadpant"
+          ]
+        },
+        {
+          "id": "darbar",
+          "label": "About the Darbar",
+          "desc": "A volunteer-run temple, a 501(c)(3) nonprofit, open to all",
+          "href": "/about#darbar",
+          "keywords": [
+            "temple",
+            "nonprofit",
+            "501c3",
+            "who we are",
+            "history",
+            "mandir"
+          ]
+        },
+        {
+          "id": "new-temple",
+          "label": "The new temple",
+          "desc": "A marble temple and Annadanam hall for the next hundred years",
+          "href": "/about#new-temple",
+          "keywords": [
+            "construction",
+            "new temple",
+            "marble",
+            "hall",
+            "progress"
+          ]
+        }
+      ]
+    }
+  ],
+  "mostBooked": [
+    "robe",
+    "annadanam",
+    "abhishekam"
+  ],
+  "filters": [
+    {
+      "id": "temple",
+      "label": "At the temple"
+    },
+    {
+      "id": "home",
+      "label": "At home"
+    },
+    {
+      "id": "weekly",
+      "label": "Weekly"
+    },
+    {
+      "id": "sponsor",
+      "label": "Sponsor"
+    }
+  ],
+  "sevas": [
+    {
+      "id": "robe",
+      "name": "Baba's robe",
+      "short": "Robe",
+      "desc": "Offer a new vastra to Baba on a Thursday, a festival or a family day. Baba wears it from the morning abhishekam, and your family's names are read at aarti.",
+      "when": "Thursdays, festivals and family days",
+      "amount": 101,
+      "tags": [
+        "temple",
+        "weekly",
+        "sponsor"
+      ],
+      "action": {
+        "label": "Text to book a date",
+        "href": "site:priestService"
+      },
+      "keywords": [
+        "vastra",
+        "vastram",
+        "robe",
+        "clothes",
+        "dress",
+        "shawl",
+        "birthday",
+        "anniversary",
+        "book robe"
+      ]
+    },
+    {
+      "id": "annadanam",
+      "name": "Thursday Annadanam",
+      "short": "Annadanam",
+      "desc": "Sponsor the free prasad meal served to every devotee who comes.",
+      "amount": 251,
+      "tags": [
+        "temple",
+        "weekly",
+        "sponsor"
+      ],
+      "action": {
+        "label": "Sponsor with PayPal",
+        "href": "site:paypal"
+      },
+      "keywords": [
+        "annadanam",
+        "anna danam",
+        "annadan",
+        "food",
+        "meal",
+        "lunch",
+        "dinner",
+        "prasad",
+        "feed"
+      ],
+      "when": "Thursdays and weekends"
+    },
+    {
+      "id": "abhishekam",
+      "name": "Baba's abhishekam",
+      "short": "Abhishekam",
+      "desc": "Sponsor the Thursday morning abhishekam of Baba's murti, or an annual abhishekam on a day that matters to your family.",
+      "when": "Thursday mornings, or once a year",
+      "amount": null,
+      "tags": [
+        "temple",
+        "weekly",
+        "sponsor"
+      ],
+      "action": {
+        "label": "Text to book a date",
+        "href": "site:priestService"
+      },
+      "keywords": [
+        "abhishek",
+        "abhishekam",
+        "abishekam",
+        "abhishekham",
+        "annual abhishekam",
+        "milk",
+        "bath"
+      ]
+    },
+    {
+      "id": "palki",
+      "name": "Palki seva",
+      "desc": "Sponsor Thursday's palanquin procession, when devotees carry Baba's palki with bhajans.",
+      "when": "Thursdays, after Dhoop Aarti",
+      "amount": 51,
+      "tags": [
+        "temple",
+        "weekly",
+        "sponsor"
+      ],
+      "action": {
+        "label": "Sponsor with PayPal",
+        "href": "site:paypal"
+      },
+      "keywords": [
+        "palki",
+        "palkhi",
+        "palanquin",
+        "procession",
+        "chavadi"
+      ]
+    },
+    {
+      "id": "aarti",
+      "name": "Sponsor an aarti",
+      "desc": "Kakad, Madhyan, Dhoop or Shej, offered in your family's name.",
+      "when": "Every day",
+      "amount": 21,
+      "tags": [
+        "temple",
+        "sponsor"
+      ],
+      "action": {
+        "label": "Sponsor with PayPal",
+        "href": "site:paypal"
+      },
+      "keywords": [
+        "aarti",
+        "arati",
+        "kakad",
+        "madhyan",
+        "dhoop",
+        "shej",
+        "sponsor aarti"
+      ]
+    },
+    {
+      "id": "shani",
+      "name": "Shani oil abhishek",
+      "desc": "Offer oil to Shani Dev yourself. Come any time in these hours; no booking needed.",
+      "special": "shani",
+      "amount": null,
+      "free": true,
+      "tags": [
+        "temple",
+        "weekly"
+      ],
+      "action": {
+        "label": "Plan your visit",
+        "href": "/visit"
+      },
+      "keywords": [
+        "shani",
+        "saturn",
+        "oil",
+        "tailabhishekam",
+        "saturday",
+        "navagraha"
+      ]
+    },
+    {
+      "id": "satyanarayana",
+      "name": "Satyanarayana puja",
+      "desc": "The monthly group vratam on the full moon evening: sankalpam, katha and maha prasad. The temple arranges the puja items for families who register.",
+      "when": "Each month, on Pournami evening",
+      "amount": null,
+      "tags": [
+        "temple",
+        "sponsor"
+      ],
+      "action": {
+        "label": "Text to register",
+        "href": "site:priestService"
+      },
+      "keywords": [
+        "satyanarayana",
+        "satyanarayan",
+        "vratam",
+        "vratham",
+        "pournami",
+        "purnima",
+        "full moon",
+        "katha"
+      ]
+    },
+    {
+      "id": "home-puja",
+      "name": "Pujas at your home",
+      "desc": "The Darbar's priest comes to you for gruhapravesham, Satyanarayana vratam, homams and family ceremonies.",
+      "when": "On a date you choose",
+      "amount": null,
+      "tags": [
+        "home"
+      ],
+      "action": {
+        "label": "Text the Darbar for a priest",
+        "href": "site:priestService"
+      },
+      "keywords": [
+        "gruhapravesham",
+        "griha pravesh",
+        "housewarming",
+        "house warming",
+        "new home",
+        "homam",
+        "havan",
+        "namakaranam",
+        "naming",
+        "annaprasana",
+        "aksharabhyasam",
+        "vahana puja",
+        "car puja",
+        "priest",
+        "pandit"
+      ]
+    },
+    {
+      "id": "temple-puja",
+      "name": "Pujas at the temple",
+      "desc": "Archana, abhishekam or a homam at the Darbar for a birthday, an anniversary or any day you hold dear.",
+      "when": "On a date you choose",
+      "amount": null,
+      "tags": [
+        "temple"
+      ],
+      "action": {
+        "label": "Text the Darbar for a priest",
+        "href": "site:priestService"
+      },
+      "keywords": [
+        "archana",
+        "birthday",
+        "anniversary",
+        "homam",
+        "priest",
+        "pandit",
+        "special puja"
+      ]
+    },
+    {
+      "id": "sandwich",
+      "name": "Sandwich seva",
+      "desc": "Volunteers make fresh sandwiches for shelters in the Bay Area. Sponsor a month's ingredients.",
+      "when": "Monthly",
+      "amount": 101,
+      "tags": [
+        "sponsor"
+      ],
+      "action": {
+        "label": "Sponsor with PayPal",
+        "href": "site:paypal"
+      },
+      "keywords": [
+        "sandwich",
+        "shelter",
+        "homeless",
+        "community",
+        "food drive"
+      ]
+    },
+    {
+      "id": "singhasan",
+      "name": "Singhasan seva",
+      "desc": "Give toward the craftsmanship, silverwork and care of Baba's throne.",
+      "when": "Any time",
+      "amount": null,
+      "any": true,
+      "tags": [
+        "sponsor"
+      ],
+      "action": {
+        "label": "Give with PayPal",
+        "href": "site:paypal"
+      },
+      "keywords": [
+        "singhasan",
+        "simhasan",
+        "throne",
+        "silver"
+      ]
+    },
+    {
+      "id": "murtis",
+      "name": "New murtis",
+      "desc": "Give toward new murtis for the Darbar and their sthapana.",
+      "when": "Any time",
+      "amount": null,
+      "any": true,
+      "tags": [
+        "sponsor"
+      ],
+      "action": {
+        "label": "Give with PayPal",
+        "href": "site:paypal"
+      },
+      "keywords": [
+        "moorthi",
+        "murthi",
+        "murti",
+        "idol",
+        "deity",
+        "sthapana",
+        "prana pratishta"
+      ]
+    },
+    {
+      "id": "festivals",
+      "name": "Festival sponsorships",
+      "desc": "Sponsor an archana or a whole festival day. Each festival lists its own sponsorships.",
+      "when": "Through the year",
+      "amount": null,
+      "any": true,
+      "tags": [
+        "temple",
+        "sponsor"
+      ],
+      "action": {
+        "label": "See sponsorships on Paybee",
+        "href": "site:paybee"
+      },
+      "keywords": [
+        "festival",
+        "sponsorship",
+        "paybee",
+        "archana",
+        "navratri",
+        "diwali",
+        "guru purnima"
+      ]
+    }
+  ],
+  "synonyms": {
+    "vastra": [
+      "robe"
+    ],
+    "vastram": [
+      "robe"
+    ],
+    "clothes": [
+      "robe"
+    ],
+    "abhishek": [
+      "abhishekam"
+    ],
+    "abishekam": [
+      "abhishekam"
+    ],
+    "housewarming": [
+      "gruhapravesham"
+    ],
+    "griha": [
+      "gruhapravesham"
+    ],
+    "gruhapravesh": [
+      "gruhapravesham"
+    ],
+    "havan": [
+      "homam"
+    ],
+    "homa": [
+      "homam"
+    ],
+    "hours": [
+      "timings"
+    ],
+    "timing": [
+      "timings"
+    ],
+    "pooja": [
+      "puja"
+    ],
+    "poojas": [
+      "puja"
+    ],
+    "pujas": [
+      "puja"
+    ],
+    "arati": [
+      "aarti"
+    ],
+    "arti": [
+      "aarti"
+    ],
+    "donate": [
+      "give"
+    ],
+    "donation": [
+      "give"
+    ],
+    "food": [
+      "annadanam"
+    ],
+    "idol": [
+      "murti"
+    ],
+    "moorthi": [
+      "murti"
+    ],
+    "panchang": [
+      "panchangam"
+    ],
+    "palkhi": [
+      "palki"
+    ],
+    "livestream": [
+      "live"
+    ]
+  },
+  "search": {
+    "placeholder": "Try robe or housewarming",
+    "popular": [
+      "hours",
+      "robe",
+      "annadanam",
+      "live",
+      "directions",
+      "home-puja"
+    ],
+    "noResults": "Nothing matches \"{q}\". Try another word, such as aarti, robe or parking, or text the Darbar at {phone}."
+  }
+}

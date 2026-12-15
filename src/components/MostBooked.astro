@@ -1,0 +1,14 @@
+---
+// "Most booked": the three sevas one click from the header (src/data/nav.json mostBooked), each with its suggested
+// amount. Used in the Seva and give panel, the phone sheet and the head of the Sevas and pujas page.
+// id: unique per use (it labels the list). onPage: on /sevas the chips jump to the card on the same page.
+import { mostBooked, suggestedAmount } from '../lib/nav';
+interface Props { id: string; onPage?: boolean }
+const { id, onPage = false } = Astro.props;
+---
+<div class="sd-booked">
+  <p class="sd-booked__label" id={id}>Most booked</p>
+  <ul class="sd-booked__list" aria-labelledby={id}>
+    {mostBooked.map((s) => <li><a class="sd-booked__item" href={`${onPage ? '' : '/sevas'}#${s.id}`}><span class="sd-booked__name">{s.name}</span><span class="sd-booked__amt">{suggestedAmount(s)}</span></a></li>)}
+  </ul>
+</div>

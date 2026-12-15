@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { directionsUrl, linkAttrs } from '../lib/site';
+// On the home page these are places on the page; elsewhere they lead back to them.
+const home = (Astro.url.pathname.replace(/(index)?\.html$/, '') || '/') === '/';
+const at = (id: string) => (home ? `#${id}` : `/#${id}`);
+---
+<nav class="sd-actionbar" aria-label="Quick actions">
+  <a {...linkAttrs(directionsUrl)}><Icon name="navigation-arrow" />Directions</a>
+  <a href={at('live')}><Icon name="broadcast" />Live</a>
+  <a class="is-primary" href={at('give')}><Icon name="hand-heart" />Donate</a>
+</nav>
