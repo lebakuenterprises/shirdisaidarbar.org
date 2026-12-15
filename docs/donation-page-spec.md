@@ -14,7 +14,7 @@ A devotee picks one offering and gives in 3 steps or fewer. One decision per scr
 
 ## Rules
 - One offering per gift. No cart, basket, quantities or steppers.
-- At most 20 interactive controls between header and footer.
+- At most 22 interactive controls between header and footer (20, plus the two options Ashok ji added on 15 Dec 2026).
 - First viewport: hero + all 4 doors at 1440x900; hero + first row of 2 doors at 390x844.
 - Each GiftFlow step has exactly one primary button.
 - Targets 48px (Copy 44px). Body 18px, floor 16px. WCAG AA in day and night themes. Works at 200% text. Respect reduced motion.
@@ -25,6 +25,7 @@ A devotee picks one offering and gives in 3 steps or fewer. One decision per scr
 ## Page sections (top to bottom)
 1. **Hero** (sanctum band, toran on top; same composition as the homepage hero). Left: H1 "Offer to Baba", line "Every gift stays here at the Darbar in Sunnyvale." Right: Baba image (`murti-hero-wide`). Text never covers Baba's face.
 2. **Doors**: 4 `OfferingDoor`s, overlapping the hero foot by 64px. Row of 4 on desktop, 2x2 on phone.
+   Under them, 2 `GiveOption` cards (Ashok ji, 15 Dec 2026): "Double your donation by company match" (opens the Company match tab) and "Help your Shirdi Sai Baba temple grow" (opens `general`).
 3. **Temple projects** (sandal band, kolam): 3 `CampaignCard`s.
 4. **Where your gift goes** (surface): `WhereGiftsGo`.
 5. **Other ways to give** (sandal): `WaysToGive`, then `TrustStrip`.
@@ -48,7 +49,7 @@ A devotee picks one offering and gives in 3 steps or fewer. One decision per scr
 | `CampaignCard` | Image, name, meter (existing FundraisingMeter), "Give a share" opens `GiftFlow` with `project:<id>`. | $0 ("The campaign has just begun."), in progress, goal reached | homepage Build band |
 | `PaymentChooser` | Segmented: "PayPal, Venmo or card" (default) and "Zelle". | PayPal, Zelle, waiting, confirmed | GiftFlow |
 | `CopyField` | Label, value, Copy button. Announces "Copied" (polite live region). If clipboard fails, select the value text. | rest, copied, fallback | everywhere |
-| `WaysToGive` | Tabs: Zelle, Check, Stock, Employer match, In person, Festival sponsorships. One panel at a time with `CopyField`s. | one per tab | homepage "More ways to give" |
+| `WaysToGive` | Tabs: Zelle, Check, Stock, Company match, In person, Festival sponsorships. One panel at a time with `CopyField`s. | one per tab | homepage "More ways to give" |
 | `TrustStrip` | "Tax ID (EIN) 27-3235464" + Copy, "501(c)(3) nonprofit. Gifts are tax-deductible.", Wall of Donors link. | default | GiftFlow step 3, homepage, footer |
 | `WhereGiftsGo` | 3 photos with one-line captions: lamps, oil and wicks; flowers and garlands; the Annadanam kitchen (and the cleaning companies). No buttons. | default | homepage, About |
 | `ThankYou` | Flame mark, "Thank you", what the gift becomes ("Your Kakad robe will be offered at the morning aarti on Thursday, December 24."), receipt line, "सबका मालिक एक", buttons "Offer another" and "Back to the page". | PayPal, Zelle | GiftFlow end |

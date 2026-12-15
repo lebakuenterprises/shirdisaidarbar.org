@@ -1,6 +1,6 @@
 ---
 // Offer to Baba: pick one offering and give in three steps or fewer (docs/donation-page-spec.md).
-// Hero (the Sannidhi, as on the home page), four doors rising over its foot, Temple projects, Where your gift goes,
+// Hero (the Sannidhi, as on the home page), four doors rising over its foot, two more ways to help, Temple projects, Where your gift goes,
 // Other ways to give with the tax ID, and Questions. Each door and "Give a share" opens the GiftFlow sheet; without
 // JavaScript they go to /donate#<door>, a plain way to give that door's offering (the <noscript> block below).
 // Grounds: hero ivory, then sandal (doors and projects), ivory, sandal (ways and questions), ivory footer.
@@ -9,6 +9,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import HeroPreload from '../components/HeroPreload.astro';
 import SectionHead from '../components/SectionHead.astro';
 import OfferingDoor from '../components/OfferingDoor.astro';
+import GiveOption from '../components/GiveOption.astro';
 import KolamThreshold from '../components/KolamThreshold.astro';
 import CampaignCard from '../components/CampaignCard.astro';
 import WhereGiftsGo from '../components/WhereGiftsGo.astro';
@@ -49,6 +50,9 @@ const a = giving.annadanam;
         <h2 class="sd-sr" id="doors-h">Choose an offering</h2>
         <ul class="sd-doors__list">
           {giving.doors.map((d) => <li><OfferingDoor door={d} eager /></li>)}
+        </ul>
+        <ul class="sd-options">
+          {giving.moreOptions.map((o) => <li><GiveOption option={o} /></li>)}
         </ul>
         <KolamThreshold />
       </section>
@@ -95,7 +99,7 @@ const a = giving.annadanam;
 
     <section class="sd-band sd-band--sunken" aria-labelledby="ways-h"><div class="sd-band__in sd-split sd-split--wide">
       <div class="sd-stack">
-        <SectionHead id="ways-h" title="Other ways to give" lead="Zelle, a check, stock, an employer match, or in person at the Darbar." />
+        <SectionHead id="ways-h" title="Other ways to give" lead="Zelle, a check, stock, a company match, or in person at the Darbar." />
         <WaysToGive />
         <TrustStrip />
       </div>

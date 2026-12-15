@@ -643,6 +643,15 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 @media (max-width: 599px) { .sd-door__line { display: none; } .sd-door__title { font-size: 20px; } }
 .sd-door--tile .sd-door__line { display: none; }
 
+/* Two more ways to help, under the doors: company match, and the temple's daily needs. */
+.sd-options { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-3) var(--space-5); }
+.sd-option { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); align-content: start; height: 100%; padding: var(--space-4) var(--space-5); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: var(--shadow-soft); color: var(--ink); text-decoration: none; }
+.sd-option .sd-arch-tile { grid-row: 1 / span 2; background: var(--glow-soft); }
+.sd-option__title { font-family: var(--font-display); font-size: 22px; line-height: 1.2; color: var(--heading); text-wrap: balance; }
+.sd-option__line { font-size: 16px; line-height: 1.4; color: var(--ink-muted); text-wrap: pretty; }
+.sd-option:hover { border-color: var(--saffron-ui); box-shadow: var(--shadow-md), var(--shadow-glow); }
+.sd-option:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
 /* Dev only: content the temple has not confirmed yet. */
 .sd-sample { display: inline-block; margin-left: var(--space-2); padding: 0 8px; border: 1px dashed var(--danger); border-radius: var(--radius-pill); color: var(--danger); font: 600 13px/1.6 var(--font-sans); vertical-align: middle; }
 
@@ -678,6 +687,13 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-ways-tabs.is-tabbed .sd-ways-tabs__h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sd-ways-tabs__panel .sd-small, .sd-ways-tabs__panel p { margin: 0; color: var(--ink-muted); }
 .sd-ways-tabs__panel .sd-btn { justify-self: start; }
+.sd-match__steps { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.3em; color: var(--ink-muted); }
+.sd-match__more summary { grid-template-columns: 1fr 16px; }
+.sd-match__more .sd-way__caret { grid-column: 2; grid-row: 1; }
+.sd-match__more p { padding: 0 0 var(--space-3); }
+.sd-match__details { display: grid; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.sd-match__details dt { font-size: 16px; color: var(--ink-muted); }
+.sd-match__details dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Copy: label above, the value, and a 48px Copy button. */
 .sd-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }

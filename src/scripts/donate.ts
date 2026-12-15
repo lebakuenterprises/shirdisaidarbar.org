@@ -74,6 +74,21 @@ export function startTabs(el: HTMLElement) {
     e.preventDefault();
     select(tabs[(to + tabs.length) % tabs.length]!, true);
   });
+  // /donate#way-match, from the card under the doors or a shared link, opens that tab and brings the tabs into view.
+  const fromHash = () => {
+    const tab = tabs.find((t) => `#${t.getAttribute('aria-controls')}` === location.hash);
+    if (!tab) return;
+    select(tab);
+    el.scrollIntoView();
+    tab.focus({ preventScroll: true });
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  // Following the link again after changing tabs leaves the hash as it was, so no hashchange fires.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#way-"]');
+    if (link && link.href === location.href) { e.preventDefault(); fromHash(); }
+  });
 }
 
 // ---------------------------------------------------------------- Thursday seats

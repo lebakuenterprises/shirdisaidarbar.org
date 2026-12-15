@@ -220,11 +220,39 @@ test('the tax receipt answer covers each way to give and who to email', async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('at most 20 controls between the header and the footer', async ({ page }) => {
+test('company match opens its tab, with the companies and the details to send, every time', async ({ page }) => {
+  await setup(page);
+  const card = page.getByRole('link', { name: /Double your donation by company match/ });
+  const panel = page.getByRole('tabpanel', { name: 'Company match' });
+  await card.click();
+  await expect(panel).toBeInViewport();
+  await expect(page.getByRole('tab', { name: 'Company match' })).toBeFocused();
+  await panel.getByText('Companies that match gifts to the Darbar').click();
+  await expect(panel.getByRole('paragraph').filter({ hasText: 'Through Benevity:' })).toContainText('Google');
+  await panel.getByText('Company not listed? Ask it to add the Darbar').click();
+  await expect(panel.getByText('Religious organization')).toBeVisible();
+  expect(await page.locator('main').evaluate((m) => m.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('tab', { name: 'Check' }).click();
+  await card.click();
+  await expect(panel).toBeVisible();
+});
+
+test('a shared link to company match opens its tab', async ({ page }) => {
+  await page.goto('/donate#way-match');
+  await expect(page.getByRole('tabpanel', { name: 'Company match' })).toBeInViewport();
+});
+
+test('help the temple grow opens the any-amount gift', async ({ page }) => {
+  await setup(page);
+  await page.getByRole('link', { name: /Help your Shirdi Sai Baba temple grow/ }).click();
+  await expect(sheet(page).getByLabel('Amount in dollars').filter({ visible: true })).toBeVisible();
+});
+
+test('at most 22 controls between the header and the footer', async ({ page }) => {
   await setup(page);
   const count = await page.locator('main').evaluate((main) =>
     [...main.querySelectorAll('a[href], button, input, select, textarea, summary')].filter((el) => el.checkVisibility()).length);
-  expect(count).toBeLessThanOrEqual(20);
+  expect(count).toBeLessThanOrEqual(22);
 });
 
 test('nothing scrolls sideways at 320px, page or sheet', async ({ page }) => {

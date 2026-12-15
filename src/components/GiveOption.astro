@@ -1,0 +1,14 @@
+---
+// A wide card under the doors for one more way to help: an icon, the title and a line. The whole card is one link,
+// to a way to give on the page (company match), or to a door, which opens the GiftFlow sheet (data-gift).
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+import giving from '../data/giving.json';
+interface Props { option: (typeof giving.moreOptions)[number] }
+const { option: o } = Astro.props;
+---
+<a class="sd-option" href={o.href} data-gift={o.gift}>
+  <span class="sd-arch-tile"><Icon name={o.icon as IconName} /></span>
+  <span class="sd-option__title">{o.title}</span>
+  <span class="sd-option__line">{o.line}</span>
+</a>

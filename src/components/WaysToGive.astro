@@ -3,6 +3,7 @@
 // stays hidden and every panel shows, one under the other (src/scripts/donate.ts, startTabs).
 import CopyField from './CopyField.astro';
 import Icon from './Icon.astro';
+import SampleTag from './SampleTag.astro';
 import giving from '../data/giving.json';
 import { linkAttrs } from '../lib/site';
 import { opensNewTab } from '../lib/links';
@@ -11,7 +12,7 @@ const tabs = [
   { id: 'zelle', label: 'Zelle' },
   { id: 'check', label: 'Check' },
   { id: 'stock', label: 'Stock' },
-  { id: 'match', label: 'Employer match' },
+  { id: 'match', label: 'Company match' },
   { id: 'in-person', label: 'In person' },
   { id: 'festivals', label: 'Festival sponsorships' },
 ];
@@ -40,9 +41,25 @@ const tabs = [
     <p class="sd-small">Then email <a href={`mailto:${w.stock.email}`}>{w.stock.email}</a> so the office can thank you.</p>
   </section>
   <section class="sd-ways-tabs__panel" id="way-match" role="tabpanel" aria-labelledby="way-match-tab">
-    <h3 class="sd-ways-tabs__h">Employer match</h3>
-    <p class="sd-small">Give first, then ask your employer's giving portal to match it. Search for Shirdi Sai Darbar or use the tax ID.</p>
+    <h3 class="sd-ways-tabs__h">Company match</h3>
+    <p>Many companies match gifts of money, and some match volunteer hours too.</p>
+    <ol class="sd-match__steps">
+      <li>Give to the Darbar and keep your receipt.</li>
+      <li>In your company's giving portal, such as Benevity, search for Shirdi Sai Darbar or its tax ID.</li>
+      <li>Ask for the match. Your company decides which gifts it matches.</li>
+    </ol>
     <CopyField label="Tax ID (EIN)" value={w.employerMatch.ein} />
+    <details class="sd-way sd-match__more">
+      <summary><span class="sd-way__name">Companies that match gifts to the Darbar</span><span class="sd-way__caret" aria-hidden="true"></span></summary>
+      <p><strong>Through Benevity:</strong> {w.employerMatch.benevity.join(', ')}.<SampleTag todo={w.employerMatch.todo} /></p>
+      <p><strong>Through their own programs:</strong> {w.employerMatch.otherPrograms.join(', ')}.</p>
+      <p>Programs change, so check with your company.</p>
+    </details>
+    <details class="sd-way sd-match__more">
+      <summary><span class="sd-way__name">Company not listed? Ask it to add the Darbar</span><span class="sd-way__caret" aria-hidden="true"></span></summary>
+      <p>Send your company these details:</p>
+      <dl class="sd-match__details">{w.employerMatch.details.map((d) => <div><dt>{d.label}</dt><dd>{d.value}</dd></div>)}</dl>
+    </details>
     <p class="sd-small">Questions about a match: <a href={`mailto:${w.employerMatch.email}`}>{w.employerMatch.email}</a></p>
   </section>
   <section class="sd-ways-tabs__panel" id="way-in-person" role="tabpanel" aria-labelledby="way-in-person-tab">

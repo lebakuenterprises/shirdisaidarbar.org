@@ -112,6 +112,24 @@
       "todo": "TODO: confirm the sandwich seva amount and a photo"
     }
   ],
+  "moreOptions": [
+    {
+      "id": "match",
+      "title": "Double your donation by company match",
+      "line": "Many employers match what you give. See the companies and how to ask yours.",
+      "icon": "buildings",
+      "href": "/donate#way-match",
+      "gift": null
+    },
+    {
+      "id": "grow",
+      "title": "Help your Shirdi Sai Baba temple grow",
+      "line": "Any amount toward Baba's daily needs: oil and wicks, flowers, fruits for puja, abhishekam supplies and a clean Darbar.",
+      "icon": "hand-heart",
+      "href": "/donate#general",
+      "gift": "general"
+    }
+  ],
   "projects": [
     {
       "id": "palki",
@@ -187,7 +205,22 @@
     },
     "employerMatch": {
       "ein": "27-3235464",
-      "email": "shirdisaisevak@yahoo.com"
+      "email": "shirdisaisevak@yahoo.com",
+      "source": "https://shirdisaidarbar.org/donation_company_matching.html",
+      "todo": "TODO: the office to confirm the company list is current (the source page dates from 2020)",
+      "benevity": ["Adobe", "Apple", "Atlassian", "BlackRock", "Clorox", "Equinix", "Genentech", "Google", "Hewlett Packard Enterprise", "Intuit", "Lam Research", "Microsoft", "Netflix", "NVIDIA", "Oath", "SAP", "ServiceNow", "Synopsys", "TripAdvisor", "Twitter", "Uber", "Visa", "Workday"],
+      "otherPrograms": ["Amgen (Amgen Foundation)", "Bank of the West", "Chevron (Chevron Humankind)", "Dolby Laboratories", "eBay and PayPal", "Electronic Arts", "GE (GE Foundation Matching Gifts)", "Salesforce (Salesforce Foundation)", "SanDisk", "Verizon (Verizon Volunteers)", "Wells Fargo (Community Support Program)"],
+      "details": [
+        { "label": "Organization name", "value": "Shirdi Sai Darbar" },
+        { "label": "Organization type", "value": "Religious organization" },
+        { "label": "Tax ID (EIN)", "value": "27-3235464" },
+        { "label": "Website", "value": "www.shirdisaidarbar.org" },
+        { "label": "Address", "value": "255 San Geronimo Way, Sunnyvale, CA 94085" },
+        { "label": "Address on some federal records", "value": "870 Lakewood Drive, Sunnyvale, CA 94089" },
+        { "label": "Contact", "value": "Ashok Kumar" },
+        { "label": "Email", "value": "shirdisaisevak@yahoo.com" },
+        { "label": "Phone", "value": "408-482-0089" }
+      ]
     },
     "inPerson": "Cash or check in any donation box or hundi, or a card at the Square or Clover terminal in the lobby during temple hours.",
     "festivals": "https://paybee.io/quickpay.html?handle=ssd_paybee#campaignList"
@@ -308,7 +341,7 @@
         { "how": "By card at the temple", "sent": "sent automatically by email or text." },
         { "how": "Cash", "sent": "ask for a printed or digital receipt." },
         { "how": "Zelle, wire, ACH or check", "sent": "sent once the office verifies your gift. Zelle, wire and ACH receipts come by email. For a check, we use the contact details printed on it." },
-        { "how": "Stock, donated items or an employer match", "sent": "the office sends a letter for stock or items, and acknowledges a match through your employer's giving platform." }
+        { "how": "Stock, donated items or a company match", "sent": "the office sends a letter for stock or items, and acknowledges a match through your employer's giving platform." }
       ],
       "todo": "TODO: Ashok ji to confirm PayPal receipts, and how the office gets a Zelle donor's email"
     },

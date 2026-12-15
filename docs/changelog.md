@@ -2,6 +2,10 @@
 
 Format: one entry per milestone, newest first ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+## Donate options (2026-12-15)
+- Two cards under the doors, asked for by Ashok ji: "Double your donation by company match" opens the Company match tab (steps, the matching companies, and the details to send a company that is not listed, from the temple's current site), and "Help your Shirdi Sai Baba temple grow" opens the any-amount gift for daily temple needs.
+- Still to confirm: that the company list is current.
+
 ## Donate receipts (2026-12-15)
 - "How do I get a tax receipt?" on /donate now covers every way to give, shortened from the temple's receipt process (via Ashok ji), with info@shirdisaidarbar.org for missing or incorrect receipts.
 - The Zelle thank-you says the office emails the receipt once it verifies the gift. Still to confirm: PayPal receipts, and how the office gets a Zelle donor's email.
