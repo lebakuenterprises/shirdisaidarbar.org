@@ -2,5 +2,10 @@
 <!-- The site's pages. Add a <url> here when a page is added under src/pages (404 stays out). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://shirdisaidarbar.org/</loc></url>
+  <url><loc>https://shirdisaidarbar.org/visit</loc></url>
+  <url><loc>https://shirdisaidarbar.org/worship</loc></url>
+  <url><loc>https://shirdisaidarbar.org/sevas</loc></url>
+  <url><loc>https://shirdisaidarbar.org/events</loc></url>
+  <url><loc>https://shirdisaidarbar.org/about</loc></url>
   <url><loc>https://shirdisaidarbar.org/privacy</loc></url>
 </urlset>

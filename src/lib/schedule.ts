@@ -1,10 +1,12 @@
 // The Schedule: the four daily Aartis and the temple's weekly hours. Ported from the design system's bundle.js,
 // extended for several open windows per day (weekdays have three).
-import { templeNow, toMinutes, type Hhmm } from './time';
+import { formatTime, templeNow, toMinutes, type Hhmm } from './time';
 
 export interface Aarti { id: string; name: string; hint: string; time: Hhmm }
 export interface HoursRow { label: string; /** 0 = Sunday */ days: number[]; windows: [Hhmm, Hhmm][] }
-export interface Schedule { aartis: Aarti[]; hours: HoursRow[]; note?: string; liveMinutes: number; soonMinutes: number }
+/** A weekly happening with clock times, such as the Saturday Shani oil abhishek. */
+export interface Special { id: string; name: string; /** 0 = Sunday */ days: number[]; from: Hhmm; to: Hhmm }
+export interface Schedule { aartis: Aarti[]; hours: HoursRow[]; specials: Special[]; liveMinutes: number; soonMinutes: number }
 
 export interface NextAarti { aarti: Aarti; tomorrow: boolean; minutesAway: number }
 export interface Status {
@@ -55,3 +57,29 @@ export function status(s: Schedule, date?: Date): Status {
 
 /** 18 -> "begins in 18 min" */
 export const countdownText = (mins: number): string => (mins <= 1 ? 'begins now' : `begins in ${mins} min`);
+
+const PLURAL_DAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+
+export function special(s: Schedule, id: string): Special {
+  const sp = s.specials.find((x) => x.id === id);
+  if (!sp) throw new Error(`schedule.json has no special "${id}"`);
+  return sp;
+}
+
+/** 'shani' -> "9:00 AM to 9:00 PM" */
+export function specialHours(s: Schedule, id: string): string {
+  const sp = special(s, id);
+  return `${formatTime(sp.from)} to ${formatTime(sp.to)}`;
+}
+
+/** 'shani' -> "Saturdays, 9:00 AM to 9:00 PM" */
+export function specialWhen(s: Schedule, id: string): string {
+  const days = special(s, id).days.map((d) => PLURAL_DAYS[d]).join(' and ');
+  return `${days}, ${specialHours(s, id)}`;
+}
+
+/** The aarti that wears lamp light: the one streaming now, else the next one today; none once today's are done. */
+export function litAarti(st: Status): Hhmm | null {
+  if (st.state === 'live') return st.current!.time;
+  return st.next.tomorrow ? null : st.next.aarti.time;
+}

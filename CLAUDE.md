@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-One-page, mobile-first website for Shirdi Sai Darbar (Sunnyvale), a static Astro site. MVP for a demo to temple management.
+Mobile-first website for Shirdi Sai Darbar (Sunnyvale), a static Astro site: the home page plus Visit, Worship, Sevas and pujas, Events and About. MVP for a demo to temple management.
 
 ## Read first
 - [docs/project_status.md](docs/project_status.md): where we are and what's next
@@ -23,9 +23,9 @@ One-page, mobile-first website for Shirdi Sai Darbar (Sunnyvale), a static Astro
 - All time logic runs in America/Los_Angeles, whatever the device time zone.
 - No trackers, no autoplay, nothing over Baba's murti, no stock or AI images of Baba.
 - Pin exact dependency versions (no `^`/`~`). No adapter, no View Transitions (see docs/adr/0001).
-- Content that changes a few times a year lives in `src/data/*.json`; Events and the meter come from the Google Sheet (docs/adr/0002).
+- Content that changes a few times a year lives in `src/data/*.json`; Events and the meter come from the Google Sheet (docs/adr/0002). `nav.json` is the site map (menu, footer, seva cards, search); `schedule.json` holds every hour and aarti time (docs/temple-timings.md is the source).
 - Copy voice: no em/en dashes, sentence case, no emoji, no exclamation marks in headings.
-- Every link opens in a new tab, except places on this page (`#…`, `/#…`), the home page and `sms:`/`mailto:`/`tel:`. Write links as `{...linkAttrs(url)}` (`src/lib/site.ts`); links made in scripts check `opensNewTab` (`src/lib/links.ts`).
+- Other websites and files (PDFs, images) open in a new tab; the site's own pages, places on a page (`#…`, `/#…`) and `sms:`/`mailto:`/`tel:` stay in the same tab (Venkat, 12 Dec 2026). Write links as `{...linkAttrs(url)}` (`src/lib/site.ts`); links made in scripts check `opensNewTab` (`src/lib/links.ts`).
 
 ## Doc-update rule (keep docs lean)
 At the end of each milestone (M0–M4 in project_status.md):

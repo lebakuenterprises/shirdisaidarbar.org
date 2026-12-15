@@ -1,31 +1,116 @@
 ---
-// Sticky header: brand, the sections in page order (a Menu on narrower screens), the Day/Night switch and Donate.
+// Sticky header: the seal and name; five intent groups (Visit, Worship, Seva and give, Events, About), each opening
+// a panel of real pages with one line each; Search; the Live pill; the Day/Night switch; Donate. Every group and
+// link comes from src/data/nav.json.
+// From 1100px the groups sit in the bar and their panels open inside the header, pushing the page down rather than
+// falling over Baba's murti. Below 1100px a Menu button opens a full-screen sheet with search on top and the five
+// groups as big rows. src/scripts/nav.ts runs the panels, sheet and search; live.ts keeps the Live pill and the
+// Visit panel's open state current.
 import Icon from './Icon.astro';
+import Search from './Search.astro';
+import MostBooked from './MostBooked.astro';
+import { groups } from '../lib/nav';
+import { directionsUrl, linkAttrs } from '../lib/site';
+import { opensNewTab } from '../lib/links';
+import { formatTime } from '../lib/time';
+import { schedule } from '../lib/schedule-data';
+const opens = formatTime(schedule.hours[0]!.windows[0]![0]);
 
-const sections = [
-  { id: 'temple', label: 'Temple' },
-  { id: 'live', label: 'Live' },
-  { id: 'give', label: 'Give' },
-  { id: 'events', label: 'Events' },
-  { id: 'visit', label: 'Visit' },
-];
-const home = Astro.url.pathname === '/';
-const to = (id: string) => (home ? `#${id}` : `/#${id}`);
+const path = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+const current = groups.find((g) => g.href === path)?.id;
+const home = path === '/';
+const live = home ? '#live' : '/#live';
+const give = home ? '#give' : '/#give';
+// The group's own page has its button (panel) or first row (sheet), so a link to the same page is not repeated.
+const links = (g: (typeof groups)[number]) => g.links.filter((l) => l.href !== g.href);
 ---
 <a class="sd-skip" href="#main">Skip to content</a>
-<header class="sd-header"><div class="sd-header__in">
-  <a class="sd-brand" href="/"><span class="sd-brand__mark"><img src="/img/mark-160.png" width="40" height="40" alt="" /></span>Shirdi Sai Darbar</a>
-  <nav class="sd-nav sd-nav--wide" aria-label="Sections">
-    {sections.map((s) => <a href={to(s.id)} data-spy={s.id}>{s.label}</a>)}
-  </nav>
-  <details class="sd-menu" data-sd-menu>
-    <summary aria-label="Menu"><Icon name="list" /><span>Menu</span></summary>
-    <nav class="sd-menu__panel" aria-label="Sections">
-      {sections.map((s) => <a href={to(s.id)} data-spy={s.id}>{s.label}</a>)}
+<header class="sd-header" data-sd-header>
+  <div class="sd-header__in">
+    <a class="sd-brand" href="/"><span class="sd-brand__mark"><img src="/img/mark-160.png" width="40" height="40" alt="" /></span>Shirdi Sai Darbar</a>
+    <nav class="sd-mega" aria-label="Main">
+      <ul class="sd-mega__list">
+        {groups.map((g) => (
+          <li>
+            <button class="sd-mega__btn" type="button" aria-expanded="false" aria-controls={`panel-${g.id}`} data-sd-panel-btn class:list={{ 'is-current': g.id === current }}>
+              {g.label}<Icon name="caret-down" />
+            </button>
+            <div class="sd-panel" id={`panel-${g.id}`} data-sd-panel hidden>
+              <div class="sd-panel__in">
+                <div class="sd-panel__intro">
+                  <p class="sd-panel__title">{g.title}</p>
+                  <p class="sd-panel__lead">{g.lead}</p>
+                  {g.id === 'visit' && <p class="sd-status" data-sd-status><span class="sd-today__dot" aria-hidden="true"></span><span data-f="status">Open daily from {opens}</span></p>}
+                  <a class="sd-btn sd-btn--secondary sd-panel__page" href={g.href} aria-current={g.id === current ? 'page' : undefined}>Open the {g.page} page<span class="sd-btn__go"><Icon name="arrow-right" /></span></a>
+                </div>
+                <div class="sd-panel__main">
+                  {g.id === 'sevas' && <MostBooked id="booked-wide" />}
+                  <ul class="sd-panel__links">
+                    {links(g).map((l) => (
+                      <li><a class="sd-navlink" {...linkAttrs(l.href)}>
+                        <span class="sd-navlink__label">{l.label}{opensNewTab(l.href) && <><Icon name="arrow-up-right" /><span class="sd-sr"> (opens in a new tab)</span></>}</span>
+                        <span class="sd-navlink__desc">{l.desc}</span>
+                      </a></li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
     </nav>
-  </details>
-  <button class="sd-theme" type="button" data-sd-theme aria-label="Switch to the night theme" title="Day or night theme">
-    <span class="sd-theme__day"><Icon name="moon" /></span><span class="sd-theme__night"><Icon name="sun" /></span>
-  </button>
-  <a class="sd-btn sd-btn--primary" href={to('give')}><Icon name="hand-heart" />Donate</a>
-</div></header>
+    <button class="sd-iconbtn sd-search-btn--wide" type="button" aria-expanded="false" aria-controls="panel-search" data-sd-panel-btn data-search title="Search (press /)">
+      <Icon name="magnifying-glass" /><span class="sd-sr">Search the site</span>
+    </button>
+    <button class="sd-iconbtn sd-search-btn--sheet" type="button" aria-haspopup="dialog" aria-controls="sd-sheet" data-sd-sheet-open data-focus-search title="Search">
+      <Icon name="magnifying-glass" /><span class="sd-sr">Search the site</span>
+    </button>
+    <a class="sd-livepill" href={live} data-sd-livepill><span class="sd-livepill__dot" aria-hidden="true"></span><span data-f="live">Live</span><span class="sd-sr"> darshan</span></a>
+    <button class="sd-theme" type="button" data-sd-theme aria-label="Switch to the night theme" title="Day or night theme">
+      <span class="sd-theme__day"><Icon name="moon" /></span><span class="sd-theme__night"><Icon name="sun" /></span>
+    </button>
+    <a class="sd-btn sd-btn--primary sd-header__donate" href={give}><Icon name="hand-heart" />Donate</a>
+    <button class="sd-menubtn" type="button" aria-haspopup="dialog" aria-controls="sd-sheet" data-sd-sheet-open><Icon name="list" /><span>Menu</span></button>
+  </div>
+  <div class="sd-panel sd-panel--search" id="panel-search" data-sd-panel hidden>
+    <div class="sd-panel__in sd-panel__in--search"><Search id="wide" /></div>
+  </div>
+</header>
+
+<dialog class="sd-sheet" id="sd-sheet" aria-label="Menu" data-sd-sheet>
+  <div class="sd-sheet__bar">
+    <a class="sd-brand" href="/"><span class="sd-brand__mark"><img src="/img/mark-160.png" width="40" height="40" alt="" /></span>Shirdi Sai Darbar</a>
+    <form method="dialog"><button class="sd-iconbtn sd-sheet__close" value="close"><Icon name="x" /><span class="sd-sr">Close the menu</span></button></form>
+  </div>
+  <div class="sd-sheet__body">
+    <Search id="sheet" />
+    <ul class="sd-sheet__groups" data-f="groups">
+      {groups.map((g) => (
+        <li><details class="sd-sheet__group" name="sheet-group" open={g.id === current}>
+          <summary><span class="sd-sheet__label">{g.label}</span><span class="sd-sheet__blurb">{g.blurb}</span><span class="sd-sheet__caret" aria-hidden="true"><Icon name="caret-down" /></span></summary>
+          <div class="sd-sheet__inner">
+            {g.id === 'sevas' && <MostBooked id="booked-sheet" />}
+            <ul class="sd-panel__links">
+              <li><a class="sd-navlink sd-navlink--page" href={g.href} aria-current={g.id === current ? 'page' : undefined}><span class="sd-navlink__label">Open the {g.page} page<Icon name="arrow-right" /></span></a></li>
+              {links(g).map((l) => (
+                <li><a class="sd-navlink" {...linkAttrs(l.href)}>
+                  <span class="sd-navlink__label">{l.label}{opensNewTab(l.href) && <><Icon name="arrow-up-right" /><span class="sd-sr"> (opens in a new tab)</span></>}</span>
+                  <span class="sd-navlink__desc">{l.desc}</span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </details></li>
+      ))}
+    </ul>
+    <div class="sd-sheet__actions">
+      <a class="sd-btn sd-btn--primary" href={give}><Icon name="hand-heart" />Donate</a>
+      <a class="sd-btn sd-btn--secondary" href={live}><Icon name="broadcast" />Live darshan</a>
+      <a class="sd-btn sd-btn--secondary" {...linkAttrs(directionsUrl)}><Icon name="navigation-arrow" />Directions<span class="sd-sr"> (opens in a new tab)</span></a>
+      <button class="sd-theme" type="button" data-sd-theme aria-label="Switch to the night theme" title="Day or night theme">
+        <span class="sd-theme__day"><Icon name="moon" /></span><span class="sd-theme__night"><Icon name="sun" /></span>
+      </button>
+    </div>
+  </div>
+</dialog>

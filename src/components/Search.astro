@@ -1,0 +1,28 @@
+---
+// The quick finder: one field over /search.json (built from src/data/nav.json), with temple synonyms. Used in the
+// header's search panel and at the top of the phone menu. Before typing it offers a few popular places; with no
+// match it says so and suggests words that work. src/scripts/nav.ts runs it.
+import Icon from './Icon.astro';
+import { buildIndex, searchCopy } from '../lib/nav';
+import { linkAttrs, site } from '../lib/site';
+interface Props { id: string }
+const { id } = Astro.props;
+const index = buildIndex();
+const popular = searchCopy.popular.map((p) => index.find((e) => e.id === p)!).filter(Boolean);
+---
+<div class="sd-search" role="search" data-sd-search data-none={searchCopy.noResults.replace('{phone}', site.phone.display)}>
+  <label class="sd-search__label" for={`${id}-q`}>Search the site</label>
+  <div class="sd-search__field">
+    <Icon name="magnifying-glass" />
+    <input class="sd-input sd-search__input" id={`${id}-q`} type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder={searchCopy.placeholder} aria-describedby={`${id}-status`} aria-controls={`${id}-results`} />
+  </div>
+  <p class="sd-sr" id={`${id}-status`} role="status" data-f="status"></p>
+  <div class="sd-search__popular" data-f="popular">
+    <p class="sd-search__hint" id={`${id}-pop`}>Popular</p>
+    <ul class="sd-search__chips" aria-labelledby={`${id}-pop`}>
+      {popular.map((e) => <li><a class="sd-chip" {...linkAttrs(e.href)}>{e.title}</a></li>)}
+    </ul>
+  </div>
+  <ul class="sd-results" id={`${id}-results`} data-f="results" hidden></ul>
+  <p class="sd-search__none" data-f="none" hidden></p>
+</div>

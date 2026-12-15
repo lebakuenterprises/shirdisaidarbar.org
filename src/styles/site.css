@@ -10,30 +10,133 @@ abbr[title] { text-decoration: none; }
 .sd-skip { position: absolute; left: var(--space-4); top: -100px; z-index: var(--z-menu); padding: var(--space-3) var(--space-4); border-radius: var(--radius-pill); background: var(--action); color: var(--on-action); font-weight: 600; }
 .sd-skip:focus { top: var(--space-3); }
 
-/* ---------------------------------------------------------------- Header: sections in page order, Menu, theme */
-.sd-nav a[aria-current] { color: var(--heading); background: var(--glow-soft); }
-.sd-menu { position: relative; margin-left: auto; }
-.sd-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-pill); color: var(--ink); font-weight: 600; cursor: pointer; }
-.sd-menu summary::-webkit-details-marker { display: none; }
-.sd-menu summary:hover, .sd-menu[open] summary { background: var(--surface-sunken); }
-.sd-menu__panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: var(--z-menu); display: grid; min-width: 210px; padding: var(--space-2); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
-.sd-menu__panel a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; font-weight: 500; }
-.sd-menu__panel a:hover { background: var(--glow-soft); }
-.sd-menu__panel a[aria-current] { color: var(--heading); font-weight: 600; background: var(--glow-soft); }
+/* ---------------------------------------------------------------- Header: five groups, their panels, Search, Live, theme
+   From 1100px the groups sit in the bar; a group's panel opens inside the sticky header, which grows by the panel's
+   height (--panel-h, set by nav.ts), so the page moves down and nothing falls over Baba's murti. Below 1100px the
+   Menu button opens the full-screen sheet. Lamp light (glow-soft) marks only the current page or the open group. */
+.sd-header { --panel-h: 0px; padding-bottom: var(--panel-h); }
+.sd-header__in { gap: var(--space-1); }
+.sd-mega { display: none; margin-right: auto; }
+.sd-mega__list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sd-mega__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font: 500 17px/1.2 var(--font-sans); white-space: nowrap; cursor: pointer; }
+.sd-mega__btn .sd-ic { width: 16px; height: 16px; color: var(--ink-muted); }
+.sd-mega__btn:hover { background: var(--surface-sunken); }
+.sd-mega__btn.is-current, .sd-mega__btn[aria-expanded="true"] { background: var(--glow-soft); color: var(--heading); box-shadow: 0 0 0 1.5px var(--saffron-ui); }
+.sd-mega__btn.is-current { font-weight: 600; }
+.sd-mega__btn[aria-expanded="true"] .sd-ic { transform: rotate(180deg); color: var(--heading); }
+.sd-iconbtn { display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.sd-iconbtn:hover { background: var(--surface-sunken); }
+.sd-iconbtn[aria-expanded="true"] { background: var(--glow-soft); color: var(--heading); }
+.sd-livepill { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); font: 600 16px/1 var(--font-sans); text-decoration: none; white-space: nowrap; }
+.sd-livepill__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-muted); }
+.sd-livepill:hover { border-color: var(--heading); background: var(--surface-sunken); }
+/* While an Aarti streams the pill is now: the live red dot, words "Live now", and lamp light. */
+.sd-livepill.is-live { border-color: var(--live); color: var(--heading); background: var(--glow-soft); box-shadow: var(--shadow-glow); }
+.sd-livepill.is-live .sd-livepill__dot { background: var(--live); }
+.sd-menubtn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font: 600 17px/1 var(--font-sans); cursor: pointer; }
+.sd-menubtn:hover { background: var(--surface-sunken); }
+.sd-search-btn--sheet { display: grid; }
+.sd-search-btn--wide { display: none; }
 .sd-theme { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 .sd-theme:hover { background: var(--surface-sunken); }
 .sd-theme > span { display: grid; }
 .sd-theme__night, [data-theme="night"] .sd-theme__day { display: none !important; }
 [data-theme="night"] .sd-theme__night { display: grid !important; }
-@media (max-width: 420px) { .sd-menu summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 767px) {
-  .sd-header .sd-btn--primary { display: none; }
+  .sd-header .sd-btn--primary, .sd-header .sd-theme { display: none; }
   .sd-dayline__track { height: 100px; }
-  /* A dropdown would fall over Baba's murti; on phones the menu rises from the action bar instead. */
-  .sd-menu__panel { position: fixed; left: var(--space-4); right: var(--space-4); top: auto; bottom: calc(var(--actionbar-h) + env(safe-area-inset-bottom) + var(--space-3)); grid-template-columns: 1fr 1fr; gap: 2px var(--space-2); }
 }
-@media (min-width: 900px) and (max-width: 1099px) { .sd-nav--wide { display: none; } }
-@media (min-width: 1100px) { .sd-menu { display: none; } .sd-nav--wide { display: flex; } }
+@media (max-width: 400px) { .sd-menubtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sd-brand { font-size: 18px; } }
+@media (min-width: 768px) { .sd-livepill { display: inline-flex; } }
+@media (min-width: 1100px) {
+  .sd-mega { display: block; }
+  .sd-brand { margin-right: var(--space-4); }
+  .sd-menubtn, .sd-search-btn--sheet { display: none; }
+  .sd-search-btn--wide { display: grid; }
+}
+@media (prefers-reduced-motion: no-preference) { .sd-mega__btn .sd-ic, .sd-sheet__caret .sd-ic { transition: transform var(--dur-quick) var(--ease-out); } }
+
+/* A panel: the group's page and lead on the left, its links (one line each) on the right. */
+.sd-panel { position: absolute; left: 0; right: 0; top: var(--header-h); z-index: var(--z-menu); background: var(--surface-raised); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
+.sd-panel__in { display: grid; grid-template-columns: minmax(240px, 1fr) 2.3fr; gap: var(--space-5) var(--space-8); max-width: var(--content-max); margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); }
+.sd-panel__intro { display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
+.sd-panel__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--heading); }
+.sd-panel__lead { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+.sd-panel__page { margin-top: var(--space-2); }
+.sd-panel__main { display: grid; gap: var(--space-5); align-content: start; }
+.sd-panel__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-5); margin: 0; padding: 0; list-style: none; }
+.sd-panel__in--search { display: block; max-width: 760px; }
+.sd-panel__main > .sd-panel__links { margin-inline-start: -14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sd-panel:not([hidden]) { animation: sd-panel-in var(--dur-quick) var(--ease-out); }
+  @keyframes sd-panel-in { from { opacity: 0; transform: translateY(-6px); } }
+}
+/* One link: its name, and below it what you will find there. */
+.sd-navlink { display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; }
+.sd-navlink__label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 18px; line-height: 1.3; }
+.sd-navlink__label .sd-ic { width: 15px; height: 15px; color: var(--ink-muted); }
+.sd-navlink__desc { font-size: 16px; line-height: 1.4; color: var(--ink-muted); }
+.sd-navlink:hover { background: var(--surface-sunken); }
+.sd-navlink:hover .sd-navlink__label { color: var(--heading); }
+.sd-navlink[aria-current] { background: var(--glow-soft); }
+/* The open state, in words with a dot that repeats them (Visit panel, Visit page). */
+.sd-status { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; font-size: 16px; color: var(--ink); }
+.sd-status .sd-today__dot { background: var(--open); }
+.sd-status.is-closed .sd-today__dot { background: var(--ink-muted); }
+.sd-status.is-live .sd-today__dot { background: var(--live); }
+/* Most booked: Robe, Annadanam, Abhishekam, one tap from the header. */
+.sd-booked { display: grid; gap: var(--space-2); }
+.sd-booked__label { margin: 0; font-weight: 600; font-size: 16px; color: var(--ink-muted); }
+.sd-booked__list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin: 0; padding: 0; list-style: none; }
+.sd-sheet .sd-booked__list { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sd-sheet .sd-booked__item { width: 100%; }
+.sd-booked__item { display: grid; min-height: 56px; align-content: center; padding: 8px 20px; border: 1.5px solid var(--gold); border-radius: var(--radius-pill); background: var(--surface); color: var(--heading); text-decoration: none; }
+.sd-booked__name { font-weight: 600; font-size: 17px; line-height: 1.25; }
+.sd-booked__amt { font-size: 16px; line-height: 1.3; color: var(--ink-muted); }
+.sd-booked__item:hover { border-color: var(--saffron-ui); background: var(--glow-soft); }
+
+/* The phone menu: a full-screen sheet, search first, then the five groups as big rows. */
+.sd-sheet { width: 100%; max-width: 100%; height: 100%; max-height: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--ink); }
+.sd-sheet[open] { display: grid; grid-template-rows: auto 1fr; }
+.sd-sheet::backdrop { background: var(--surface); }
+.has-sheet { overflow: hidden; }
+.sd-sheet__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); height: var(--header-h); padding: 0 var(--space-4); border-bottom: 1px solid var(--line); }
+.sd-sheet__bar form { margin: 0; }
+.sd-sheet__body { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: var(--space-5); align-content: start; width: 100%; max-width: 720px; margin: 0 auto; padding: var(--space-4) var(--space-4) calc(var(--space-7) + env(safe-area-inset-bottom)); }
+.sd-sheet__groups { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.sd-sheet__group { border-bottom: 1px solid var(--line); }
+.sd-sheet__group summary { list-style: none; display: grid; grid-template-columns: 1fr 24px; column-gap: var(--space-3); align-items: center; min-height: 76px; padding: var(--space-3) var(--space-1); cursor: pointer; }
+.sd-sheet__group summary::-webkit-details-marker { display: none; }
+.sd-sheet__label { font-family: var(--font-display); font-size: 28px; line-height: 1.15; color: var(--heading); }
+.sd-sheet__blurb { grid-column: 1; font-size: 16px; line-height: 1.4; color: var(--ink-muted); }
+.sd-sheet__caret { grid-column: 2; grid-row: 1 / span 2; display: grid; color: var(--link); }
+.sd-sheet__group[open] .sd-sheet__caret .sd-ic { transform: rotate(180deg); }
+.sd-sheet__inner { display: grid; gap: var(--space-4); padding: 0 0 var(--space-5); }
+.sd-sheet__inner .sd-panel__links { grid-template-columns: 1fr; }
+.sd-sheet__inner .sd-navlink { padding: 10px var(--space-2); }
+.sd-sheet__actions { display: grid; gap: var(--space-3); }
+.sd-sheet__actions .sd-theme { justify-self: center; }
+@media (min-width: 600px) { .sd-sheet__inner .sd-panel__links { grid-template-columns: 1fr 1fr; } .sd-sheet__actions { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* The quick finder. */
+.sd-search { display: grid; gap: var(--space-3); }
+.sd-search__label { font-weight: 600; font-size: 16px; color: var(--ink); }
+.sd-search__field { position: relative; }
+.sd-search__field .sd-ic { position: absolute; left: 14px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
+.sd-search__input { min-height: 52px; padding-left: 46px; font-size: 18px; }
+.sd-search__input::-webkit-search-cancel-button { cursor: pointer; }
+.sd-search__popular { display: grid; gap: var(--space-2); }
+.sd-search__hint { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink-muted); }
+.sd-search__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.sd-search__chips .sd-chip { min-height: 44px; text-decoration: none; }
+.sd-search__chips .sd-chip:hover { border-color: var(--heading); color: var(--heading); }
+.sd-results { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sd-result { display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; }
+.sd-result__title { font-weight: 600; font-size: 18px; }
+.sd-result__desc { font-size: 16px; line-height: 1.4; color: var(--ink-muted); }
+.sd-result:hover, .sd-result:focus-visible { background: var(--surface-sunken); }
+.sd-result:hover .sd-result__title { color: var(--heading); }
+.sd-search__none { margin: 0; padding: var(--space-3) 0; color: var(--ink-muted); text-wrap: pretty; }
 
 /* ---------------------------------------------------------------- Bands: two grounds, alternating
    Kafni ivory and chandan with gold, strictly alternating from the hero to the footer, so every section stands clear of
@@ -389,3 +492,116 @@ iframe.sd-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 
 .sd-feedback-fab__long { display: none; }
 @media (min-width: 768px) { .sd-feedback-fab { right: 24px; bottom: 24px; } .sd-feedback-fab__long { display: inline; } .sd-feedback-fab__short { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sd-feedback-fab, .sd-feedback-fab.is-away { transform: none; } }
+
+/* ---------------------------------------------------------------- Footer: the site map in the header's five groups */
+.sd-footer h2.sd-sitemap__title { margin: 0 0 var(--space-2); font: 600 17px/1.4 var(--font-sans); color: var(--heading); }
+.sd-sitemap__title a { color: inherit; text-decoration: none; }
+.sd-sitemap__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sd-sitemap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+/* Each site-map link is a full touch target (the spec's 48px), so the lists sit closer together. */
+.sd-sitemap ul, .sd-footer__more ul { gap: 0; }
+.sd-sitemap ul a, .sd-footer__more ul a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+@media (min-width: 1100px) and (pointer: fine) { .sd-sitemap ul a, .sd-footer__more ul a { min-height: 36px; } }
+.sd-sitemap ul a:hover, .sd-footer__more ul a:hover { color: var(--heading); text-decoration: underline; text-underline-offset: 3px; }
+.sd-footer__more { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6) var(--space-5); }
+@media (min-width: 768px) {
+  .sd-footer__in { grid-template-columns: minmax(220px, 1fr) 3fr; }
+  .sd-footer__id { grid-row: span 2; align-self: start; }
+  .sd-sitemap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) { .sd-sitemap { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ---------------------------------------------------------------- Group pages: Visit, Worship, Sevas and pujas, Events, About
+   An ivory head (dhuni mark, the page's name, its lead, the places on the page), then sandal and ivory bands in turn,
+   ending on sandal before the ivory footer. */
+.sd-pagehead { padding-top: var(--space-7); padding-bottom: var(--space-7); }
+.sd-pagehead__in { display: grid; gap: var(--space-3); justify-items: start; }
+.sd-pagehead__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 1.75rem + 3vw, 4rem); line-height: 1.08; letter-spacing: -0.01em; color: var(--heading); text-wrap: balance; }
+.sd-pagehead__lead { max-width: 52ch; }
+.sd-pagehead .sd-booked, .sd-pagehead .sd-status { margin-top: var(--space-2); }
+.sd-onpage { margin-top: var(--space-3); }
+.sd-onpage ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.sd-onpage a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; }
+.sd-onpage a:hover { border-color: var(--heading); color: var(--heading); background: var(--surface-sunken); }
+/* Places on a page land clear of the sticky header. */
+main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+.sd-page__h2 { margin-bottom: var(--space-3); }
+.sd-page__lead { max-width: 60ch; margin: 0 0 var(--space-6); }
+.sd-page__note { margin: 0 0 var(--space-5); color: var(--ink-muted); }
+.sd-page__split { margin-top: var(--space-7); }
+.sd-page__aside { padding-top: var(--space-2); }
+.sd-page__narrow > * { max-width: 760px; }
+.sd-page__cards { margin-bottom: var(--space-5); }
+.sd-prose p { margin: 0; max-width: 65ch; }
+.sd-section-head__more { justify-self: start; margin-left: calc(var(--space-3) * -1); }
+.sd-section-head--center .sd-section-head__more { justify-self: center; margin-left: 0; }
+.sd-band--sunken .sd-card { border-color: var(--line-strong); }
+.sd-band a:not(.sd-btn):not(.sd-navlink):not(.sd-chip):not(.sd-booked__item):not([class*="sd-onpage"]) { color: var(--link); }
+
+/* Visit: contact lines. */
+.sd-contact { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.sd-contact li { display: grid; grid-template-columns: 24px 1fr; gap: var(--space-3); align-items: start; }
+.sd-contact .sd-ic { margin-top: 3px; color: var(--heading); }
+.sd-contact li > span { display: grid; overflow-wrap: anywhere; }
+
+/* Worship: the week's pujas as a table, each day named once. */
+.sd-pujas { width: 100%; border-collapse: collapse; font-size: 17px; }
+.sd-pujas th, .sd-pujas td { padding: var(--space-3) var(--space-3) var(--space-3) 0; text-align: left; vertical-align: top; }
+.sd-pujas thead th { font-size: 16px; font-weight: 600; color: var(--ink-muted); border-bottom: 1px solid var(--line-strong); }
+.sd-pujas tbody tr.is-first { border-top: 1px solid var(--line); }
+.sd-pujas tbody tr:not(.is-first) th { color: transparent; }
+.sd-pujas tbody th { font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--heading); white-space: nowrap; }
+.sd-pujas td:last-child { color: var(--ink-muted); font-variant-numeric: tabular-nums lining-nums; }
+@media (max-width: 599px) {
+  .sd-pujas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sd-pujas tr { display: grid; grid-template-columns: 1fr; padding: var(--space-2) 0; }
+  .sd-pujas th, .sd-pujas td { padding: 0; }
+  .sd-pujas tbody tr:not(.is-first) th { display: none; }
+  .sd-pujas tbody tr.is-first th { padding-top: var(--space-2); }
+}
+.sd-ticks { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.sd-ticks li { position: relative; padding-left: 22px; }
+.sd-ticks li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--gold); }
+
+/* Sevas and pujas: the hub. Filter chips toggle one at a time; the chosen card (from the address) is lamp-lit. */
+.sd-hub__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-6); }
+.sd-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sd-filter { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font: 600 16px/1 var(--font-sans); cursor: pointer; }
+.sd-filter:hover { border-color: var(--heading); color: var(--heading); }
+.sd-filter[aria-pressed="true"] { border-color: var(--action); background: var(--action); color: var(--on-action); }
+.sd-hub__count { margin: var(--space-4) 0 var(--space-4); font-size: 16px; color: var(--ink-muted); }
+.sd-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.sd-seva-card { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: var(--space-2); padding: var(--space-5); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); }
+.sd-seva-card:focus { outline: none; }
+.sd-seva-card:target, .sd-seva-card:focus-visible { background: var(--glow-soft); border-color: var(--saffron-ui); box-shadow: 0 0 0 1.5px var(--saffron-ui), var(--shadow-glow); }
+.sd-seva-card__name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--heading); }
+.sd-seva-card__when { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; font-weight: 600; font-size: 16px; color: var(--ink); }
+.sd-seva-card__when .sd-ic { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--heading); }
+.sd-seva-card__desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+.sd-seva-card__amt { margin: var(--space-2) 0 var(--space-1); font-weight: 600; font-size: 17px; color: var(--ink); }
+.sd-seva-card__amt .sd-num { font-size: 20px; color: var(--heading); font-variant-numeric: tabular-nums lining-nums; }
+.sd-seva-card .sd-btn { justify-self: start; }
+.sd-hub__empty { margin: 0 auto; }
+.sd-hub__foot { max-width: 70ch; margin: var(--space-6) 0 0; font-size: 16px; color: var(--ink-muted); }
+
+/* Events: notices and documents. */
+.sd-notices, .sd-places { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.sd-notices li, .sd-places li { display: grid; gap: 2px; padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+.sd-docs { grid-template-columns: 1fr; }
+
+/* About: the eleven assurances, numbered. */
+.sd-assurances { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-4) var(--space-6); margin: 0; padding: 0; list-style: none; counter-reset: vachan; }
+.sd-assurances li { counter-increment: vachan; display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3); align-items: start; }
+.sd-assurances li::before { content: counter(vachan); display: grid; place-items: center; width: 40px; height: 48px; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--gold); font-family: var(--font-display); font-size: 18px; color: var(--heading); }
+.sd-assurances blockquote { margin: 0; }
+.sd-assurances p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.45; color: var(--heading); }
+
+/* Home: "I want to", a row of shortcuts under the day line. */
+.sd-intents { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-2); width: min(calc(100% - 32px), 1144px); margin: var(--space-4) auto 0; padding: 0; }
+.sd-intents__lead { margin: 0 var(--space-1) 0 0; font-weight: 600; font-size: 16px; color: var(--ink); }
+.sd-intents ul { display: contents; list-style: none; }
+.sd-intents a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; }
+.sd-intents a:hover { border-color: var(--heading); color: var(--heading); }
+/* In the phone sheet the five rows are the way to browse; popular places only crowd them. */
+.sd-sheet .sd-search__popular { display: none; }
+.sd-search__input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }

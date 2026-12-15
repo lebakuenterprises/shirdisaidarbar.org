@@ -1,0 +1,20 @@
+---
+// The head of a group page (Visit, Worship, Sevas and pujas, Events, About): the dhuni mark, the page's name and lead
+// from src/data/nav.json, and the places on this page, the same links the group's menu panel offers.
+import Flame from './Flame.astro';
+import { group } from '../lib/nav';
+interface Props { id: string }
+const g = group(Astro.props.id);
+const here = g.links.filter((l) => l.href.startsWith(`${g.href}#`));
+---
+<header class="sd-band sd-pagehead" aria-labelledby="page-h"><div class="sd-band__in sd-pagehead__in">
+  <span class="sd-section-head__mark"><Flame /></span>
+  <h1 class="sd-pagehead__title" id="page-h">{g.title}</h1>
+  <p class="sd-lead sd-pagehead__lead">{g.lead}</p>
+  <slot />
+  {here.length > 0 && (
+    <nav class="sd-onpage" aria-label="On this page">
+      <ul>{here.map((l) => <li><a href={l.href.slice(g.href.length)}>{l.label}</a></li>)}</ul>
+    </nav>
+  )}
+</div></header>

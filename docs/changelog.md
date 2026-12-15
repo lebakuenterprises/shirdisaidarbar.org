@@ -2,6 +2,11 @@
 
 Format: one entry per milestone, newest first ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+## Nav v1 (2026-12-13)
+- Header with five groups (Visit, Worship, Seva and give, Events, About), each opening a panel of described links; Seva and give leads with Most booked (Robe, Annadanam, Abhishekam); phones get a full-screen sheet with search on top; footer site map from the same `src/data/nav.json`.
+- New pages /visit, /worship, /sevas (hub with filters), /events and /about; client-side search over `/search.json` that knows temple words (vastra, abhishekam, gruhapravesham); old-site and preview-site paths redirect to them.
+- Hours and aarti times corrected from docs/temple-timings.md (Kakad 7:00 AM) and read from `schedule.json` everywhere; own-site links stay in the same tab, other sites and files open a new tab.
+
 ## M3.3 SEO (2026-10-27)
 - Added robots.txt, sitemap.xml, the old site's 301 redirects (`public/_redirects`) and cache headers (`public/_headers`); pages build as files, so /privacy needs no redirect and canonicals match.
 - Upcoming Events are written as schema.org Event data once the Sheet loads (`src/lib/event-ld.ts`, tested); the temple data gains geo and a map link; og:locale and og:image:alt; the 404 page is noindex.

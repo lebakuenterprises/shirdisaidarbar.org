@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { countdownText, nextAarti, status, windowsFor, type Schedule } from '../../src/lib/schedule';
+import { countdownText, nextAarti, status, windowsFor } from '../../src/lib/schedule';
 import { zonedToUtc } from '../../src/lib/time';
-import scheduleJson from '../../src/data/schedule.json';
+import { schedule } from '../../src/lib/schedule-data';
 
-const schedule = scheduleJson as Schedule;
 // A temple-time instant: at('2026-11-09', '07:10') is Monday 7:10 AM in Sunnyvale.
 const at = (ymd: string, hhmm: string) => zonedToUtc(ymd, hhmm);
 
@@ -26,7 +25,7 @@ describe('nextAarti', () => {
     const n = nextAarti(schedule, at('2026-11-08', '21:00'));
     expect(n.aarti.id).toBe('kakad');
     expect(n.tomorrow).toBe(true);
-    expect(n.minutesAway).toBe(3 * 60 + 6 * 60 + 45); // to midnight, then to 6:45
+    expect(n.minutesAway).toBe(3 * 60 + 7 * 60); // to midnight, then to 7:00
   });
 });
 
@@ -40,7 +39,7 @@ describe('status', () => {
   it('is closed between weekday windows and says when it opens next', () => {
     const s = status(schedule, at('2026-11-09', '10:00')); // Monday
     expect(s.state).toBe('closed');
-    expect(s.opensAt).toEqual({ time: '12:00', when: 'today' });
+    expect(s.opensAt).toEqual({ time: '11:30', when: 'today' });
   });
 
   it('opens tomorrow when closed for the night', () => {
@@ -48,8 +47,8 @@ describe('status', () => {
     expect(status(schedule, at('2026-11-10', '05:00')).opensAt).toEqual({ time: '07:00', when: 'today' });
   });
 
-  it('is live from an aarti’s start for liveMinutes, even outside open hours', () => {
-    const s = status(schedule, at('2026-11-09', '06:50')); // Kakad 6:45, temple opens 7:00
+  it('is live from an aarti’s start for liveMinutes', () => {
+    const s = status(schedule, at('2026-11-09', '07:20')); // Kakad 7:00
     expect(s.state).toBe('live');
     expect(s.current?.id).toBe('kakad');
     expect(status(schedule, at('2026-11-08', '18:30')).state).toBe('live');
@@ -63,9 +62,9 @@ describe('status', () => {
   });
 
   it('gives the same answer across the DST change week', () => {
-    // 2026-11-01 is the fall-back Sunday; 6:50 AM is Kakad live both before and after.
-    expect(status(schedule, at('2026-10-31', '06:50')).state).toBe('live');
-    expect(status(schedule, at('2026-11-01', '06:50')).state).toBe('live');
+    // 2026-11-01 is the fall-back Sunday; 7:10 AM is Kakad live both before and after.
+    expect(status(schedule, at('2026-10-31', '07:10')).state).toBe('live');
+    expect(status(schedule, at('2026-11-01', '07:10')).state).toBe('live');
   });
 });
 

@@ -1,0 +1,59 @@
+---
+// Events: the Sheet's upcoming events (the same component as the home page, here on sandal), notices and temple
+// documents, and festival sponsorships. Bands: ivory head, sandal, ivory, sandal, then the ivory footer.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHead from '../components/PageHead.astro';
+import Events from '../components/Events.astro';
+import Icon from '../components/Icon.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import { schedule } from '../lib/schedule-data';
+import { special, specialWhen } from '../lib/schedule';
+import { linkAttrs, site } from '../lib/site';
+// Until the Sheet's CSV links are set, dev and demo builds read the sample files in public/demo/ (as index.astro).
+const demo = import.meta.env.DEV || process.env.ALLOW_PLACEHOLDERS === '1';
+const src = site.sheet.eventsCsv || (demo ? '/demo/events.csv' : '');
+const docs = [
+  { label: 'Donor recognition brochure', desc: 'How gifts to the new temple are honoured', href: site.links.donorBrochure },
+  { label: 'Wall of Donors form', desc: 'To record a pledge or a gift in a family name', href: site.links.pledgeForm },
+  { label: "Baba's pocket picture", desc: 'A small darshan card to print and carry', href: site.links.pocketCard },
+];
+---
+<Base title="Events · Shirdi Sai Darbar" description="Upcoming festivals, pujas and seva days at Shirdi Sai Darbar in Sunnyvale, the 2026 temple calendar, notices, and festival sponsorships.">
+  <SiteHeader />
+  <main id="main">
+    <PageHead id="events" />
+    <Events src={src} page />
+
+    <section class="sd-band" aria-labelledby="notices"><div class="sd-band__in sd-split">
+      <div class="sd-stack">
+        <h2 class="sd-h2" id="notices">Notices</h2>
+        <ul class="sd-notices">
+          <li><strong>{special(schedule, 'shani').name}</strong><span>{specialWhen(schedule, 'shani')}. Come any time in these hours; no booking needed.</span></li>
+          <li><strong>Annadanam and Sandwich seva</strong><span>Families sponsor these sevas through the year. <a href="/sevas?for=sponsor">See the sevas you can sponsor</a>.</span></li>
+          <li><strong>Live darshan</strong><span>Every daily aarti streams live. <a href="/#live">Watch live darshan</a>.</span></li>
+        </ul>
+      </div>
+      <div class="sd-stack">
+        <h2 class="sd-h2">Temple documents</h2>
+        <ul class="sd-panel__links sd-docs">
+          {docs.map((d) => (
+            <li><a class="sd-navlink" {...linkAttrs(d.href)}><span class="sd-navlink__label">{d.label}<Icon name="arrow-up-right" /><span class="sd-sr"> (PDF, opens in a new tab)</span></span><span class="sd-navlink__desc">{d.desc}, PDF</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </div></section>
+
+    <section class="sd-band sd-band--sunken" aria-labelledby="sponsor"><div class="sd-band__in sd-stack sd-page__narrow">
+      <h2 class="sd-h2" id="sponsor">Sponsor a festival</h2>
+      <p>Each festival lists its own sponsorships, from an archana in your family's name to a whole festival day. Sponsorships are handled on Paybee.</p>
+      <div class="sd-row">
+        <a class="sd-btn sd-btn--primary" {...linkAttrs(site.links.paybee)}><Icon name="hand-heart" />See sponsorships on Paybee<span class="sd-sr"> (opens in a new tab)</span></a>
+        <a class="sd-btn sd-btn--secondary" {...linkAttrs(site.links.whatsapp)}><Icon name="whatsapp-logo" />Join on WhatsApp<span class="sd-sr"> (opens in a new tab)</span></a>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+  <MobileActionBar />
+</Base>
