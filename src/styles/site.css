@@ -695,6 +695,8 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-faq .sd-way summary { grid-template-columns: 1fr 16px; }
 .sd-faq .sd-way__caret { grid-column: 2; grid-row: 1; }
 .sd-faq .sd-way p { padding-left: 0; }
+.sd-faq__list { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 var(--space-4) 1.2em; color: var(--ink-muted); }
+.sd-faq__list strong { color: var(--ink); }
 .sd-faq .sd-h2 { margin-bottom: var(--space-2); }
 
 /* ---- The GiftFlow sheet */

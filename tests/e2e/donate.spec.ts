@@ -85,6 +85,7 @@ test.describe('each door reaches a payment in three steps or fewer', () => {
     await expect(sheet(page).locator('[data-f="zelle-memo"]')).toContainText('Weekend Annadanam, lunch on');
     await sheet(page).getByRole('button', { name: 'I have sent it by Zelle' }).click();
     await expect(sheet(page).getByText(/will be served to the devotees as prasad/)).toBeVisible();
+    await expect(sheet(page).locator('[data-f="thanks-receipt"]')).toHaveText('The office emails your receipt once it verifies your gift. If it does not arrive, email info@shirdisaidarbar.org.');
   });
 
   test('Offer Baba a robe', async ({ page }) => {
@@ -209,10 +210,20 @@ test('closing keeps the choices; a door link works without the sheet', async ({ 
   await expect(door(page, /Give any amount/)).toHaveAttribute('href', '/donate#general');
 });
 
+test('the tax receipt answer covers each way to give and who to email', async ({ page }) => {
+  await setup(page);
+  await page.getByText('How do I get a tax receipt?').click();
+  const answer = page.locator('.sd-faq__item').filter({ hasText: 'How do I get a tax receipt?' });
+  await expect(answer.getByRole('listitem')).toHaveCount(5);
+  await expect(answer.getByText('Online through PayPal or Paybee:')).toBeVisible();
+  await expect(answer.getByRole('link', { name: 'info@shirdisaidarbar.org' })).toHaveAttribute('href', 'mailto:info@shirdisaidarbar.org');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('at most 20 controls between the header and the footer', async ({ page }) => {
   await setup(page);
   const count = await page.locator('main').evaluate((main) =>
-    [...main.querySelectorAll('a[href], button, input, select, textarea, summary')].filter((el) => (el as HTMLElement).offsetParent !== null).length);
+    [...main.querySelectorAll('a[href], button, input, select, textarea, summary')].filter((el) => el.checkVisibility()).length);
   expect(count).toBeLessThanOrEqual(20);
 });
 

@@ -193,6 +193,7 @@
     "festivals": "https://paybee.io/quickpay.html?handle=ssd_paybee#campaignList"
   },
   "ein": "27-3235464",
+  "receiptEmail": "info@shirdisaidarbar.org",
   "wallTiers": [
     {
       "name": "Bronze Arch",
@@ -301,8 +302,15 @@
   "questions": [
     {
       "q": "How do I get a tax receipt?",
-      "a": "PayPal emails a receipt as soon as you give. For Zelle, a check or stock, email saiseva@shirdisaidarbar.org with the date and amount, and the office sends one. Shirdi Sai Darbar is a 501(c)(3) nonprofit, tax ID (EIN) 27-3235464.",
-      "todo": "TODO: the office to confirm how receipts are sent for Zelle, check and stock"
+      "a": "It depends on how you gave:",
+      "receipts": [
+        { "how": "Online through PayPal or Paybee", "sent": "emailed to you automatically." },
+        { "how": "By card at the temple", "sent": "sent automatically by email or text." },
+        { "how": "Cash", "sent": "ask for a printed or digital receipt." },
+        { "how": "Zelle, wire, ACH or check", "sent": "sent once the office verifies your gift. Zelle, wire and ACH receipts come by email. For a check, we use the contact details printed on it." },
+        { "how": "Stock, donated items or an employer match", "sent": "the office sends a letter for stock or items, and acknowledges a match through your employer's giving platform." }
+      ],
+      "todo": "TODO: Ashok ji to confirm PayPal receipts, and how the office gets a Zelle donor's email"
     },
     {
       "q": "Can I give every month?",

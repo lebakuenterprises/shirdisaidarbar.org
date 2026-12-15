@@ -338,7 +338,7 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     $(dialog, 'thanks-line').textContent = gift.thanks;
     $(dialog, 'thanks-receipt').textContent = paidBy === 'paypal'
       ? 'PayPal emails your receipt.'
-      : `For a tax receipt, email ${giving.ways.paypal.account} with the date and amount.`;
+      : `The office emails your receipt once it verifies your gift. If it does not arrive, email ${giving.receiptEmail}.`;
     show('thanks');
     try { sessionStorage.removeItem(KEY); } catch { /* nothing kept */ }
     gift = null;

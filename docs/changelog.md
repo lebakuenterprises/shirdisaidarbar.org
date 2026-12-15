@@ -2,6 +2,10 @@
 
 Format: one entry per milestone, newest first ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+## Donate receipts (2026-12-15)
+- "How do I get a tax receipt?" on /donate now covers every way to give, shortened from the temple's receipt process (via Ashok ji), with info@shirdisaidarbar.org for missing or incorrect receipts.
+- The Zelle thank-you says the office emails the receipt once it verifies the gift. Still to confirm: PayPal receipts, and how the office gets a Zelle donor's email.
+
 ## Donate photos (2026-12-14)
 - The six empty slots on /donate (the Annadanam door, the Silver palki and Temple debt-free projects, and Where your gift goes: lamps, flowers, kitchen) show stand-in photos with alt text, served at 1x and 2x from `public/img/placeholder/` (`tools/placeholder-images.mjs`), never hotlinked.
 - Each is marked `placeholder: true` with a `credit` in giving.json; docs/image-credits.md lists the source and the photo that replaces it. The blank-slot marks and their styles are gone.

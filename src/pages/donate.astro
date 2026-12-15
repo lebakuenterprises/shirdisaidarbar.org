@@ -105,6 +105,11 @@ const a = giving.annadanam;
           <details class="sd-way sd-faq__item">
             <summary><span class="sd-way__name">{q.q}</span><span class="sd-way__caret" aria-hidden="true"></span></summary>
             <p>{q.a}<SampleTag todo={q.todo} /></p>
+            {q.receipts && (<>
+              <ul class="sd-faq__list">{q.receipts.map((r) => <li><strong>{r.how}:</strong> {r.sent}</li>)}</ul>
+              <p><strong>Receipt missing or incorrect?</strong> Email <a {...linkAttrs(`mailto:${giving.receiptEmail}`)}>{giving.receiptEmail}</a> with your full name, email address, and the gift's date, amount and method. Add the transaction or check number if you have one.</p>
+              <p>Shirdi Sai Darbar is a 501(c)(3) nonprofit, tax ID (EIN) {giving.ein}.</p>
+            </>)}
           </details>
         ))}
       </div>
