@@ -2,6 +2,10 @@
 
 Format: one entry per milestone, newest first ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+## Donate photos (2026-12-14)
+- The six empty slots on /donate (the Annadanam door, the Silver palki and Temple debt-free projects, and Where your gift goes: lamps, flowers, kitchen) show stand-in photos with alt text, served at 1x and 2x from `public/img/placeholder/` (`tools/placeholder-images.mjs`), never hotlinked.
+- Each is marked `placeholder: true` with a `credit` in giving.json; docs/image-credits.md lists the source and the photo that replaces it. The blank-slot marks and their styles are gone.
+
 ## Donate page (2026-12-14)
 - New /donate "Offer to Baba": four offering doors (any amount, Annadanam, Baba's robe, daily seva) and Temple project shares open a three-step sheet (choose, names for the sankalp, PayPal or Zelle) that carries the offering, names and any Wall of Donors request to the office; the header and phone Donate now go there.
 - A Worker serves `/api/annadanam` (Thursday seats from Paybee, cached 10 minutes, with a fallback link when the feed is down); the yearly campaign switch is in docs/ops.md (ADR 0003).

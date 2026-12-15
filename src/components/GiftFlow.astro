@@ -7,7 +7,6 @@
 // A Thursday Annadanam ends on step 1 with "Continue on Paybee", which keeps Paybee's four-family limit.
 // The rules live in src/lib/donate.ts; src/scripts/donate.ts moves between the steps.
 import Icon from './Icon.astro';
-import ThaliDrawing from './ThaliDrawing.astro';
 import SevaOption from './SevaOption.astro';
 import SlotPicker from './SlotPicker.astro';
 import PaymentChooser from './PaymentChooser.astro';
@@ -28,7 +27,6 @@ const need = (s: { need: number | null; offered: number | null }) => (s.need ? `
     <header class="sd-giftflow__head">
       <span class="sd-giftflow__arch" aria-hidden="true">
         <img data-f="door-img" src="/img/door-general.webp" width="640" height="800" alt="" loading="lazy" decoding="async" />
-        <span class="sd-giftflow__drawing" data-f="door-drawing" hidden><ThaliDrawing /></span>
       </span>
       <div class="sd-giftflow__titles">
         <p class="sd-giftflow__step" data-f="step">Step 1 of 3</p>

@@ -29,7 +29,7 @@
 | WhatsApp Community invite (the channel link stands in), Google Photos album link | launch | channel live; album done |
 | Seva amounts (placeholders shown now) and per-seva PayPal links | launch | Venkat to confirm with Ashok ji |
 | Madhyan, Dhoop and Shej times; Thursday Annadanam hours; weekly puja rows; priest puja list | launch | unconfirmed, see the nav-v1 PR |
-| Donate placeholders: seva prices and photos, project photos and goals, Annadanam and Where your gift goes photos, tax-receipt answer, Pillars tier | launch | `TODO:` in giving.json |
+| Donate: seva prices and photos, project goals, tax-receipt answer, Pillars tier; the temple's photos for six stand-ins | launch | `TODO:` in giving.json; docs/image-credits.md |
 | `PAYBEE_CAMPAIGN_ID=71` in the Cloudflare dashboard (docs/ops.md) | before the donate PR goes live | to set once |
 | Static map image (4:3 WebP) and confirmed visit-guideline wording | launch | optional |
 

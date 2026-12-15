@@ -139,7 +139,7 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
   const form = $<HTMLFormElement>(dialog, 'form');
   const screens = [...dialog.querySelectorAll<HTMLElement>('[data-screen]')];
   const title = $(dialog, 'title'), step = $(dialog, 'step');
-  const img = $<HTMLImageElement>(dialog, 'door-img'), drawing = $(dialog, 'door-drawing');
+  const img = $<HTMLImageElement>(dialog, 'door-img');
   const error = $(dialog, 'error'), errorText = $(dialog, 'error-text');
   const btn = {
     back: $<HTMLButtonElement>(dialog, 'back'), next: $<HTMLButtonElement>(dialog, 'next'), skip: $<HTMLButtonElement>(dialog, 'skip'),
@@ -246,9 +246,7 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     const project = giving.projects.find((p) => door === `project:${p.id}`);
     title.textContent = d?.title ?? `Give a share: ${project?.name ?? ''}`;
     const image = d?.image ?? (project?.image || 'door-general');
-    drawing.hidden = image !== 'thali';
-    img.hidden = image === 'thali';
-    if (image !== 'thali') img.src = `/img/${image}.webp`;
+    img.src = `/img/${image}.webp`;
   };
 
   // Which sub-parts of step 1 show, and whether it ends on Continue or on Paybee.
@@ -307,7 +305,7 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     if (!gift) return;
     const n = names();
     const amount = formatUsd(gift.amount);
-    $<HTMLImageElement>(dialog, 'sum-img').src = img.hidden ? '/img/door-general.webp' : img.src;
+    $<HTMLImageElement>(dialog, 'sum-img').src = img.src;
     $(dialog, 'sum-what').textContent = gift.what;
     $(dialog, 'sum-date-row').hidden = !gift.date;
     $(dialog, 'sum-date').textContent = gift.date ? formatDateLong(gift.date) : '';

@@ -1,5 +1,5 @@
 {
-  "note": "Giving content for /donate and the GiftFlow sheet (docs/donation-page-spec.md), and the homepage Give band (homeWays). Amounts are US dollars. Anything still to confirm starts with TODO: and shows a dev-only Sample tag.",
+  "note": "Giving content for /donate and the GiftFlow sheet (docs/donation-page-spec.md), and the homepage Give band (homeWays). Amounts are US dollars. Anything still to confirm starts with TODO: and shows a dev-only Sample tag. Stand-in photos carry placeholder: true and a credit (source, photographer, Unsplash page); docs/image-credits.md lists them and what replaces each.",
   "doors": [
     {
       "id": "general",
@@ -13,8 +13,14 @@
       "title": "Feed the devotees",
       "line": "Thursday and weekend prasad meals",
       "priceHint": "From $269",
-      "image": "thali",
-      "todo": "TODO: a photo of the Annadanam meal (the thali drawing stands in)"
+      "image": "placeholder/annadanam-door",
+      "alt": "A vegetarian meal served on a banana leaf",
+      "placeholder": true,
+      "credit": {
+        "photographer": null,
+        "page": null,
+        "source": "https://images.unsplash.com/photo-1788619378696-c77352c43a88?w=1600&q=80"
+      }
     },
     {
       "id": "robe",
@@ -113,9 +119,15 @@
       "line": "A silver palanquin for Baba's Thursday procession",
       "goal": 125000,
       "raised": 0,
-      "image": "",
-      "called": "the Silver palki",
-      "todo": "TODO: a photo or drawing of the silver palki"
+      "image": "placeholder/palki",
+      "alt": "A palanquin decorated with marigold garlands in a procession",
+      "placeholder": true,
+      "credit": {
+        "photographer": null,
+        "page": null,
+        "source": "https://images.unsplash.com/photo-1774438023694-4ffaff17463d?w=1600&q=80"
+      },
+      "called": "the Silver palki"
     },
     {
       "id": "temple",
@@ -135,9 +147,16 @@
       "goal": null,
       "raised": null,
       "paybeeUrl": "https://paybee.io/@ssd_paybee@124",
-      "image": "",
+      "image": "placeholder/debt-free",
+      "alt": "The front of Shirdi Sai Darbar in Sunnyvale",
+      "placeholder": true,
+      "credit": {
+        "photographer": "Shirdi Sai Darbar (the temple's own photograph)",
+        "page": null,
+        "source": "/img/darbar-front.webp"
+      },
       "called": "a debt-free temple",
-      "todo": "TODO: the debt-free goal, amount raised and a photo"
+      "todo": "TODO: the debt-free goal and amount raised"
     }
   ],
   "shares": [
@@ -245,23 +264,38 @@
     {
       "id": "lamps",
       "caption": "Lamps, oil and wicks for every aarti",
-      "image": "",
-      "icon": "flower-lotus",
-      "todo": "TODO: a photo of the lamps being lit"
+      "image": "placeholder/lamps",
+      "alt": "Rows of lit brass oil lamps",
+      "placeholder": true,
+      "credit": {
+        "photographer": null,
+        "page": null,
+        "source": "https://images.unsplash.com/photo-1771929712047-3e7022669175?w=1600&q=80"
+      }
     },
     {
       "id": "flowers",
       "caption": "Flowers and garlands for Baba each day",
-      "image": "",
-      "icon": "flower-lotus",
-      "todo": "TODO: a photo of the day's flowers and garlands"
+      "image": "placeholder/flowers",
+      "alt": "Marigold garlands",
+      "placeholder": true,
+      "credit": {
+        "photographer": null,
+        "page": null,
+        "source": "https://images.unsplash.com/photo-1705475388142-a2700c4caeb5?w=1600&q=80"
+      }
     },
     {
       "id": "kitchen",
       "caption": "The Annadanam kitchen, and the companies that keep the Darbar clean",
-      "image": "",
-      "icon": "bowl-food",
-      "todo": "TODO: a photo of the Annadanam kitchen"
+      "image": "placeholder/kitchen",
+      "alt": "Steel pots and utensils on kitchen racks",
+      "placeholder": true,
+      "credit": {
+        "photographer": null,
+        "page": null,
+        "source": "https://images.unsplash.com/photo-1633536704679-de310869515b?w=1600&q=80"
+      }
     }
   ],
   "questions": [

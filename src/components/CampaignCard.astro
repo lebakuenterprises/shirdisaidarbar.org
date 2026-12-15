@@ -1,20 +1,20 @@
 ---
-// A temple project: its picture, name, one line, the meter, and "Give a share", which opens the GiftFlow sheet with
+// A temple project: its photo, name, one line, the meter, and "Give a share", which opens the GiftFlow sheet with
 // project:<id>. A project kept on Paybee links there instead. The new temple's meter is the live one from the Sheet.
 import FundraisingMeter from './FundraisingMeter.astro';
-import Flame from './Flame.astro';
 import Icon from './Icon.astro';
 import SampleTag from './SampleTag.astro';
 import giving from '../data/giving.json';
 import { linkAttrs, site } from '../lib/site';
 import { opensNewTab } from '../lib/links';
+import { photo } from '../lib/photo';
 type Project = (typeof giving.projects)[number];
 interface Props { project: Project; settingsSrc: string }
 const { project: p, settingsSrc } = Astro.props;
 ---
 <article class="sd-campaign" aria-labelledby={`project-${p.id}-h`}>
   <div class="sd-campaign__media">
-    {p.image ? <img src={`/img/${p.image}.webp`} width="1280" height="720" alt="" loading="lazy" decoding="async" /> : <span class="sd-campaign__blank"><Flame /></span>}
+    <img {...photo(p.image)} width="1280" height="720" alt={'alt' in p ? p.alt : ''} loading="lazy" decoding="async" />
   </div>
   <div class="sd-campaign__body">
     <h3 class="sd-campaign__name" id={`project-${p.id}-h`}>{p.name}<SampleTag todo={p.todo} /></h3>

@@ -631,8 +631,6 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
   transition: box-shadow var(--dur-quick) var(--ease-out), transform var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out); }
 .sd-door__arch { display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); box-shadow: inset 0 0 0 1px var(--line); background: var(--sanctum); }
 .sd-door__arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sd-door__drawing { display: grid; place-items: center; height: 100%; padding: 0 10%; }
-.sd-door__drawing .sd-drawing { width: 100%; height: auto; }
 .sd-door__body { display: grid; gap: 2px; align-content: start; padding: var(--space-3) var(--space-2) 0; }
 .sd-door__title { font-family: var(--font-display); font-size: 22px; line-height: 1.15; color: var(--heading); text-wrap: balance; }
 .sd-door__line { font-size: 16px; line-height: 1.4; color: var(--ink-muted); }
@@ -657,8 +655,6 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-campaign { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: var(--shadow-soft); }
 .sd-campaign__media { aspect-ratio: 16 / 9; background: var(--surface-sunken); }
 .sd-campaign__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sd-campaign__blank { display: grid; place-items: center; height: 100%; color: var(--gold); }
-.sd-campaign__blank .sd-flame { transform: scale(1.6); }
 .sd-campaign__body { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); }
 .sd-campaign__name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--heading); }
 .sd-campaign__line { margin: 0; color: var(--ink-muted); text-wrap: pretty; }
@@ -669,8 +665,6 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-gifts-go { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-5); }
 .sd-gifts-go__frame { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--gold); }
 .sd-gifts-go__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sd-gifts-go__blank { display: grid; place-items: center; height: 100%; color: var(--gold); }
-.sd-gifts-go__blank .sd-ic { width: 40px; height: 40px; }
 .sd-gifts-go__caption { margin: var(--space-3) 0 0; color: var(--ink); }
 
 /* Other ways to give: tabs over one panel; without JavaScript every panel shows. */
@@ -723,8 +717,6 @@ main [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .sd-giftflow__head { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-5); }
 .sd-giftflow__arch { flex: none; width: 77px; height: 96px; overflow: hidden; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-sm) var(--radius-sm); box-shadow: inset 0 0 0 1px var(--gold); background: var(--sanctum); }
 .sd-giftflow__arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sd-giftflow__drawing { display: grid; place-items: center; height: 100%; padding: 0 6px; }
-.sd-giftflow__drawing .sd-drawing { width: 100%; height: auto; }
 .sd-giftflow__step { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink-muted); }
 .sd-giftflow__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.15; color: var(--heading); text-wrap: balance; }
 .sd-giftflow__form { display: grid; gap: var(--space-5); }
