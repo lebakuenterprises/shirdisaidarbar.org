@@ -1,6 +1,6 @@
 // Placeholder photos for /donate until the temple's own arrive (docs/image-credits.md lists each one and what replaces
 // it). Downloads the Unsplash originals (1600px) once into .cache/unsplash, then writes each slot at 1x and 2x as WebP
-// into public/img/placeholder: <name>.webp and <name>@2x.webp, at the sizes the components use. Not part of the build.
+// into public/img/placeholder: <name>.webp and <name>-2x.webp, at the sizes the components use. Not part of the build.
 // Run: node tools/placeholder-images.mjs
 import sharp from 'sharp';
 import { mkdir, writeFile, access } from 'node:fs/promises';
@@ -35,7 +35,7 @@ async function source(src) {
 
 for (const [name, src, [w, h], position] of slots) {
   const file = await source(src);
-  for (const [suffix, scale] of [['', 0.5], ['@2x', 1]]) {
+  for (const [suffix, scale] of [['', 0.5], ['-2x', 1]]) {
     await sharp(file).resize(Math.round(w * scale), Math.round(h * scale), { fit: 'cover', position })
       .webp({ quality: 78 }).toFile(`${out}/${name}${suffix}.webp`);
   }

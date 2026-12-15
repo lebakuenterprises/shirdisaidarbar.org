@@ -14,5 +14,5 @@ Every Unsplash photo is used under the [Unsplash License](https://unsplash.com/l
 | Where your gift goes, kitchen | `placeholder/kitchen` (4:3) | Unsplash `photo-1633536704679-de310869515b` | The Darbar's Annadanam kitchen |
 
 ## Replacing one
-1. Put the temple's photo in `public/img/` and write it at the slot's size: 4:5 at 640×800, 16:9 at 1280×720, or 4:3 at 800×600. Add a `<name>@2x.webp` beside it to get a 1x/2x srcset (`src/lib/photo.ts`).
+1. Put the temple's photo in `public/img/` and write it at the slot's size: 4:5 at 640×800, 16:9 at 1280×720, or 4:3 at 800×600. Add a `<name>-2x.webp` beside it to get a 1x/2x srcset (`src/lib/photo.ts`).
 2. In `giving.json`, set `image` to its name, update `alt`, remove `placeholder` and `credit`, and delete its row here.
