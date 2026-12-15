@@ -7,6 +7,8 @@
 // A Thursday Annadanam ends on step 1 with "Continue on Paybee", which keeps Paybee's four-family limit.
 // The rules live in src/lib/donate.ts; src/scripts/donate.ts moves between the steps.
 import Icon from './Icon.astro';
+import NeedRow from './NeedRow.astro';
+import SampleTag from './SampleTag.astro';
 import SevaOption from './SevaOption.astro';
 import SlotPicker from './SlotPicker.astro';
 import PaymentChooser from './PaymentChooser.astro';
@@ -46,6 +48,12 @@ const need = (s: { need: number | null; offered: number | null }) => (s.need ? `
           <label><input type="radio" name="general-when" value="once" checked />One time</label>
           <label><input type="radio" name="general-when" value="monthly" />Monthly</label>
         </fieldset>
+        <details class="sd-dedication sd-needs" data-f="needs">
+          <summary>Choose what it goes to (optional)<Icon name="caret-down" /></summary>
+          <p class="sd-giftflow__lead">We follow your choices where we can. If a need is already met, your gift goes where the temple needs it most.<SampleTag todo={giving.needsTodo} /></p>
+          {giving.needs.map((n) => <NeedRow id={n.id} name={n.name} line={n.line} />)}
+          <button class="sd-btn sd-btn--quiet sd-needs__clear" type="button" data-f="needs-clear">Clear choices</button>
+        </details>
       </section>
 
       <!-- Step 1: annadanam -->
@@ -156,6 +164,10 @@ const need = (s: { need: number | null; offered: number | null }) => (s.need ? `
             <div><dt>Name</dt><dd data-f="sum-name"></dd></div>
             <div><dt>Amount</dt><dd class="sd-num" data-f="sum-amount"></dd></div>
           </dl>
+          <div class="sd-summary__parts" data-f="sum-parts-row" hidden>
+            <p id="gf-parts">What it goes to</p>
+            <ul data-f="sum-parts" aria-labelledby="gf-parts"></ul>
+          </div>
         </div>
         <PaymentChooser />
         <TrustStrip />
@@ -174,6 +186,7 @@ const need = (s: { need: number | null; offered: number | null }) => (s.need ? `
       <p class="sd-field__error sd-giftflow__error" data-f="error" role="alert" hidden><Icon name="warning-circle" /><span data-f="error-text"></span></p>
 
       <div class="sd-giftflow__actions" data-f="actions">
+        <p class="sd-giftflow__total" data-f="total" role="status" hidden><strong data-f="total-amount"></strong><span data-f="total-rest"></span></p>
         <button class="sd-btn sd-btn--secondary" type="button" data-f="skip" hidden>Skip</button>
         <button class="sd-btn sd-btn--primary" type="submit" data-f="next">Continue</button>
         <a class="sd-btn sd-btn--primary" data-f="paybee" hidden {...linkAttrs(a.paybeeUrl)}>Continue on Paybee<Icon name="arrow-square-out" /><span class="sd-sr"> (opens in a new tab)</span></a>

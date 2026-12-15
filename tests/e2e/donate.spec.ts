@@ -75,7 +75,7 @@ test.describe('each door reaches a payment in three steps or fewer', () => {
     await setup(page);
     await door(page, /Feed the devotees/).click();
     await sheet(page).getByText('Weekend meal', { exact: true }).click();
-    await sheet(page).locator('.sd-daychip').first().click();
+    await sheet(page).locator('[data-f="weekend-days"] .sd-daychip').first().click();
     await sheet(page).getByText('Lunch', { exact: true }).click();
     await next(page).click();
     await toPayment(page);
@@ -119,6 +119,122 @@ test.describe('each door reaches a payment in three steps or fewer', () => {
     await next(page).click();
     await toPayment(page);
     await expect(sheet(page).locator('[data-f="sum-what"]')).toHaveText('Share in the Silver palki');
+  });
+});
+
+test.describe('a general gift split across the temple\'s needs', () => {
+  const amount = (page: Page) => sheet(page).getByLabel('Amount in dollars').filter({ visible: true });
+  const breakdown = (page: Page) => sheet(page).getByText('Choose what it goes to (optional)');
+  const need = (page: Page, name: string) => sheet(page).getByRole('group', { name, exact: true });
+  const pick = (page: Page, name: string, chip: string) => need(page, name).getByText(chip, { exact: true }).click();
+  const total = (page: Page) => sheet(page).locator('[data-f="total"]');
+  const open = async (page: Page) => { await setup(page); await door(page, /Give any amount/).click(); };
+
+  test('opening it starts each need at $11, and closing it again changes nothing', async ({ page }) => {
+    await open(page);
+    await expect(total(page)).toBeHidden();
+    await breakdown(page).click();
+    await expect(amount(page)).toHaveValue('66');
+    await expect(total(page)).toHaveText('Your gift: $66');
+    await expect(need(page, 'Kitchen').getByRole('radio', { name: '$11' })).toBeChecked();
+    await breakdown(page).click();
+    await expect(amount(page)).toHaveValue('');
+    await expect(total(page)).toBeHidden();
+  });
+
+  test('the starting amounts never raise what was typed', async ({ page }) => {
+    await open(page);
+    await amount(page).fill('101');
+    await breakdown(page).click();
+    await expect(total(page)).toContainText('Your gift: $101');
+    await expect(total(page)).toContainText('$35 goes where the temple needs it most.');
+    await amount(page).fill('21');
+    await expect(need(page, 'Kitchen').getByRole('radio', { name: 'None' })).toBeChecked();
+    await expect(total(page)).toHaveText('Your gift: $21');
+    await next(page).click();
+    await expect(sheet(page).getByText('Step 2 of 3')).toBeVisible();
+  });
+
+  test('a total built from needs reaches the summary, PayPal and Zelle', async ({ page }) => {
+    await open(page);
+    await breakdown(page).click();
+    await sheet(page).getByRole('button', { name: 'Clear choices' }).click();
+    await expect(amount(page)).toHaveValue('');
+    await pick(page, 'Abhishekam', '$51');
+    await pick(page, 'Kitchen', 'Other');
+    await next(page).click();
+    await expect(sheet(page).getByRole('alert')).toHaveText('Enter an amount for Kitchen, or choose None.');
+    await sheet(page).getByLabel('Amount for Kitchen').fill('31');
+    await expect(amount(page)).toHaveValue('82');
+    await next(page).click();
+    await sheet(page).getByLabel('Names for the sankalp').fill('Ravi Rao');
+    await next(page).click();
+    await expect(sheet(page).locator('[data-f="sum-parts"] li')).toHaveText(['Abhishekam $51', 'Kitchen $31']);
+    await expect(sheet(page).locator('[data-f="sum-amount"]')).toHaveText('$82');
+    const href = await sheet(page).getByRole('link', { name: /Copy \$82 and open PayPal/ }).getAttribute('href');
+    expect(new URL(href!).searchParams.get('item_name')).toBe('Ravi Rao; Gift: abhishekam $51, kitchen $31');
+    await sheet(page).getByText('Zelle', { exact: true }).click();
+    await expect(sheet(page).locator('[data-f="zelle-amount"]')).toHaveText('82');
+    await expect(sheet(page).locator('[data-f="zelle-memo"]')).toHaveText('Ravi Rao; Gift: abhishekam $51, kitchen $31');
+  });
+
+  test('choices grow a typed amount and fall back to it; typing too little says so', async ({ page }) => {
+    await open(page);
+    await amount(page).fill('70');
+    await breakdown(page).click();
+    await pick(page, 'Kitchen', '$51');
+    await expect(amount(page)).toHaveValue('106');
+    await pick(page, 'Kitchen', 'None');
+    await expect(amount(page)).toHaveValue('70');
+    await amount(page).fill('30');
+    await next(page).click();
+    await expect(sheet(page).getByRole('alert')).toHaveText('Your choices add up to $55. Enter $55 or more, or lower a choice.');
+    await expect(amount(page)).toHaveValue('30');
+  });
+
+  test('Back, Esc and a reload keep the choices', async ({ page }) => {
+    await open(page);
+    await breakdown(page).click();
+    await pick(page, 'Kitchen', '$51');
+    const kept = async () => {
+      await expect(amount(page)).toHaveValue('106');
+      await expect(need(page, 'Kitchen').getByRole('radio', { name: '$51' })).toBeChecked();
+      await expect(total(page)).toHaveText('Your gift: $106');
+    };
+    await next(page).click();
+    await expect(total(page)).toBeHidden();
+    await sheet(page).getByRole('button', { name: 'Back' }).click();
+    await kept();
+    await page.keyboard.press('Escape');
+    await door(page, /Give any amount/).click();
+    await kept();
+    await page.reload(); // #general in the address opens the sheet again
+    await kept();
+    await pick(page, 'Kitchen', 'None');
+    await expect(amount(page)).toHaveValue('55');
+  });
+
+  test('a split reaching $2,001 can join the Wall of Donors', async ({ page }) => {
+    await open(page);
+    await breakdown(page).click();
+    await pick(page, 'Equipment and furniture', 'Other');
+    await sheet(page).getByLabel('Amount for Equipment and furniture').fill('1946');
+    await next(page).click();
+    await expect(sheet(page).getByText('Add our names to the Wall of Donors (Bronze Arch)')).toBeVisible();
+  });
+
+  test('fits 320px, with 48px targets and no axe findings', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page);
+    await breakdown(page).click();
+    await pick(page, 'Kitchen', 'Other');
+    expect(await sheet(page).evaluate(smallTargets)).toEqual([]);
+    expect(await sheet(page).locator('.sd-giftflow__body').evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true);
+    for (const theme of ['day', 'night']) {
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      const scan = await new AxeBuilder({ page }).include('dialog[data-sd-giftflow]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(scan.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+    }
   });
 });
 

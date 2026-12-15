@@ -2,8 +2,8 @@
 // DOM only: every rule (amounts, dates, the summary PayPal and Zelle show, thank-you lines) is in src/lib/donate.ts.
 import giving from '../data/giving.json';
 import {
-  describeGift, formatUsd, offeringSummary, parseAmount, paypalUrl, slotText, staleNote, upcomingSlots, wallTier, weekendDays,
-  type Choice, type DoorId, type Gift, type GiftNames, type Slot,
+  defaultNeeds, describeGift, fitAmount, formatUsd, offeringSummary, parseAmount, paypalUrl, slotText, staleNote, upcomingSlots, wallTier, weekendDays,
+  type Choice, type DoorId, type Gift, type GiftNames, type Needs, type Slot,
 } from '../lib/donate';
 import { addDays, formatDateLong, templeNow } from '../lib/time';
 
@@ -144,7 +144,7 @@ async function loadSlots(el: HTMLElement, onState: (s: SlotState) => void) {
 // ---------------------------------------------------------------- The GiftFlow sheet
 
 type Screen = 'general' | 'annadanam' | 'robe' | 'seva' | 'project' | 'names' | 'give' | 'paybee' | 'thanks';
-interface Saved { door: DoorId; screen: Screen; values: Record<string, string>; ded: boolean }
+interface Saved { door: DoorId; screen: Screen; values: Record<string, string>; ded: boolean; needs: { open: boolean; typed: string; touched: boolean } }
 
 const doorScreen = (door: DoorId): Screen => (door.startsWith('project:') ? 'project' : (door as Screen));
 const isDoor = (v: string): v is DoorId =>
@@ -161,6 +161,8 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     paybee: $<HTMLAnchorElement>(dialog, 'paybee'), paybeeAgain: $<HTMLAnchorElement>(dialog, 'paybee-again'), done: $<HTMLButtonElement>(dialog, 'done'),
   };
   const actions = $(dialog, 'actions');
+  const needsBox = $<HTMLDetailsElement>(dialog, 'needs');
+  const needRows = [...needsBox.querySelectorAll<HTMLElement>('[data-need]')];
   const pay = dialog.querySelector<HTMLElement>('[data-sd-pay]')!;
   const slots = dialog.querySelector<HTMLElement>('[data-sd-slots]')!;
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | RadioNodeList | null;
@@ -172,6 +174,10 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
   let slotState: SlotState | null = null;
   let paidBy: 'paypal' | 'zelle' = 'paypal';
   let opener: HTMLElement | null = null;
+  // The general gift's breakdown: what the devotee typed in the amount box (the box itself may show the larger sum of
+  // their choices), and whether they changed a need, after which the starting amounts are left alone.
+  let typed = '';
+  let touched = false;
 
   const today = () => templeNow().ymd;
 
@@ -191,10 +197,49 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     (field('robe-date') as HTMLInputElement).min = addDays(today(), 1);
   };
 
+  // The breakdown of a general gift: read the rows, set them, and keep the amount box and the total line in step.
+  const needs = (): Needs => Object.fromEntries(needRows.flatMap((row) => {
+    const id = row.dataset.need!, share = val(`need-${id}`);
+    return share ? [[id, share === 'other' ? parseAmount(val(`need-${id}-other`)) : Number(share)]] : [];
+  }));
+  const setNeeds = (to: Needs) => {
+    for (const row of needRows) {
+      const id = row.dataset.need!;
+      // Each radio by hand: Chromium ignores RadioNodeList.value = '', which is "None" here.
+      for (const r of row.querySelectorAll<HTMLInputElement>('input[type="radio"]')) r.checked = r.value === String(to[id] ?? '');
+      (field(`need-${id}-other`) as HTMLInputElement).value = '';
+    }
+  };
+  const total = () => {
+    for (const row of needRows) $(row, 'need-other').hidden = val(`need-${row.dataset.need!}`) !== 'other';
+    const chosen = needs();
+    const sum = fitAmount(null, chosen);
+    const box = parseAmount(val('amount-general'));
+    const amount = fitAmount(box, chosen);
+    $(dialog, 'total').hidden = screen !== 'general' || !amount || !(sum || needsBox.open);
+    $(dialog, 'total-amount').textContent = amount ? `${box && sum && box < sum ? 'Your choices' : 'Your gift'}: ${formatUsd(amount)}` : '';
+    const rest = amount && sum ? Math.round((amount - sum) * 100) / 100 : 0;
+    $(dialog, 'total-rest').textContent = rest ? `${formatUsd(rest)} goes where the temple needs it most.` : '';
+  };
+  const fillAmount = () => {
+    const amount = parseAmount(typed);
+    const fit = fitAmount(amount, needs());
+    (field('amount-general') as HTMLInputElement).value = fit === amount || (typed.trim() && !amount) ? typed : String(fit);
+    total();
+  };
+  // Until a need is changed, opening the breakdown starts each at the lowest amount, and closing it takes them off.
+  const startNeeds = () => { if (!touched) setNeeds(needsBox.open ? defaultNeeds(parseAmount(typed)) : {}); };
+
   const choice = (): Choice => {
     const c: Choice = { door };
     switch (doorScreen(door)) {
-      case 'general': c.amount = parseAmount(val('amount-general')) ?? undefined; c.monthly = val('general-when') === 'monthly'; break;
+      case 'general': {
+        const text = val('amount-general').trim();
+        c.needs = needs();
+        c.amount = text ? parseAmount(text) ?? NaN : undefined;
+        c.monthly = val('general-when') === 'monthly';
+        break;
+      }
       case 'annadanam': {
         c.meal = (val('meal') || undefined) as Choice['meal'];
         c.date = (c.meal === 'thursday' ? val('thursday') : val('weekend-day')) || undefined;
@@ -236,7 +281,7 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
       if ((input.type === 'radio' || input.type === 'checkbox')) { if (input.checked) values[input.name] = input.type === 'checkbox' ? 'on' : input.value; }
       else values[input.name] = input.value;
     }
-    const saved: Saved = { door, screen: screen === 'thanks' ? doorScreen(door) : screen, values, ded: $<HTMLDetailsElement>(dialog, 'dedication').open };
+    const saved: Saved = { door, screen: screen === 'thanks' ? doorScreen(door) : screen, values, ded: $<HTMLDetailsElement>(dialog, 'dedication').open, needs: { open: needsBox.open, typed, touched } };
     try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* private mode: choices last until reload */ }
   };
 
@@ -286,6 +331,7 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     btn.paybeeAgain.hidden = screen !== 'paybee';
     btn.done.hidden = screen !== 'paybee';
     actions.hidden = screen === 'give' || screen === 'thanks';
+    total();
   };
 
   const show = (to: Screen, focus = true) => {
@@ -322,6 +368,13 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     const amount = formatUsd(gift.amount);
     $<HTMLImageElement>(dialog, 'sum-img').src = img.src;
     $(dialog, 'sum-what').textContent = gift.what;
+    $(dialog, 'sum-parts-row').hidden = !gift.parts;
+    $(dialog, 'sum-parts').replaceChildren(...(gift.parts ?? []).map((p) => {
+      const li = document.createElement('li');
+      const share = Object.assign(document.createElement('strong'), { textContent: formatUsd(p.amount) });
+      li.append(Object.assign(document.createElement('span'), { textContent: p.name }), ' ', share);
+      return li;
+    }));
     $(dialog, 'sum-date-row').hidden = !gift.date;
     $(dialog, 'sum-date').textContent = gift.date ? formatDateLong(gift.date) : '';
     $(dialog, 'sum-name').textContent = n.sankalp?.trim() || 'No name given';
@@ -379,6 +432,10 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     opener = from;
     const saved = restore();
     door = to;
+    const kept = saved?.door === to ? saved.needs : undefined;
+    typed = kept?.typed ?? '';
+    touched = kept?.touched ?? false;
+    needsBox.open = kept?.open ?? false;
     if (saved && saved.door === to) {
       applyValues(saved.values);
       $<HTMLDetailsElement>(dialog, 'dedication').open = saved.ded;
@@ -403,10 +460,24 @@ export function startGiftFlow(dialog: HTMLDialogElement) {
     if (t.name === 'pay') payMethod();
     if (t.name === 'anon' || t.name === 'wall') wall();
     if (['meal', 'seva', 'share', 'thursday'].includes(t.name)) reveal();
+    if (t.name === 'amount-general' && !typed.trim()) fillAmount();
     answerError();
     save();
   });
-  form.addEventListener('input', () => { save(); if (screen === 'names') buttons(); });
+  form.addEventListener('input', (e) => {
+    const name = (e.target as HTMLInputElement).name;
+    if (name === 'amount-general') { typed = val(name); startNeeds(); total(); }
+    if (name.startsWith('need-')) { touched = true; fillAmount(); }
+    save(); if (screen === 'names') buttons(); });
+  // The toggle event comes after the click that caused it, and after a restore, when the rows are already as saved.
+  needsBox.addEventListener('toggle', () => { startNeeds(); if (touched) total(); else fillAmount(); save(); });
+  $(dialog, 'needs-clear').addEventListener('click', () => {
+    touched = true;
+    setNeeds({});
+    fillAmount();
+    answerError();
+    save();
+  });
   btn.back.addEventListener('click', back);
   btn.skip.addEventListener('click', () => {
     for (const n of ['sankalp', 'gotra', 'ded-name']) (field(n) as HTMLInputElement).value = '';

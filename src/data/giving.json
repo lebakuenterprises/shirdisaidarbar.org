@@ -37,6 +37,16 @@
       "image": "door-seva"
     }
   ],
+  "needAmounts": [11, 21, 51],
+  "needsTodo": "TODO: Ashok ji to confirm the six groups, the suggested amounts, and the line about following choices",
+  "needs": [
+    { "id": "abhishekam", "name": "Abhishekam", "line": "Milk, honey, saffron, rose water, fruits and flowers", "short": "abhishekam" },
+    { "id": "flowers", "name": "Flowers, clothes and jewelry", "line": "For Baba and the deities", "short": "flowers and clothes" },
+    { "id": "kitchen", "name": "Kitchen", "line": "Spoons, pots and serving dishes", "short": "kitchen" },
+    { "id": "decoration", "name": "Decoration", "line": "Tablecloths and festival decoration", "short": "decoration" },
+    { "id": "cleaning", "name": "Cleaning", "line": "Supplies for the prayer hall and kitchen", "short": "cleaning" },
+    { "id": "equipment", "name": "Equipment and furniture", "line": "Cameras, computers, tables and chairs", "short": "equipment" }
+  ],
   "annadanam": {
     "thursdayPrice": 789,
     "perThursday": 4,

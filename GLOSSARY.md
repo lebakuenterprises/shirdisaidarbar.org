@@ -41,8 +41,12 @@ A gift with no Seva attached, to the general fund or to the Temple construction.
 _Avoid_: contribution, offering (as a noun for money)
 
 **Gift**:
-One Seva or Donation given through the GiftFlow sheet: one offering, one amount, paid on PayPal, by Zelle or (Thursday Annadanam) on Paybee. Never a cart of several.
+One Seva or Donation given through the GiftFlow sheet: one amount and one payment, on PayPal, by Zelle or (Thursday Annadanam) on Paybee. A Donation may be split across Temple needs. Never a cart of several.
 _Avoid_: order, cart, checkout
+
+**Temple need**:
+An everyday cost a Donation can go toward (Abhishekam, the kitchen, cleaning), chosen in "Give any amount" as a preference the temple follows where it can. Not a Seva: nothing is booked or offered on a date.
+_Avoid_: item, category, cause
 
 **Temple project**:
 A named fundraising goal on /donate (the Silver palki, Temple debt-free) that devotees give a share toward.

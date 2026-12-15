@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import paybee from './fixtures/paybee-annadanam-71.json';
-import { describeGift, formatUsd, offeringSummary, openSevas, parseAmount, paypalUrl, slotText, staleNote, thankYouLine, upcomingSlots, wallTier, weekendDays } from '../../src/lib/donate';
+import { defaultNeeds, describeGift, fitAmount, formatUsd, offeringSummary, openSevas, parseAmount, paypalUrl, slotText, staleNote, thankYouLine, upcomingSlots, wallTier, weekendDays } from '../../src/lib/donate';
 
 describe('slotText', () => {
   it('counts the families sponsoring, and thanks them when all four are in', () => {
@@ -93,6 +93,80 @@ describe('thankYouLine', () => {
     expect(line({ door: 'seva', seva: 'aarti' })).toBe('Your gift for an aarti will be offered in your name.');
     expect(line({ door: 'project:palki', amount: 251 })).toBe('Your share goes to the Silver palki.');
     expect(line({ door: 'general', amount: 21, monthly: true })).toBe("Your monthly gift goes to Baba's daily worship and the temple's upkeep.");
+  });
+});
+
+describe('a general gift split across the temple\'s needs', () => {
+  const today = '2026-12-13';
+  const all = { abhishekam: 11, flowers: 11, kitchen: 11, decoration: 11, cleaning: 11, equipment: 11 };
+  const gift = (c: Omit<Parameters<typeof describeGift>[0], 'door'>) => {
+    const r = describeGift({ door: 'general', ...c }, today);
+    if (!r.ok) throw new Error(r.error);
+    return r.gift;
+  };
+  const error = (c: Omit<Parameters<typeof describeGift>[0], 'door'>) => {
+    const r = describeGift({ door: 'general', ...c }, today);
+    return r.ok ? null : r.error;
+  };
+
+  it('starts every need at $11, unless the devotee typed less than that comes to', () => {
+    expect(defaultNeeds(null)).toEqual(all);
+    expect(defaultNeeds(101)).toEqual(all);
+    expect(defaultNeeds(66)).toEqual(all);
+    expect(defaultNeeds(65)).toEqual({});
+    expect(defaultNeeds(21)).toEqual({});
+  });
+
+  it('the amount grows to cover the choices, and never drops below what was typed', () => {
+    expect(fitAmount(null, all)).toBe(66);
+    expect(fitAmount(101, all)).toBe(101);
+    expect(fitAmount(50, { kitchen: 51, cleaning: 21 })).toBe(72);
+    expect(fitAmount(50, { kitchen: 21 })).toBe(50);
+    expect(fitAmount(null, {})).toBeNull();
+    expect(fitAmount(null, { kitchen: null })).toBeNull();
+    expect(fitAmount(null, { kitchen: 10.1, cleaning: 20.2 })).toBe(30.3);
+  });
+
+  it('adds the choices up, and lists each in the order of the page', () => {
+    expect(gift({ needs: { kitchen: 21, abhishekam: 51 } })).toMatchObject({
+      what: "Gift for the temple's needs", offering: 'Gift: abhishekam $51, kitchen $21', amount: 72,
+      parts: [{ name: 'Abhishekam', amount: 51 }, { name: 'Kitchen', amount: 21 }],
+      thanks: "Your gift goes to the temple's needs. We follow your choices where we can.",
+    });
+  });
+
+  it('sends what is left to where the temple needs it most', () => {
+    expect(gift({ amount: 101, needs: { flowers: 21, abhishekam: 51 } })).toMatchObject({
+      offering: 'Gift: abhishekam $51, flowers and clothes $21, most needed $29', amount: 101,
+      parts: [{ name: 'Abhishekam', amount: 51 }, { name: 'Flowers, clothes and jewelry', amount: 21 }, { name: 'Where it is needed most', amount: 29 }],
+    });
+    expect(gift({ amount: 30.3, needs: { kitchen: 10.1, cleaning: 20.2 } }).offering).toBe('Gift: kitchen $10.10, cleaning $20.20');
+  });
+
+  it('can be monthly', () => {
+    expect(gift({ monthly: true, needs: { kitchen: 21 } })).toMatchObject({ what: "Monthly gift for the temple's needs", offering: 'Monthly gift: kitchen $21', monthly: true, thanks: "Your monthly gift goes to the temple's needs. We follow your choices where we can." });
+  });
+
+  it('is the plain gift when no need has an amount', () => {
+    expect(gift({ amount: 51, needs: {} })).toEqual(gift({ amount: 51 }));
+    expect(error({ needs: {} })).toBe('Enter an amount of $1 or more.');
+  });
+
+  it('says what to change when the amounts do not work', () => {
+    expect(error({ amount: 30, needs: { kitchen: 51, cleaning: 21 } })).toBe('Your choices add up to $72. Enter $72 or more, or lower a choice.');
+    expect(error({ amount: 101, needs: { kitchen: null } })).toBe('Enter an amount for Kitchen, or choose None.');
+    expect(error({ amount: NaN, needs: { kitchen: 21 } })).toBe('Enter an amount of $1 or more.');
+  });
+
+  it('drops the amounts, then the needs, from the office line before it shortens the names', () => {
+    const g = gift({ amount: 2500, monthly: true, needs: all });
+    const ravi = { sankalp: 'Ravi Rao' };
+    expect(offeringSummary(gift({ needs: { kitchen: 21 } }), ravi, 127)).toBe('Ravi Rao; Gift: kitchen $21');
+    expect(offeringSummary(g, ravi, 127)).toBe('Ravi Rao; Monthly gift: abhishekam, flowers and clothes, kitchen, decoration, cleaning, equipment, most needed');
+    expect(offeringSummary(g, { ...ravi, wall: 'Bronze Arch' }, 127)).toBe("Ravi Rao; Monthly gift for the temple's needs; Wall of Donors: Bronze Arch");
+    const long = offeringSummary(g, { sankalp: 'Venkata Subramanya Ramachandra Murthy and family of Sunnyvale and Fremont, with children and grandchildren' }, 140);
+    expect(long.length).toBeLessThanOrEqual(140);
+    expect(long.endsWith("; Monthly gift for the temple's needs")).toBe(true);
   });
 });
 

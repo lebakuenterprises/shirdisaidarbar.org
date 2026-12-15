@@ -14,7 +14,7 @@
 - [x] M2.6 Day and Night hero (DS light photos), bands shifted, shrine on Live, OSM street map on Visit, Give in the nav
 - [x] M2.7 Stage photo in the Visit doorway; labelled OSM map with a Darbar marker; hero capped at 1600px
 - [x] Nav v1: five groups (Visit, Worship, Seva and give, Events, About) with panels, phone sheet, search; pages /visit /worship /sevas /events /about; hours from the corrected timings
-- [x] Donate page: /donate, the GiftFlow sheet, the Paybee Worker (`/api/annadanam`), Playwright e2e; /grow with the loan and expansion appeals
+- [x] Donate page: /donate, the GiftFlow sheet (with an optional split across temple needs), the Paybee Worker (`/api/annadanam`), Playwright e2e; /grow with the loan and expansion appeals
 - [ ] M3 Live data: Sheet CSVs wired (done), album and volunteer links (done), temple renderings (done), placeholder Seva amounts (done); left: admin guide draft, real photos placed, placeholder build guard check
 - [ ] M4 Demo-ready: Playwright + Lighthouse ≥ 90 ×4, admin guide
 
@@ -29,7 +29,7 @@
 | WhatsApp Community invite (the channel link stands in), Google Photos album link | launch | channel live; album done |
 | Seva amounts (placeholders shown now) and per-seva PayPal links | launch | Venkat to confirm with Ashok ji |
 | Madhyan, Dhoop and Shej times; Thursday Annadanam hours; weekly puja rows; priest puja list | launch | unconfirmed, see the nav-v1 PR |
-| Donate: seva prices and photos, project goals, PayPal and Zelle receipt details, the company match list, Pillars tier; the temple's photos for six stand-ins | launch | `TODO:` in giving.json; docs/image-credits.md |
+| Donate: seva prices and photos, the six temple needs and their amounts, project goals, PayPal and Zelle receipt details, the company match list, Pillars tier; the temple's photos for six stand-ins | launch | `TODO:` in giving.json; docs/image-credits.md |
 | `PAYBEE_CAMPAIGN_ID=71` in the Cloudflare dashboard (docs/ops.md) | before the donate PR goes live | to set once |
 | Static map image (4:3 WebP) and confirmed visit-guideline wording | launch | optional |
 

@@ -1,0 +1,22 @@
+---
+// One temple need in the "Give any amount" breakdown: its name, a few examples, and how much of the gift goes to it
+// (None, the suggested amounts, or Other with its own box). scripts/donate.ts adds the rows up.
+import giving from '../data/giving.json';
+import { formatUsd } from '../lib/donate';
+interface Props { id: string; name: string; line: string }
+const { id, name, line } = Astro.props;
+const group = `need-${id}`;
+---
+<fieldset class="sd-need" data-need={id} aria-describedby={`gf-${group}-line`}>
+  <legend>{name}</legend>
+  <p class="sd-need__line" id={`gf-${group}-line`}>{line}</p>
+  <div class="sd-daychips">
+    <label class="sd-daychip"><input type="radio" name={group} value="" checked /><span>None</span></label>
+    {giving.needAmounts.map((n) => <label class="sd-daychip"><input type="radio" name={group} value={n} /><span>{formatUsd(n)}</span></label>)}
+    <label class="sd-daychip"><input type="radio" name={group} value="other" /><span>Other</span></label>
+  </div>
+  <div class="sd-field sd-amount" data-f="need-other" hidden>
+    <label for={`gf-${group}-other`}>Amount for {name}</label>
+    <div class="sd-amount__box"><span class="sd-amount__sign" aria-hidden="true">$</span><input class="sd-input" id={`gf-${group}-other`} name={`${group}-other`} type="text" inputmode="decimal" autocomplete="off" /></div>
+  </div>
+</fieldset>

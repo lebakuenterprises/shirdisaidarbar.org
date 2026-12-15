@@ -2,6 +2,10 @@
 
 Format: one entry per milestone, newest first ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+## Give any amount, split across needs (2026-12-15)
+- "Give any amount" has an optional breakdown, after Ubuntu's contributions form: six temple needs starting at $11 each, a running total, and the split listed in the summary and in the line the office reads. Typing an amount and skipping it works as before.
+- Still to confirm with Ashok ji: the six needs, the suggested amounts, and "We follow your choices where we can".
+
 ## Help our temple grow (2026-12-15)
 - New /grow: two short appeals from Ashok ji, paying off the $6.3 million temple loan and buying neighboring buildings at $20 million each, with one request for an introduction. His full letters are kept in docs/appeals.md.
 - /donate: the "temple grow" card opens it, and "Baba's new temple" and "Temple debt-free" are one card, because the $6.3 million still to raise is the loan.

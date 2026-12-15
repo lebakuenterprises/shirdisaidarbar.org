@@ -13,7 +13,7 @@ Reuse `DoorwayFrame` (arch), `Flame`, `SectionHead`, `Icon`, `ThaliDrawing` and 
 A devotee picks one offering and gives in 3 steps or fewer. One decision per screen. Photos explain; copy is one line per choice.
 
 ## Rules
-- One offering per gift. No cart, basket, quantities or steppers.
+- One gift, one payment. A general gift may be split across temple needs (Venkat, 15 Dec 2026); no items, quantities, steppers or cart.
 - At most 21 interactive controls between header and footer (20 at first; two options added and one project card merged on 15 Dec 2026).
 - First viewport: hero + all 4 doors at 1440x900; hero + first row of 2 doors at 390x844.
 - Each GiftFlow step has exactly one primary button.
@@ -56,7 +56,11 @@ A devotee picks one offering and gives in 3 steps or fewer. One decision per scr
 
 ## GiftFlow steps
 **Step 1: Choose**
-- `general`: amount field (placeholder "Any amount"), One time or Monthly. Keep this step simple; it will be redesigned later.
+- `general`: amount field (placeholder "Any amount"), One time or Monthly. Under them, closed at first, "Choose what it goes to (optional)": six temple needs (`needs` in giving.json), each None, $11, $21, $51 or Other, with the total above Continue.
+  - Opening it starts each need at $11 ($66 in all) until the devotee changes one. The starting amounts never raise a typed amount, and closing it again takes them off.
+  - A typed amount above the choices: the rest goes where the temple needs it most. Choices above it: the amount grows to match.
+  - Choices are a preference: "We follow your choices where we can."
+  - The office reads the split in the PayPal line or Zelle memo. When the names would not fit, the amounts are dropped first, then the needs.
 - `annadanam`: two options:
   - "Thursday evening · $789 per family": `SlotPicker`. Choosing a date ends the flow with one button, "Continue on Paybee" (external icon, new tab). Payment stays on Paybee so its 4-sponsor limit holds.
   - "Weekend meal · $269": day chips (next 4 weekends), then Breakfast, Lunch or Dinner.
@@ -77,7 +81,7 @@ A devotee picks one offering and gives in 3 steps or fewer. One decision per scr
 - Give anonymously (hides the name publicly; the sankalp name still goes to the office). Disables Wall of Donors.
 
 **Step 3: Give**
-- Summary card: photo, what, date, name, amount.
+- Summary card: photo, what, date, name, amount, and each need's share when the gift is split.
 - `PaymentChooser`:
   - PayPal: the button "Copy $X and open PayPal" copies the amount, then opens `https://www.paypal.com/donate/?hosted_button_id=TDSGKU5BHTFFS&item_name=<summary>&currency_code=USD` in a new tab.
     - `item_name` shows under the charity name on PayPal. Max 127 chars, order: sankalp name, gotra, dedication, offering.
@@ -123,7 +127,7 @@ Sevas, seva prices and the new-temple and debt-free totals are placeholders: mar
 - **If Paybee changes its feed:** the page falls back on its own. Fix `upcomingSlots()` and its test, then redeploy the Worker.
 
 ## Out of scope
-Cart, item-level needs list, accounts or login, saved cards, the general-amount redesign.
+Cart, item-level needs list with prices, accounts or login, saved cards.
 
 ## Done when
 - Every door reaches a payment, or the Paybee handoff, in 3 steps or fewer.
